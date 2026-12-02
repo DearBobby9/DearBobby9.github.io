@@ -309,3 +309,14 @@ body.og-mode .lede + .lede { display: none; }
 .flow .ahp { fill: var(--ink-3); }
 .flow .dot { fill: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .flow .dot, .flow .hl { display: none; } }
+.flow-hint { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); }
+.flow .fn { cursor: pointer; outline: none; }
+.flow .fn, .flow .edge, .flow .lab { transition: opacity .15s; }
+.flow .fn:focus-visible .node { stroke: var(--accent); stroke-width: 2; }
+.flow.tracing .fn:not(.on), .flow.tracing .edge:not(.on), .flow.tracing .lab:not(.on) { opacity: .2; }
+.flow.tracing .fn.on .node { stroke: var(--ink-2); }
+.flow.tracing .fn.sel .node { stroke: var(--accent); stroke-width: 1.5; }
+.flow.tracing .edge.on { stroke: var(--ink); }
+.flow.tracing .dot, .flow.tracing .hl { visibility: hidden; }
+body.card-mode .flow-hint { display: none; }
+.flow .edge.link { stroke: none; }

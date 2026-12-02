@@ -356,3 +356,45 @@
 })();
 
 document.addEventListener('click', () => { const t = document.getElementById('tip'); if (t) t.hidden = true; });
+
+/* ---------- pipeline diagram: trace what feeds a box and what it feeds ---------- */
+(function flowTrace() {
+  const svg = document.querySelector('svg.flow');
+  if (!svg) return;
+  const edges = [...svg.querySelectorAll('path.edge')];
+  const walk = (start, forward) => {
+    const seen = new Set([start]), queue = [start];
+    while (queue.length) {
+      const n = queue.shift();
+      for (const e of edges) {
+        const from = forward ? e.dataset.f : e.dataset.t, to = forward ? e.dataset.t : e.dataset.f;
+        if (from === n && !seen.has(to)) { seen.add(to); queue.push(to); }
+      }
+    }
+    return seen;
+  };
+  let pinned = null;
+  const show = (id) => {
+    svg.querySelectorAll('.on, .sel').forEach((el) => el.classList.remove('on', 'sel'));
+    if (!id) { svg.classList.remove('tracing'); if (svg.unpauseAnimations) svg.unpauseAnimations(); return; }
+    const down = walk(id, true), up = walk(id, false);
+    const onEdges = new Set();
+    for (const e of edges) {
+      const f = e.dataset.f, t = e.dataset.t;
+      if ((up.has(f) && up.has(t)) || (down.has(f) && down.has(t))) { e.classList.add('on'); onEdges.add(e.id); }
+    }
+    svg.querySelectorAll('.fn').forEach((g) => { const n = g.dataset.n; if (up.has(n) || down.has(n)) g.classList.add('on'); if (n === id) g.classList.add('sel'); });
+    svg.querySelectorAll('.lab[data-e]').forEach((l) => { if (l.dataset.e.split(' ').some((x) => onEdges.has(x))) l.classList.add('on'); });
+    svg.classList.add('tracing');
+    if (svg.pauseAnimations) svg.pauseAnimations();
+  };
+  svg.querySelectorAll('.fn').forEach((g) => {
+    g.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') show(g.dataset.n); });
+    g.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') show(pinned); });
+    g.addEventListener('focus', () => show(g.dataset.n));
+    g.addEventListener('blur', () => show(pinned));
+    g.addEventListener('click', (ev) => { ev.stopPropagation(); pinned = pinned === g.dataset.n ? null : g.dataset.n; show(pinned); });
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); g.dispatchEvent(new MouseEvent('click')); } if (ev.key === 'Escape') { pinned = null; g.blur(); show(null); } });
+  });
+  svg.addEventListener('click', () => { pinned = null; show(null); });
+})();
