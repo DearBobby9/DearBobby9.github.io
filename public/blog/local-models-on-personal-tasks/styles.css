@@ -299,10 +299,11 @@ body.og-mode .lede + .lede { display: none; }
 .flow { display: block; width: 100%; height: auto; min-width: 720px; }
 .flow .node { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
 .flow .hl { fill: none; stroke: var(--accent); stroke-width: 1.5; }
-.flow .t { font: 600 13px var(--sans); fill: var(--ink); }
-.flow .s, .flow .lab { font: 400 11px var(--mono); fill: var(--ink-3); }
-.flow .big { font: 600 30px var(--sans); fill: var(--ink); }
-.flow .k { font: 600 13px var(--sans); fill: var(--ink-2); }
+.flow .t { font: 560 13.5px var(--sans); fill: var(--ink); }
+.flow .s { font: 430 12px var(--sans); fill: var(--ink-3); }
+.flow .lab { font: 430 12px var(--sans); fill: var(--ink-3); }
+.flow .big { font: 600 32px var(--sans); fill: var(--ink); letter-spacing: -0.01em; }
+.flow .k { font: 600 14px var(--sans); fill: var(--ink); }
 .flow .edge { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
 .flow .dash { stroke-dasharray: 4 3; }
 .flow .ahp { fill: var(--ink-3); }
