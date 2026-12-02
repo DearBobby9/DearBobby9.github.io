@@ -12,6 +12,15 @@ export interface Post {
 
 export const posts: Post[] = [
     {
+        slug: "local-models-on-personal-tasks",
+        title: "Can a local model handle my personal tasks? Early results",
+        date: "2026-12-02",
+        readingTime: "5 min read",
+        summary:
+            "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
+        tags: ["Local LLMs", "Evaluation", "Mac"],
+    },
+    {
         slug: "macbook-setup-2026",
         title: "My MacBook Setup for CS in 2026",
         date: "2026-03-15",

@@ -55,7 +55,21 @@ export function HomeExperience() {
         <div className={styles.home}>
             <Introduction />
 
-            <section id="projects" aria-labelledby="work-heading">
+            <section aria-labelledby="updates-heading">
+                <div className={styles.sectionHeading}>
+                    <h2 id="updates-heading">Updates</h2>
+                </div>
+                <ul className={styles.updates}>
+                    {updates.map((update) => (
+                        <li key={`${update.year}-${update.title}`}>
+                            <span className={styles.updateYear}>{update.year}</span>
+                            <Link href={update.href}>{update.title}</Link>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section id="projects" aria-labelledby="work-heading" className={styles.textSection}>
                 <div className={styles.sectionHeading}>
                     <h2 id="work-heading">Selected work</h2>
                     <p>Research & things I build</p>
@@ -92,20 +106,6 @@ export function HomeExperience() {
                         <PublicationEntry key={publication.id} publication={publication} />
                     ))}
                 </div>
-            </section>
-
-            <section aria-labelledby="updates-heading" className={styles.textSection}>
-                <div className={styles.sectionHeading}>
-                    <h2 id="updates-heading">Updates</h2>
-                </div>
-                <ul className={styles.updates}>
-                    {updates.map((update) => (
-                        <li key={`${update.year}-${update.title}`}>
-                            <span className={styles.updateYear}>{update.year}</span>
-                            <Link href={update.href}>{update.title}</Link>
-                        </li>
-                    ))}
-                </ul>
             </section>
 
             {recentPosts.length > 0 && (

@@ -13,7 +13,7 @@ export const updates: Update[] = [
         year: "2026",
         type: "Project",
         title: "Can a local model handle my personal tasks? Early results from 13 models on a Mac.",
-        href: "https://dearbobby9.github.io/local-models-on-mac/",
+        href: "/blog/local-models-on-personal-tasks/",
     },
     {
         year: "2026",
