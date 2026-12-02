@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BibtexCopyButton } from "@/components/publications/BibtexCopyButton";
@@ -21,6 +22,8 @@ const projectSummaries: Record<string, string> = {
         "A hands-free AI copilot for documenting construction site walkthroughs with smart glasses.",
     refbib:
         "A tool for extracting references from PDFs and resolving them into BibTeX using academic databases.",
+    "local-models-on-mac":
+        "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
 };
 
 const projectImageDescriptions: Record<string, string> = {
@@ -33,10 +36,12 @@ const projectImageDescriptions: Record<string, string> = {
     notev: "NoteV smart-glasses lecture assistant",
     oversite: "OverSite smart-glasses assistant for construction site work",
     refbib: "RefBib reference extraction and BibTeX workspace",
+    "local-models-on-mac": "Scatter plot of tasks passed against misreport flags for 13 local models",
 };
 
 const projectLinkLabels = {
     paper: "Paper",
+    results: "Results",
     code: "Code",
     demo: "Demo",
     video: "Video",
@@ -164,12 +169,20 @@ function Introduction() {
     );
 }
 
+function ProjectCardLink({ project, children }: { project: Project; children: ReactNode }) {
+    const props = { className: styles.projectLink, "aria-labelledby": `${project.slug}-title` };
+    if (project.href) {
+        return <a href={project.href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+    }
+    return <Link href={`/projects/${project.slug}`} {...props}>{children}</Link>;
+}
+
 function ProjectEntry({ project }: { project: Project }) {
     const isResearch = project.category === "Research";
 
     return (
         <article className={styles.project}>
-            <Link href={`/projects/${project.slug}`} className={styles.projectLink} aria-labelledby={`${project.slug}-title`}>
+            <ProjectCardLink project={project}>
                 {project.image && (
                     <div className={`${styles.projectImage} ${isResearch ? styles.researchImage : ""}`}>
                         <Image
@@ -186,7 +199,7 @@ function ProjectEntry({ project }: { project: Project }) {
                     <h4 id={`${project.slug}-title`}>{project.title} <span aria-hidden="true">↗</span></h4>
                     <span className={styles.projectYear}>{project.year}</span>
                 </div>
-            </Link>
+            </ProjectCardLink>
             <p className={styles.projectDescription}>{projectSummaries[project.slug] ?? project.oneLiner}</p>
             <div className={styles.projectLinks} role="group" aria-label={`${project.title} resources`}>
                 {Object.entries(project.links).map(([kind, href]) => href && (

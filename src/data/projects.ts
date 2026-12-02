@@ -9,8 +9,11 @@ export interface Project {
     category: "Research" | "Build" | "Writing";
     tags: string[];
     image?: string;
+    /** External page the card opens instead of /projects/[slug]. */
+    href?: string;
     links: {
         paper?: string;
+        results?: string;
         code?: string;
         demo?: string;
         video?: string;
@@ -27,6 +30,20 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+        slug: "local-models-on-mac",
+        title: "Local models on personal tasks",
+        oneLiner: "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
+        year: "2026",
+        category: "Build",
+        tags: ["Local LLMs", "Evaluation", "Mac"],
+        image: "/images/projects/local-models-on-mac.webp",
+        href: "https://dearbobby9.github.io/local-models-on-mac/",
+        links: {
+            results: "https://dearbobby9.github.io/local-models-on-mac/",
+        },
+        hasDetail: false,
+    },
     {
         slug: "embodi",
         title: "EmboDi",

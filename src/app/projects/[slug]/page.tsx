@@ -17,7 +17,9 @@ function findProject(slug: string) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return projects.map((project) => ({ slug: project.slug }));
+    return projects
+        .filter((project) => project.hasDetail !== false)
+        .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {

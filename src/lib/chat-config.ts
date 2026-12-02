@@ -31,6 +31,7 @@ function buildSystemPrompt(): string {
       if (p.links.code) parts.push(`  Code: ${p.links.code}`);
       if (p.links.demo) parts.push(`  Demo: ${p.links.demo}`);
       if (p.links.video) parts.push(`  Video: ${p.links.video}`);
+      if (p.links.results) parts.push(`  Results: ${p.links.results}`);
       if (p.inspiration) parts.push(`  Inspired by: ${p.inspiration.name}`);
       if (p.backedBy) parts.push(`  Backed by: ${p.backedBy.name}`);
       return parts.join("\n");

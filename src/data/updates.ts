@@ -11,6 +11,12 @@ export interface Update {
 export const updates: Update[] = [
     {
         year: "2026",
+        type: "Project",
+        title: "Can a local model handle my personal tasks? Early results from 13 models on a Mac.",
+        href: "https://dearbobby9.github.io/local-models-on-mac/",
+    },
+    {
+        year: "2026",
         type: "Study",
         title: "Recruiting 18+ participants for a 3-5 minute anonymous survey on mixed-reality content creation and physical objects.",
         href: "https://utdallas.qualtrics.com/jfe/form/SV_3qmGPGjFEVcqske",
