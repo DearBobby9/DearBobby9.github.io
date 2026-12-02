@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { posts, allPostTags } from "@/data/posts";
+import styles from "@/components/content/ContentPage.module.css";
 
 function formatDate(dateString: string) {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
+    return new Date(dateString).toLocaleDateString("en-US", {
         year: "numeric",
         month: "short",
         day: "numeric",
@@ -17,79 +16,51 @@ function formatDate(dateString: string) {
 
 export default function BlogPage() {
     const [activeTag, setActiveTag] = useState<string | null>(null);
-
     const filteredPosts = activeTag
-        ? posts.filter((p) => p.tags.includes(activeTag))
+        ? posts.filter((post) => post.tags.includes(activeTag))
         : posts;
 
     return (
-        <section className="section pt-24 md:pt-32">
-            <div className="container-custom glass-panel">
-                {/* Page header */}
-                <h1 className="mb-4">Blog</h1>
-                <p className="text-lg text-muted-foreground mb-12 max-w-2xl" style={{ lineHeight: '1.85' }}>
-                    Thoughts on XR, HCI, research, and technology.
+        <section className={styles.page} aria-labelledby="writing-heading">
+            <div className={styles.readingColumn}>
+                <Link href="/" className={styles.backLink}>← Home</Link>
+                <header>
+                    <h1 id="writing-heading" className={styles.title}>Writing</h1>
+                    <p className={styles.description}>Thoughts on XR, HCI, research, and technology.</p>
+                </header>
+
+                <div className={styles.filters} role="group" aria-label="Filter writing by topic">
+                    <button type="button" className={styles.filterButton} aria-pressed={activeTag === null} aria-controls="post-list" onClick={() => setActiveTag(null)}>
+                        All
+                    </button>
+                    {allPostTags.map((tag) => (
+                        <button key={tag} type="button" className={styles.filterButton} aria-pressed={activeTag === tag} aria-controls="post-list" onClick={() => setActiveTag(tag)}>
+                            {tag}
+                        </button>
+                    ))}
+                </div>
+                <p className={styles.resultCount} role="status">
+                    {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}{activeTag ? ` in ${activeTag}` : ""}
                 </p>
 
-                {/* Tag filters */}
-                <div className="flex flex-wrap gap-2 mb-12">
-                    <Badge
-                        variant={activeTag === null ? "default" : "outline"}
-                        className="cursor-pointer"
-                        onClick={() => setActiveTag(null)}
-                    >
-                        All
-                    </Badge>
-                    {allPostTags.map((tag) => (
-                        <Badge
-                            key={tag}
-                            variant={activeTag === tag ? "default" : "outline"}
-                            className="cursor-pointer"
-                            onClick={() => setActiveTag(tag)}
-                        >
-                            {tag}
-                        </Badge>
-                    ))}
-                </div>
-
-                {/* Posts list */}
-                <div className="max-w-3xl space-y-1">
+                <div id="post-list" className={styles.postList}>
                     {filteredPosts.map((post) => (
-                        <Link
-                            key={post.slug}
-                            href={`/blog/${post.slug}`}
-                            className="group block py-5 px-4 -mx-4 rounded-sm hover:bg-muted/50 transition-colors"
-                        >
-                            <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6">
-                                {/* Date */}
-                                <span className="font-mono text-xs text-muted-foreground shrink-0 w-28">
-                                    {formatDate(post.date)}
-                                </span>
-
-                                {/* Title and summary */}
-                                <div className="flex-1 min-w-0">
-                                    <h3 className="text-base md:text-lg font-medium group-hover:text-muted-foreground transition-colors mb-1">
-                                        {post.title}
-                                    </h3>
-                                    <p className="text-sm text-muted-foreground line-clamp-1 hidden md:block">
-                                        {post.summary}
-                                    </p>
-                                </div>
-
-                                {/* Reading time */}
-                                <span className="font-mono text-xs text-muted-foreground shrink-0">
-                                    {post.readingTime}
-                                </span>
+                        <article key={post.slug} className={styles.postItem}>
+                            <div className={styles.metadata}>
+                                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                                <span>{post.readingTime}</span>
                             </div>
-                        </Link>
+                            <h2><Link href={`/blog/${post.slug}`}>{post.title} <span aria-hidden="true">↗</span></Link></h2>
+                            <p className={styles.description}>{post.summary}</p>
+                        </article>
                     ))}
+                    {filteredPosts.length === 0 && (
+                        <div className={styles.emptyState}>
+                            <p>No posts found with the selected topic.</p>
+                            <button type="button" className={styles.textButton} onClick={() => setActiveTag(null)}>Show all writing →</button>
+                        </div>
+                    )}
                 </div>
-
-                {filteredPosts.length === 0 && (
-                    <p className="text-muted-foreground text-center py-12">
-                        No posts found with the selected tag.
-                    </p>
-                )}
             </div>
         </section>
     );

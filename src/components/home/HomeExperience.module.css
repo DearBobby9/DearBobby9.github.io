@@ -1,0 +1,438 @@
+.home {
+    width: min(840px, calc(100% - 48px));
+    margin-inline: auto;
+    padding-bottom: 96px;
+    color: var(--portfolio-text);
+    font-family: var(--portfolio-font);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.home :is(h1, h2, h3, h4, p) {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-wrap: pretty;
+}
+
+.home a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.home :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+}
+
+.introduction {
+    max-width: 680px;
+    padding-block: 72px 88px;
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.identity h1 {
+    font-size: clamp(27px, 3.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.nickname {
+    color: var(--portfolio-muted);
+}
+
+.identity .role {
+    margin-top: 8px;
+    color: var(--portfolio-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.portrait {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 54% 50%;
+}
+
+.introduction .introLead {
+    max-width: 600px;
+    margin-bottom: 20px;
+    font-size: 23px;
+    line-height: 1.5;
+    letter-spacing: -0.018em;
+}
+
+.introduction .biography {
+    max-width: 590px;
+    color: var(--portfolio-muted);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.biography a {
+    color: var(--portfolio-text);
+    text-decoration: underline;
+    text-decoration-color: var(--portfolio-line);
+}
+
+.biography a:hover {
+    text-decoration-color: currentColor;
+}
+
+.socialLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.socialLinks a,
+.projectLinks a,
+.publicationLinks a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+}
+
+.socialLinks a:hover,
+.projectLinks a:hover,
+.publicationLinks a:hover,
+.textLink:hover,
+.updates a:hover,
+.publication h3 a:hover,
+.writing a:hover > span:first-child {
+    text-decoration: underline;
+}
+
+.home section[id] {
+    scroll-margin-top: 32px;
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    margin-bottom: 34px;
+    border-top: 1px solid var(--portfolio-line);
+}
+
+.sectionHeading h2 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+.sectionHeading p,
+.textLink {
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.projectGroup + .projectGroup {
+    margin-top: 56px;
+}
+
+.projectGroup .groupHeading {
+    margin-bottom: 22px;
+    color: var(--portfolio-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.researchList {
+    display: grid;
+    gap: 44px;
+}
+
+.buildGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+}
+
+.project {
+    min-width: 0;
+}
+
+.projectLink {
+    display: block;
+    border-radius: 3px;
+}
+
+.projectImage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 17px;
+    border: 1px solid var(--portfolio-image-line);
+    border-radius: 3px;
+    background: #fff;
+}
+
+.projectImage img {
+    object-fit: contain;
+}
+
+.researchImage {
+    aspect-ratio: 2.7;
+}
+
+.projectHeading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.projectHeading h4 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+}
+
+.projectHeading h4 span {
+    padding-left: 3px;
+    color: var(--portfolio-muted);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.projectLink:hover h4 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.projectYear {
+    flex-shrink: 0;
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.project .projectDescription {
+    max-width: 650px;
+    margin-top: 8px;
+    color: var(--portfolio-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.projectLinks,
+.publicationLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.textSection {
+    margin-top: 72px;
+}
+
+.publications {
+    display: grid;
+    gap: 32px;
+}
+
+.publication {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 28px;
+}
+
+.publication .venue {
+    padding-top: 3px;
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.publication h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.publication .authors {
+    margin-top: 9px;
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.authors strong {
+    color: var(--portfolio-text);
+    font-weight: 500;
+}
+
+.citationButton {
+    min-height: 32px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.citationButton:hover {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.citationButton svg {
+    width: 13px;
+    height: 13px;
+}
+
+.updates {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.updates li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 24px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.updateYear {
+    color: var(--portfolio-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.writing a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 8px;
+    font-size: 15px;
+}
+
+.readingTime {
+    flex-shrink: 0;
+    color: var(--portfolio-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .home {
+        width: calc(100% - 40px);
+        padding-bottom: 64px;
+    }
+
+    .introduction {
+        padding-block: 44px 56px;
+    }
+
+    .identity {
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .identity h1 {
+        max-width: 245px;
+        font-size: 27px;
+    }
+
+    .portrait {
+        width: 64px;
+        height: 64px;
+    }
+
+    .introduction .introLead {
+        font-size: 21px;
+    }
+
+    .socialLinks {
+        column-gap: 20px;
+    }
+
+    .sectionHeading {
+        flex-wrap: wrap;
+        gap: 5px 16px;
+        margin-bottom: 26px;
+    }
+
+    .sectionHeading h2 {
+        font-size: 19px;
+    }
+
+    .sectionHeading p {
+        width: 100%;
+    }
+
+    .buildGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .researchList,
+    .buildGrid {
+        gap: 36px;
+    }
+
+    .projectGroup + .projectGroup {
+        margin-top: 44px;
+    }
+
+    .projectHeading {
+        gap: 14px;
+    }
+
+    .projectHeading h4 {
+        font-size: 17px;
+    }
+
+    .textSection {
+        margin-top: 56px;
+    }
+
+    .publication {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .updates li {
+        gap: 16px;
+    }
+
+    .writing a {
+        flex-direction: column;
+        gap: 6px;
+    }
+}

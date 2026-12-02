@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HomeExperience } from "@/components/home/HomeExperience";
 
 export const metadata: Metadata = {
-  title: "Difan Jia | XR + Fabrication + Spatial Computing",
+  title: { absolute: "Difan Jia | Researcher & Designer" },
   description:
-    "Personal website of Difan (Bobby) Jia — researcher and builder in AR, spatial computing, and AI. Explore projects, publications, and more.",
+    "Difan (Bobby) Jia is a researcher and designer working with mixed reality, embodied interaction, and AI. Explore projects, publications, and writing.",
 };
 export default function Home() {
   return <HomeExperience />;

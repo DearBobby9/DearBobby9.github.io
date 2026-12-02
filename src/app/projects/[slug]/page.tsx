@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, FileText, Github, Play } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { projects } from "@/data/projects";
 import { getProjectMDX } from "@/lib/mdx";
+import styles from "@/components/content/ContentPage.module.css";
 
 type ProjectDetailPageProps = {
     params: Promise<{ slug: string }>;
@@ -24,146 +23,63 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
     const { slug } = await params;
     const project = findProject(slug);
-
-    if (!project) {
-        return { title: "Project" };
-    }
-
-    return {
-        title: project.title,
-        description: project.oneLiner,
-    };
+    if (!project) return { title: "Project" };
+    return { title: project.title, description: project.oneLiner };
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     const { slug } = await params;
     const project = findProject(slug);
-
-    if (!project) {
-        notFound();
-    }
-
+    if (!project) notFound();
     const mdxContent = await getProjectMDX(project.slug);
 
     return (
-        <section className="section pt-24 md:pt-32">
-            <div className="container-custom max-w-4xl">
-                <Link
-                    href="/#projects"
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                    <ArrowLeft className="h-4 w-4" />
-                    Back to Projects
-                </Link>
+        <article className={styles.page}>
+            <header className={styles.articleHeader}>
+                <Link href="/#projects" className={styles.backLink}>← All work</Link>
+                <p className={styles.metadata}><span>{project.category}</span><span>{project.year}</span></p>
+                <h1 className={styles.title}>{project.title}</h1>
+                <p className={styles.description}>{project.oneLiner}</p>
+                <ul className={styles.tags} aria-label="Project topics">
+                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
 
-                <article className="glass-panel mt-6">
-                    <div className="flex flex-wrap items-center gap-2 mb-4">
-                        <Badge variant="secondary" className="font-mono text-[10px] uppercase tracking-wide">
-                            {project.category}
-                        </Badge>
-                        <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
-                    </div>
+                <div className={styles.resources} role="group" aria-label="Project resources">
+                    {project.links.paper && <a href={project.links.paper} target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>}
+                    {project.links.code && <a href={project.links.code} target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>}
+                    {project.links.demo && <a href={project.links.demo} target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>}
+                    {project.links.video && <a href={project.links.video} target="_blank" rel="noopener noreferrer">Video <span aria-hidden="true">↗</span></a>}
+                </div>
 
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight mb-4">{project.title}</h1>
-                    <p className="text-base md:text-lg text-muted-foreground mb-6">{project.oneLiner}</p>
-
-                    {(project.inspiration || project.backedBy) && (
-                        <div className="flex flex-wrap gap-2 mb-6">
-                            {project.inspiration && (
-                                <a
-                                    href={project.inspiration.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-full border border-border/60 px-3 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                                >
-                                    Inspired by {project.inspiration.name}
-                                </a>
-                            )}
-                            {project.backedBy && (
-                                <a
-                                    href={project.backedBy.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-full border border-border/60 px-3 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                                >
-                                    Backed by {project.backedBy.name}
-                                </a>
-                            )}
-                        </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        {project.tags.map((tag) => (
-                            <Badge key={tag} variant="outline" className="font-mono text-[10px] uppercase tracking-wide">
-                                {tag}
-                            </Badge>
-                        ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 mb-8">
-                        {project.links.paper && (
-                            <a
-                                href={project.links.paper}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-3 py-1.5 text-xs hover:bg-accent transition-colors"
-                            >
-                                <FileText className="h-3.5 w-3.5" />
-                                Paper
-                            </a>
+                {(project.inspiration || project.backedBy) && (
+                    <div className={styles.creditLinks}>
+                        {project.inspiration && (
+                            <a href={project.inspiration.url} target="_blank" rel="noopener noreferrer">Inspired by {project.inspiration.name} <span aria-hidden="true">↗</span></a>
                         )}
-                        {project.links.code && (
-                            <a
-                                href={project.links.code}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-3 py-1.5 text-xs hover:bg-accent transition-colors"
-                            >
-                                <Github className="h-3.5 w-3.5" />
-                                Code
-                            </a>
-                        )}
-                        {project.links.demo && (
-                            <a
-                                href={project.links.demo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-3 py-1.5 text-xs hover:bg-accent transition-colors"
-                            >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                Demo
-                            </a>
-                        )}
-                        {project.links.video && (
-                            <a
-                                href={project.links.video}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-md border border-border/60 px-3 py-1.5 text-xs hover:bg-accent transition-colors"
-                            >
-                                <Play className="h-3.5 w-3.5" />
-                                Video
-                            </a>
+                        {project.backedBy && (
+                            <a href={project.backedBy.url} target="_blank" rel="noopener noreferrer">Backed by {project.backedBy.name} <span aria-hidden="true">↗</span></a>
                         )}
                     </div>
+                )}
+            </header>
 
-                    {project.image && (
-                        <div className="relative w-full aspect-video overflow-hidden rounded-lg border border-border/50 mb-10">
-                            <Image src={project.image} alt={project.title} fill className="object-cover" priority />
-                        </div>
-                    )}
-
-                    <div className="pt-8 border-t border-border/50">
-                        {mdxContent ? (
-                            <div className="mdx-content">{mdxContent}</div>
-                        ) : (
-                            <div className="rounded-lg border border-dashed border-border/60 bg-muted/20 px-6 py-10 text-center">
-                                <p className="text-base md:text-lg font-medium text-foreground">Detail page coming soon.</p>
-                            </div>
-                        )}
+            {project.image && (
+                <figure className={styles.heroFigure}>
+                    <div className={`${styles.heroMedia} ${project.category === "Research" ? styles.researchMedia : ""}`}>
+                        <Image src={project.image} alt={project.title} fill sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 888px) calc(100vw - 48px), 840px" priority />
                     </div>
-                </article>
+                    <figcaption className={styles.mediaCaption}>
+                        <a href={project.image} target="_blank" rel="noopener noreferrer">View full-size image <span aria-hidden="true">↗</span></a>
+                    </figcaption>
+                </figure>
+            )}
+
+            <div className={styles.articleBody}>
+                {mdxContent ? <div className="mdx-content">{mdxContent}</div> : <p className={styles.emptyState}>Project details will be added here. The resources above are available now.</p>}
+                <div className={styles.articleEnd}>
+                    <Link href="/#projects" className={styles.backLink}>← All work</Link>
+                </div>
             </div>
-        </section>
+        </article>
     );
 }

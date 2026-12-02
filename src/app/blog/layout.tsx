@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Blog",
+    title: "Writing",
     description:
         "Thoughts on XR, HCI, spatial computing, research, and technology by Difan (Bobby) Jia.",
 };
