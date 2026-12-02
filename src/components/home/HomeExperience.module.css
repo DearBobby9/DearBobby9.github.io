@@ -153,8 +153,11 @@
 .projectGroup .groupHeading {
     margin-bottom: 22px;
     color: var(--portfolio-muted);
-    font-size: 14px;
-    font-weight: 600;
+    font-family: var(--font-code);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .researchList {
@@ -184,15 +187,84 @@
     margin-bottom: 17px;
     border: 1px solid var(--portfolio-image-line);
     border-radius: 3px;
-    background: #fff;
+    background: var(--portfolio-well);
+    transition: border-color 200ms ease;
 }
 
 .projectImage img {
-    object-fit: contain;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .researchImage {
-    aspect-ratio: 2.7;
+    aspect-ratio: auto;
+}
+
+.researchImage img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.projectLink:hover .projectImage {
+    border-color: color-mix(in srgb, var(--portfolio-text) 28%, transparent);
+}
+
+.projectLink:hover .projectImage img {
+    transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projectImage,
+    .projectImage img {
+        transition: none;
+    }
+
+    .projectLink:hover .projectImage img {
+        transform: none;
+    }
+}
+
+/* An odd build out lies across the full row: image left, text right. */
+@media (min-width: 601px) {
+    .buildGrid > .project:last-child:nth-child(odd) {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto 1fr;
+        column-gap: 32px;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectLink {
+        display: contents;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectImage {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        margin-bottom: 0;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) :is(.projectHeading, .projectDescription, .projectLinks) {
+        grid-column: 2;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectHeading {
+        margin-top: -4px;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectLinks {
+        align-self: start;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectLink:focus-visible {
+        outline: none;
+    }
+
+    .buildGrid > .project:last-child:nth-child(odd) .projectLink:focus-visible .projectImage {
+        outline: 2px solid currentColor;
+        outline-offset: 5px;
+    }
 }
 
 .projectHeading {

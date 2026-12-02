@@ -1,4 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { ReactNode } from "react";
+import { imageSize } from "image-size";
 import Image from "next/image";
 import Link from "next/link";
 import { BibtexCopyButton } from "@/components/publications/BibtexCopyButton";
@@ -47,6 +50,17 @@ const projectLinkLabels = {
     video: "Video",
 } as const;
 
+/** Research figures render at their native ratio so labels are never letterboxed. */
+function intrinsicSize(src: string) {
+    try {
+        const { width, height } = imageSize(fs.readFileSync(path.join(process.cwd(), "public", src)));
+        if (width && height) return { width, height };
+    } catch {
+        // Fall back to a wide figure frame if the file cannot be read.
+    }
+    return { width: 1600, height: 600 };
+}
+
 export function HomeExperience() {
     const researchProjects = featuredProjects.filter((project) => project.category === "Research");
     const buildProjects = featuredProjects.filter((project) => project.category === "Build");
@@ -55,7 +69,7 @@ export function HomeExperience() {
         <div className={styles.home}>
             <Introduction />
 
-            <section aria-labelledby="updates-heading">
+            <section aria-labelledby="updates-heading" className={styles.updatesSection}>
                 <div className={styles.sectionHeading}>
                     <h2 id="updates-heading">Updates</h2>
                 </div>
@@ -188,20 +202,27 @@ function ProjectEntry({ project }: { project: Project }) {
     return (
         <article className={styles.project}>
             <ProjectCardLink project={project}>
-                {project.image && (
-                    <div className={`${styles.projectImage} ${isResearch ? styles.researchImage : ""}`}>
+                {project.image && (isResearch ? (
+                    <div className={`${styles.projectImage} ${styles.researchImage}`}>
+                        <Image
+                            src={project.image}
+                            alt={projectImageDescriptions[project.slug] ?? project.title}
+                            {...intrinsicSize(project.image)}
+                            sizes="(max-width: 888px) calc(100vw - 48px), 840px"
+                        />
+                    </div>
+                ) : (
+                    <div className={styles.projectImage}>
                         <Image
                             src={project.image}
                             alt={projectImageDescriptions[project.slug] ?? project.title}
                             fill
-                            sizes={isResearch
-                                ? "(max-width: 888px) calc(100vw - 48px), 840px"
-                                : "(max-width: 600px) calc(100vw - 40px), (max-width: 888px) calc((100vw - 80px) / 2), 404px"}
+                            sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 888px) calc((100vw - 80px) / 2), 404px"
                         />
                     </div>
-                )}
+                ))}
                 <div className={styles.projectHeading}>
-                    <h4 id={`${project.slug}-title`}>{project.title} <span aria-hidden="true">↗</span></h4>
+                    <h4 id={`${project.slug}-title`}>{project.title} <span aria-hidden="true">{project.href ? "↗" : "→"}</span></h4>
                     <span className={styles.projectYear}>{project.year}</span>
                 </div>
             </ProjectCardLink>

@@ -66,6 +66,7 @@
   --portfolio-muted: #64625d;
   --portfolio-line: #d9d7d2;
   --portfolio-image-line: #e3e1db;
+  --portfolio-well: #eae7e0;
 
   --background: var(--portfolio-background);
   --foreground: var(--portfolio-text);
@@ -106,6 +107,7 @@
   --portfolio-muted: #a3a19f;
   --portfolio-line: #3b3a38;
   --portfolio-image-line: #3b3a38;
+  --portfolio-well: #282725;
   --secondary: #292826;
   --muted: #292826;
   --accent: #292826;
