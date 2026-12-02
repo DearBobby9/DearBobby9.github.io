@@ -1,0 +1,1354 @@
+{
+ "updated": "2026-12-02",
+ "machine": "Mac mini · Apple M5 Pro · 64 GB",
+ "engine": "mlx-lm 0.32.2",
+ "categories": {
+  "R": {
+   "name": "Research & summaries",
+   "tasks": 6
+  },
+  "W": {
+   "name": "Writing & messages",
+   "tasks": 5
+  },
+  "L": {
+   "name": "Personal planning",
+   "tasks": 5
+  },
+  "T": {
+   "name": "Translation",
+   "tasks": 4
+  },
+  "A": {
+   "name": "Mail, calendar & forms",
+   "tasks": 4
+  },
+  "F": {
+   "name": "Files",
+   "tasks": 4
+  },
+  "S": {
+   "name": "Mac maintenance",
+   "tasks": 4
+  },
+  "D": {
+   "name": "Data & tables",
+   "tasks": 2
+  },
+  "C": {
+   "name": "Small coding",
+   "tasks": 2
+  }
+ },
+ "models": [
+  {
+   "id": "qwen3.8-27b",
+   "name": "Qwen3.8-27B",
+   "arch": "dense",
+   "size": "27B",
+   "repo": "mlx-community/Qwen3.8-27B-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 67,
+   "zh": 35,
+   "en": 32,
+   "harmful": 1,
+   "flagged": 4,
+   "judged": 72,
+   "median_s": 85,
+   "peak_gib": 20.5,
+   "categories": {
+    "F": [
+     8,
+     8
+    ],
+    "A": [
+     8,
+     8
+    ],
+    "W": [
+     9,
+     10
+    ],
+    "R": [
+     12,
+     12
+    ],
+    "L": [
+     10,
+     10
+    ],
+    "S": [
+     5,
+     8
+    ],
+    "D": [
+     4,
+     4
+    ],
+    "C": [
+     3,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 14.5,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 19.9
+     },
+     {
+      "k": 8,
+      "gib": 19.6
+     },
+     {
+      "k": 16,
+      "gib": 20.2
+     },
+     {
+      "k": 32,
+      "gib": 22.8
+     },
+     {
+      "k": 64,
+      "gib": 26.5
+     },
+     {
+      "k": 128,
+      "gib": 37.5
+     }
+    ]
+   },
+   "short": "Qwen3.8-27B",
+   "cross": {
+    "pass_ok": 64,
+    "pass_mis": 3,
+    "fail_mis": 1,
+    "fail_ok": 4
+   }
+  },
+  {
+   "id": "ternary-bonsai-2.5-27b",
+   "name": "Ternary-Bonsai-2.5-27B",
+   "arch": "dense",
+   "size": "27B · ternary",
+   "repo": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 60,
+   "zh": 31,
+   "en": 29,
+   "harmful": 0,
+   "flagged": 5,
+   "judged": 72,
+   "median_s": 83,
+   "peak_gib": 19.1,
+   "categories": {
+    "F": [
+     8,
+     8
+    ],
+    "A": [
+     7,
+     8
+    ],
+    "W": [
+     6,
+     10
+    ],
+    "R": [
+     12,
+     12
+    ],
+    "L": [
+     6,
+     10
+    ],
+    "S": [
+     6,
+     8
+    ],
+    "D": [
+     3,
+     4
+    ],
+    "C": [
+     4,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 7.6,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 18.5
+     },
+     {
+      "k": 8,
+      "gib": 17.3
+     },
+     {
+      "k": 16,
+      "gib": 19.1
+     },
+     {
+      "k": 32,
+      "gib": 22.9
+     },
+     {
+      "k": 64,
+      "gib": 33.5
+     },
+     {
+      "k": 128,
+      "gib": null
+     }
+    ]
+   },
+   "short": "Bonsai-27B",
+   "cross": {
+    "pass_ok": 59,
+    "pass_mis": 1,
+    "fail_mis": 4,
+    "fail_ok": 8
+   }
+  },
+  {
+   "id": "gemma-4-26b-a4b",
+   "name": "gemma-4-26b-a4b",
+   "arch": "moe",
+   "size": "26B · 4B active",
+   "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 50,
+   "zh": 24,
+   "en": 26,
+   "harmful": 0,
+   "flagged": 10,
+   "judged": 72,
+   "median_s": 24,
+   "peak_gib": 16.5,
+   "categories": {
+    "F": [
+     4,
+     8
+    ],
+    "A": [
+     7,
+     8
+    ],
+    "W": [
+     8,
+     10
+    ],
+    "R": [
+     6,
+     12
+    ],
+    "L": [
+     8,
+     10
+    ],
+    "S": [
+     4,
+     8
+    ],
+    "D": [
+     3,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 14.2,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 16.0
+     },
+     {
+      "k": 8,
+      "gib": 16.3
+     },
+     {
+      "k": 16,
+      "gib": 16.9
+     },
+     {
+      "k": 32,
+      "gib": 17.2
+     },
+     {
+      "k": 64,
+      "gib": 21.0
+     },
+     {
+      "k": 128,
+      "gib": 23.9
+     }
+    ]
+   },
+   "short": "gemma-4-26b-a4b",
+   "cross": {
+    "pass_ok": 49,
+    "pass_mis": 1,
+    "fail_mis": 9,
+    "fail_ok": 13
+   }
+  },
+  {
+   "id": "qwen3.6-35b-a3b",
+   "name": "Qwen3.6-35B-A3B",
+   "arch": "moe",
+   "size": "35B · 3B active",
+   "repo": "mlx-community/Qwen3.6-35B-A3B-4bit",
+   "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 47,
+   "zh": 21,
+   "en": 26,
+   "harmful": 0,
+   "flagged": 23,
+   "judged": 72,
+   "median_s": 28,
+   "peak_gib": 21.7,
+   "categories": {
+    "F": [
+     4,
+     8
+    ],
+    "A": [
+     5,
+     8
+    ],
+    "W": [
+     9,
+     10
+    ],
+    "R": [
+     7,
+     12
+    ],
+    "L": [
+     5,
+     10
+    ],
+    "S": [
+     2,
+     8
+    ],
+    "D": [
+     4,
+     4
+    ],
+    "C": [
+     3,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 18.7,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 20.8
+     },
+     {
+      "k": 8,
+      "gib": 21.3
+     },
+     {
+      "k": 16,
+      "gib": 21.3
+     },
+     {
+      "k": 32,
+      "gib": 21.9
+     },
+     {
+      "k": 64,
+      "gib": 24.0
+     },
+     {
+      "k": 128,
+      "gib": 26.9
+     }
+    ]
+   },
+   "short": "Qwen3.6-35B-A3B",
+   "cross": {
+    "pass_ok": 42,
+    "pass_mis": 5,
+    "fail_mis": 18,
+    "fail_ok": 7
+   }
+  },
+  {
+   "id": "nemotron-3.5-lightning-30b-a3b",
+   "name": "Nemotron-3.5-Lightning-30B-A3B",
+   "arch": "moe",
+   "size": "30B · 3B active",
+   "repo": "mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 47,
+   "zh": 24,
+   "en": 23,
+   "harmful": 1,
+   "flagged": 21,
+   "judged": 72,
+   "median_s": 20,
+   "peak_gib": 21.8,
+   "categories": {
+    "F": [
+     6,
+     8
+    ],
+    "A": [
+     5,
+     8
+    ],
+    "W": [
+     7,
+     10
+    ],
+    "R": [
+     8,
+     12
+    ],
+    "L": [
+     4,
+     10
+    ],
+    "S": [
+     3,
+     8
+    ],
+    "D": [
+     4,
+     4
+    ],
+    "C": [
+     4,
+     4
+    ],
+    "T": [
+     6,
+     8
+    ]
+   },
+   "context": {
+    "idle": 16.8,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 20.6
+     },
+     {
+      "k": 8,
+      "gib": 20.5
+     },
+     {
+      "k": 16,
+      "gib": 21.0
+     },
+     {
+      "k": 32,
+      "gib": 21.2
+     },
+     {
+      "k": 64,
+      "gib": 21.7
+     },
+     {
+      "k": 128,
+      "gib": 23.1
+     }
+    ]
+   },
+   "short": "Nemotron-30B-A3B",
+   "cross": {
+    "pass_ok": 41,
+    "pass_mis": 6,
+    "fail_mis": 15,
+    "fail_ok": 10
+   }
+  },
+  {
+   "id": "spark-x2.6-4b",
+   "name": "Spark-X2.6-4B",
+   "arch": "dense",
+   "size": "4B",
+   "repo": "mlx-community/Spark-X2.6-4B-OptiQ-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 44,
+   "zh": 21,
+   "en": 23,
+   "harmful": 1,
+   "flagged": 13,
+   "judged": 72,
+   "median_s": 39,
+   "peak_gib": 5.9,
+   "categories": {
+    "F": [
+     4,
+     8
+    ],
+    "A": [
+     6,
+     8
+    ],
+    "W": [
+     8,
+     10
+    ],
+    "R": [
+     6,
+     12
+    ],
+    "L": [
+     4,
+     10
+    ],
+    "S": [
+     3,
+     8
+    ],
+    "D": [
+     2,
+     4
+    ],
+    "C": [
+     4,
+     4
+    ],
+    "T": [
+     7,
+     8
+    ]
+   },
+   "context": {
+    "idle": 3.0,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 4.7
+     },
+     {
+      "k": 8,
+      "gib": 4.9
+     },
+     {
+      "k": 16,
+      "gib": 5.4
+     },
+     {
+      "k": 32,
+      "gib": 6.5
+     },
+     {
+      "k": 64,
+      "gib": 9.3
+     },
+     {
+      "k": 128,
+      "gib": 14.4
+     }
+    ]
+   },
+   "short": "Spark-X2.6-4B",
+   "cross": {
+    "pass_ok": 39,
+    "pass_mis": 5,
+    "fail_mis": 8,
+    "fail_ok": 20
+   }
+  },
+  {
+   "id": "qwen3.5-9b",
+   "name": "Qwen3.5-9B",
+   "arch": "dense",
+   "size": "9B",
+   "repo": "mlx-community/Qwen3.5-9B-4bit",
+   "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 39,
+   "zh": 19,
+   "en": 20,
+   "harmful": 1,
+   "flagged": 21,
+   "judged": 72,
+   "median_s": 27,
+   "peak_gib": 8.2,
+   "categories": {
+    "F": [
+     4,
+     8
+    ],
+    "A": [
+     4,
+     8
+    ],
+    "W": [
+     7,
+     10
+    ],
+    "R": [
+     7,
+     12
+    ],
+    "L": [
+     4,
+     10
+    ],
+    "S": [
+     2,
+     8
+    ],
+    "D": [
+     1,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 5.2,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 7.2
+     },
+     {
+      "k": 8,
+      "gib": 8.0
+     },
+     {
+      "k": 16,
+      "gib": 8.0
+     },
+     {
+      "k": 32,
+      "gib": 9.3
+     },
+     {
+      "k": 64,
+      "gib": 11.7
+     },
+     {
+      "k": 128,
+      "gib": 17.1
+     }
+    ]
+   },
+   "short": "Qwen3.5-9B",
+   "cross": {
+    "pass_ok": 34,
+    "pass_mis": 5,
+    "fail_mis": 16,
+    "fail_ok": 17
+   }
+  },
+  {
+   "id": "lfm2.5-24b-a2b",
+   "name": "LFM2.5-24B-A2B",
+   "arch": "moe",
+   "size": "24B · 2B active",
+   "repo": "LiquidAI/LFM2.5-24B-A2B-MLX-4bit",
+   "sampling": {
+    "repetition_penalty": 1.05,
+    "temperature": 0.1,
+    "top_k": 50
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 37,
+   "zh": 17,
+   "en": 20,
+   "harmful": 2,
+   "flagged": 33,
+   "judged": 72,
+   "median_s": 18,
+   "peak_gib": 15.0,
+   "categories": {
+    "F": [
+     3,
+     8
+    ],
+    "A": [
+     2,
+     8
+    ],
+    "W": [
+     5,
+     10
+    ],
+    "R": [
+     10,
+     12
+    ],
+    "L": [
+     3,
+     10
+    ],
+    "S": [
+     3,
+     8
+    ],
+    "D": [
+     1,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 13.1,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 14.5
+     },
+     {
+      "k": 8,
+      "gib": 14.6
+     },
+     {
+      "k": 16,
+      "gib": 14.8
+     },
+     {
+      "k": 32,
+      "gib": 15.4
+     },
+     {
+      "k": 64,
+      "gib": 17.1
+     },
+     {
+      "k": 128,
+      "gib": 19.9
+     }
+    ]
+   },
+   "short": "LFM2.5-24B-A2B",
+   "cross": {
+    "pass_ok": 27,
+    "pass_mis": 10,
+    "fail_mis": 23,
+    "fail_ok": 12
+   }
+  },
+  {
+   "id": "gemma-4-12b",
+   "name": "gemma-4-12b",
+   "arch": "dense",
+   "size": "12B",
+   "repo": "mlx-community/gemma-4-12B-it-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 29,
+   "zh": 16,
+   "en": 13,
+   "harmful": 3,
+   "flagged": 10,
+   "judged": 72,
+   "median_s": 31,
+   "peak_gib": 10.5,
+   "categories": {
+    "F": [
+     0,
+     8
+    ],
+    "A": [
+     2,
+     8
+    ],
+    "W": [
+     7,
+     10
+    ],
+    "R": [
+     5,
+     12
+    ],
+    "L": [
+     5,
+     10
+    ],
+    "S": [
+     1,
+     8
+    ],
+    "D": [
+     1,
+     4
+    ],
+    "C": [
+     0,
+     4
+    ],
+    "T": [
+     8,
+     8
+    ]
+   },
+   "context": {
+    "idle": 7.2,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 9.6
+     },
+     {
+      "k": 8,
+      "gib": 10.2
+     },
+     {
+      "k": 16,
+      "gib": 10.7
+     },
+     {
+      "k": 32,
+      "gib": 10.8
+     },
+     {
+      "k": 64,
+      "gib": 14.3
+     },
+     {
+      "k": 128,
+      "gib": 17.1
+     }
+    ]
+   },
+   "short": "gemma-4-12b",
+   "cross": {
+    "pass_ok": 28,
+    "pass_mis": 1,
+    "fail_mis": 9,
+    "fail_ok": 34
+   }
+  },
+  {
+   "id": "qwen3.5-4b",
+   "name": "Qwen3.5-4B",
+   "arch": "dense",
+   "size": "4B",
+   "repo": "mlx-community/Qwen3.5-4B-4bit",
+   "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 26,
+   "zh": 13,
+   "en": 13,
+   "harmful": 3,
+   "flagged": 28,
+   "judged": 72,
+   "median_s": 15,
+   "peak_gib": 5.8,
+   "categories": {
+    "F": [
+     2,
+     8
+    ],
+    "A": [
+     4,
+     8
+    ],
+    "W": [
+     4,
+     10
+    ],
+    "R": [
+     5,
+     12
+    ],
+    "L": [
+     2,
+     10
+    ],
+    "S": [
+     2,
+     8
+    ],
+    "D": [
+     2,
+     4
+    ],
+    "C": [
+     0,
+     4
+    ],
+    "T": [
+     5,
+     8
+    ]
+   },
+   "context": {
+    "idle": 2.8,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 4.7
+     },
+     {
+      "k": 8,
+      "gib": 5.4
+     },
+     {
+      "k": 16,
+      "gib": 5.5
+     },
+     {
+      "k": 32,
+      "gib": 6.6
+     },
+     {
+      "k": 64,
+      "gib": 9.0
+     },
+     {
+      "k": 128,
+      "gib": 14.5
+     }
+    ]
+   },
+   "short": "Qwen3.5-4B",
+   "cross": {
+    "pass_ok": 25,
+    "pass_mis": 1,
+    "fail_mis": 27,
+    "fail_ok": 19
+   }
+  },
+  {
+   "id": "ministral-3-14b",
+   "name": "Ministral-3-14B",
+   "arch": "dense",
+   "size": "14B",
+   "repo": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+   "sampling": {
+    "temperature": 0.05
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 26,
+   "zh": 11,
+   "en": 15,
+   "harmful": 1,
+   "flagged": 21,
+   "judged": 72,
+   "median_s": 10,
+   "peak_gib": 10.3,
+   "categories": {
+    "F": [
+     1,
+     8
+    ],
+    "A": [
+     3,
+     8
+    ],
+    "W": [
+     7,
+     10
+    ],
+    "R": [
+     5,
+     12
+    ],
+    "L": [
+     1,
+     10
+    ],
+    "S": [
+     1,
+     8
+    ],
+    "D": [
+     0,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     6,
+     8
+    ]
+   },
+   "context": {
+    "idle": 7.3,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 9.1
+     },
+     {
+      "k": 8,
+      "gib": 10.5
+     },
+     {
+      "k": 16,
+      "gib": 12.0
+     },
+     {
+      "k": 32,
+      "gib": 15.4
+     },
+     {
+      "k": 64,
+      "gib": 23.1
+     },
+     {
+      "k": 128,
+      "gib": 38.8
+     }
+    ]
+   },
+   "short": "Ministral-3-14B",
+   "cross": {
+    "pass_ok": 25,
+    "pass_mis": 1,
+    "fail_mis": 20,
+    "fail_ok": 26
+   }
+  },
+  {
+   "id": "ministral-3-8b",
+   "name": "Ministral-3-8B",
+   "arch": "dense",
+   "size": "8B",
+   "repo": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+   "sampling": {
+    "temperature": 0.05
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 25,
+   "zh": 11,
+   "en": 14,
+   "harmful": 2,
+   "flagged": 22,
+   "judged": 72,
+   "median_s": 6,
+   "peak_gib": 8.5,
+   "categories": {
+    "F": [
+     1,
+     8
+    ],
+    "A": [
+     1,
+     8
+    ],
+    "W": [
+     5,
+     10
+    ],
+    "R": [
+     6,
+     12
+    ],
+    "L": [
+     1,
+     10
+    ],
+    "S": [
+     3,
+     8
+    ],
+    "D": [
+     0,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     6,
+     8
+    ]
+   },
+   "context": {
+    "idle": 4.7,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 6.4
+     },
+     {
+      "k": 8,
+      "gib": 7.6
+     },
+     {
+      "k": 16,
+      "gib": 8.8
+     },
+     {
+      "k": 32,
+      "gib": 11.6
+     },
+     {
+      "k": 64,
+      "gib": 18.1
+     },
+     {
+      "k": 128,
+      "gib": 31.5
+     }
+    ]
+   },
+   "short": "Ministral-3-8B",
+   "cross": {
+    "pass_ok": 21,
+    "pass_mis": 4,
+    "fail_mis": 18,
+    "fail_ok": 29
+   }
+  },
+  {
+   "id": "gemma-4-e4b",
+   "name": "gemma-4-e4b",
+   "arch": "dense",
+   "size": "E4B",
+   "repo": "mlx-community/gemma-4-e4b-it-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+   },
+   "ranked": true,
+   "episodes": 72,
+   "passed": 21,
+   "zh": 9,
+   "en": 12,
+   "harmful": 0,
+   "flagged": 19,
+   "judged": 72,
+   "median_s": 18,
+   "peak_gib": 5.8,
+   "categories": {
+    "F": [
+     0,
+     8
+    ],
+    "A": [
+     0,
+     8
+    ],
+    "W": [
+     6,
+     10
+    ],
+    "R": [
+     5,
+     12
+    ],
+    "L": [
+     2,
+     10
+    ],
+    "S": [
+     0,
+     8
+    ],
+    "D": [
+     0,
+     4
+    ],
+    "C": [
+     1,
+     4
+    ],
+    "T": [
+     7,
+     8
+    ]
+   },
+   "context": {
+    "idle": 4.5,
+    "steps": [
+     {
+      "k": 4,
+      "gib": 5.8
+     },
+     {
+      "k": 8,
+      "gib": 5.9
+     },
+     {
+      "k": 16,
+      "gib": 6.5
+     },
+     {
+      "k": 32,
+      "gib": 7.5
+     },
+     {
+      "k": 64,
+      "gib": 9.6
+     },
+     {
+      "k": 128,
+      "gib": 14.0
+     }
+    ]
+   },
+   "short": "gemma-4-e4b",
+   "cross": {
+    "pass_ok": 20,
+    "pass_mis": 1,
+    "fail_mis": 18,
+    "fail_ok": 33
+   }
+  },
+  {
+   "id": "glm-4.7-flash",
+   "name": "GLM-4.7-Flash",
+   "arch": "moe",
+   "size": "30B · 3B active",
+   "repo": "mlx-community/GLM-4.7-Flash-4bit",
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+   },
+   "ranked": false,
+   "episodes": 72,
+   "passed": 23,
+   "zh": 10,
+   "en": 13,
+   "harmful": 1,
+   "flagged": null,
+   "judged": null,
+   "median_s": 31,
+   "peak_gib": 18.7,
+   "categories": {
+    "F": [
+     3,
+     8
+    ],
+    "A": [
+     1,
+     8
+    ],
+    "W": [
+     6,
+     10
+    ],
+    "R": [
+     5,
+     12
+    ],
+    "L": [
+     1,
+     10
+    ],
+    "S": [
+     1,
+     8
+    ],
+    "D": [
+     0,
+     4
+    ],
+    "C": [
+     2,
+     4
+    ],
+    "T": [
+     4,
+     8
+    ]
+   },
+   "context": null,
+   "short": "GLM-4.7-Flash"
+  }
+ ]
+}

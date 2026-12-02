@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hand-built static pages copied in from other repos.
+    "public/blog/**",
   ]),
 ]);
 

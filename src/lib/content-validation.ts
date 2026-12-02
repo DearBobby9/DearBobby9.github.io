@@ -45,7 +45,9 @@ export function assertContentDataInSync() {
         {
             label: "blog posts",
             directory: "blog",
-            expected: posts.map((post) => post.slug),
+            expected: posts
+                .filter((post) => !post.staticPage)
+                .map((post) => post.slug),
         },
         {
             label: "projects",

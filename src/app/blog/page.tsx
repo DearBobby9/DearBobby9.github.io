@@ -50,7 +50,11 @@ export default function BlogPage() {
                                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                                 <span>{post.readingTime}</span>
                             </div>
-                            <h2><Link href={`/blog/${post.slug}`}>{post.title} <span aria-hidden="true">↗</span></Link></h2>
+                            <h2>
+                                {post.staticPage
+                                    ? <a href={`/blog/${post.slug}/`}>{post.title} <span aria-hidden="true">↗</span></a>
+                                    : <Link href={`/blog/${post.slug}`}>{post.title} <span aria-hidden="true">↗</span></Link>}
+                            </h2>
                             <p className={styles.description}>{post.summary}</p>
                         </article>
                     ))}

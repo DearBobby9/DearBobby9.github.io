@@ -63,7 +63,7 @@ export function HomeExperience() {
                     {updates.map((update) => (
                         <li key={`${update.year}-${update.title}`}>
                             <span className={styles.updateYear}>{update.year}</span>
-                            <Link href={update.href}>{update.title}</Link>
+                            <a href={update.href}>{update.title}</a>
                         </li>
                     ))}
                 </ul>
@@ -117,12 +117,17 @@ export function HomeExperience() {
                         </Link>
                     </div>
                     <div className={styles.writing}>
-                        {recentPosts.map((post) => (
-                            <Link key={post.slug} href={`/blog/${post.slug}`}>
-                                <span>{post.title}</span>
-                                <span className={styles.readingTime}>{post.readingTime} <span aria-hidden="true">↗</span></span>
-                            </Link>
-                        ))}
+                        {recentPosts.map((post) => {
+                            const content = (
+                                <>
+                                    <span>{post.title}</span>
+                                    <span className={styles.readingTime}>{post.readingTime} <span aria-hidden="true">↗</span></span>
+                                </>
+                            );
+                            return post.staticPage
+                                ? <a key={post.slug} href={`/blog/${post.slug}/`}>{content}</a>
+                                : <Link key={post.slug} href={`/blog/${post.slug}`}>{content}</Link>;
+                        })}
                     </div>
                 </section>
             )}

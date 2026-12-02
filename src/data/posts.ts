@@ -8,6 +8,8 @@ export interface Post {
     readingTime: string;
     summary: string;
     tags: string[];
+    /** Hand-built page served from public/blog/[slug]/ instead of an MDX post. */
+    staticPage?: boolean;
 }
 
 export const posts: Post[] = [
@@ -19,6 +21,7 @@ export const posts: Post[] = [
         summary:
             "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
         tags: ["Local LLMs", "Evaluation", "Mac"],
+        staticPage: true,
     },
     {
         slug: "macbook-setup-2026",

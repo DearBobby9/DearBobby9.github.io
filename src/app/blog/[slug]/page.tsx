@@ -13,7 +13,9 @@ type BlogPostPageProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-    return posts.map((post) => ({ slug: post.slug }));
+    return posts
+        .filter((post) => !post.staticPage)
+        .map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
