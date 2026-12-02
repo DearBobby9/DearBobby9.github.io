@@ -293,3 +293,18 @@ body.og-mode .lede { font-size: 23px; max-width: 54ch; color: var(--ink-2); }
 .mast-link + .theme-btn { margin-left: 8px; }
 body.og-mode .mast-link { display: none; }
 body.og-mode .lede + .lede { display: none; }
+
+/* ---------- pipeline diagram ---------- */
+.flow-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.flow { display: block; width: 100%; height: auto; min-width: 720px; }
+.flow .node { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1; }
+.flow .hl { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.flow .t { font: 600 13px var(--sans); fill: var(--ink); }
+.flow .s, .flow .lab { font: 400 11px var(--mono); fill: var(--ink-3); }
+.flow .big { font: 600 30px var(--sans); fill: var(--ink); }
+.flow .k { font: 600 13px var(--sans); fill: var(--ink-2); }
+.flow .edge { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+.flow .dash { stroke-dasharray: 4 3; }
+.flow .ahp { fill: var(--ink-3); }
+.flow .dot { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .flow .dot, .flow .hl { display: none; } }
