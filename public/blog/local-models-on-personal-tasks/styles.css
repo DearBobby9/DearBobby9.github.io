@@ -292,3 +292,4 @@ body.og-mode .hero h1 { font-size: 64px; max-width: 18ch; margin-bottom: 28px; }
 body.og-mode .lede { font-size: 23px; max-width: 54ch; color: var(--ink-2); }
 .mast-link + .theme-btn { margin-left: 8px; }
 body.og-mode .mast-link { display: none; }
+body.og-mode .lede + .lede { display: none; }

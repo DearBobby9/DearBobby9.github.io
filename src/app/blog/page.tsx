@@ -26,7 +26,7 @@ export default function BlogPage() {
                 <Link href="/" className={styles.backLink}>← Home</Link>
                 <header>
                     <h1 id="writing-heading" className={styles.title}>Writing</h1>
-                    <p className={styles.description}>Thoughts on XR, HCI, research, and technology.</p>
+                    <p className={styles.description}>Thoughts on XR, HCI, AI, research, and technology.</p>
                 </header>
 
                 <div className={styles.filters} role="group" aria-label="Filter writing by topic">
