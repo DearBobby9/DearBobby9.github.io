@@ -47,19 +47,19 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                 </ul>
 
                 <div className={styles.resources} role="group" aria-label="Project resources">
-                    {project.links.paper && <a href={project.links.paper} target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>}
-                    {project.links.code && <a href={project.links.code} target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>}
-                    {project.links.demo && <a href={project.links.demo} target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>}
-                    {project.links.video && <a href={project.links.video} target="_blank" rel="noopener noreferrer">Video <span aria-hidden="true">↗</span></a>}
+                    {project.links.paper && <a href={project.links.paper} target="_blank" rel="noopener noreferrer">Paper</a>}
+                    {project.links.code && <a href={project.links.code} target="_blank" rel="noopener noreferrer">Code</a>}
+                    {project.links.demo && <a href={project.links.demo} target="_blank" rel="noopener noreferrer">Demo</a>}
+                    {project.links.video && <a href={project.links.video} target="_blank" rel="noopener noreferrer">Video</a>}
                 </div>
 
                 {(project.inspiration || project.backedBy) && (
                     <div className={styles.creditLinks}>
                         {project.inspiration && (
-                            <a href={project.inspiration.url} target="_blank" rel="noopener noreferrer">Inspired by {project.inspiration.name} <span aria-hidden="true">↗</span></a>
+                            <a href={project.inspiration.url} target="_blank" rel="noopener noreferrer">Inspired by {project.inspiration.name}</a>
                         )}
                         {project.backedBy && (
-                            <a href={project.backedBy.url} target="_blank" rel="noopener noreferrer">Backed by {project.backedBy.name} <span aria-hidden="true">↗</span></a>
+                            <a href={project.backedBy.url} target="_blank" rel="noopener noreferrer">Backed by {project.backedBy.name}</a>
                         )}
                     </div>
                 )}
@@ -71,7 +71,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                         <Image src={project.image} alt={project.title} fill sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 888px) calc(100vw - 48px), 840px" priority />
                     </div>
                     <figcaption className={styles.mediaCaption}>
-                        <a href={project.image} target="_blank" rel="noopener noreferrer">View full-size image <span aria-hidden="true">↗</span></a>
+                        <a href={project.image} target="_blank" rel="noopener noreferrer">View full-size image</a>
                     </figcaption>
                 </figure>
             )}

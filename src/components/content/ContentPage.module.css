@@ -24,7 +24,7 @@
     min-height: 36px;
     margin-bottom: 24px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     text-underline-offset: 4px;
 }
 
@@ -63,7 +63,7 @@
     gap: 6px 16px;
     margin-bottom: 14px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.6;
 }
 
@@ -92,7 +92,7 @@
     padding: 0;
     list-style: none;
     color: var(--portfolio-muted);
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -102,7 +102,7 @@
     align-items: center;
     gap: 6px 24px;
     margin-top: 20px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
 }
 
@@ -115,10 +115,21 @@
     text-underline-offset: 4px;
 }
 
+/* Links read as links through a quiet underline, not arrows. */
+.resources a,
+.textButton,
+.creditLinks a,
+.mediaCaption a {
+    text-decoration: underline;
+    text-decoration-color: var(--portfolio-line);
+    text-decoration-thickness: 1px;
+}
+
 .resources a:hover,
 .textButton:hover,
-.creditLinks a:hover {
-    text-decoration: underline;
+.creditLinks a:hover,
+.mediaCaption a:hover {
+    text-decoration-color: currentColor;
 }
 
 .textButton {
@@ -147,7 +158,7 @@
     gap: 8px 20px;
     margin-top: 14px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -162,7 +173,7 @@
     overflow: hidden;
     border: 1px solid var(--portfolio-image-line);
     border-radius: 3px;
-    background: #fff;
+    background: var(--portfolio-well);
 }
 
 .researchMedia {
@@ -182,9 +193,9 @@
 }
 
 .mediaCaption {
-    margin-top: 9px;
+    margin-top: 10px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -194,9 +205,7 @@
     text-underline-offset: 4px;
 }
 
-.mediaCaption a:hover {
-    text-decoration: underline;
-}
+
 
 .articleBody {
     max-width: 700px;
@@ -293,13 +302,13 @@
 .period {
     padding-top: 3px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
     font-variant-numeric: tabular-nums;
 }
 
 .timeline h3 {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.6;
 }
@@ -307,7 +316,7 @@
 .timeline p {
     margin-top: 6px;
     color: var(--portfolio-muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
 }
 
@@ -326,7 +335,7 @@
     border-radius: 0;
     background: transparent;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.6;
     cursor: pointer;
 }
@@ -343,7 +352,7 @@
 .page .resultCount {
     margin-top: 20px;
     color: var(--portfolio-muted);
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.6;
 }
 
@@ -359,11 +368,10 @@
 
 .postItem .metadata {
     margin-bottom: 10px;
-    font-size: 12px;
 }
 
 .postItem h2 {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.5;
@@ -445,5 +453,5 @@
 .page .metadata,
 .tags {
     font-family: var(--font-code);
-    font-size: 12px;
+    font-size: 14px;
 }

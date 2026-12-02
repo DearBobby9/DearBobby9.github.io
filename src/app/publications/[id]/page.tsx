@@ -53,8 +53,8 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
                     ))}
                 </p>
                 <div className={styles.resources} role="group" aria-label="Publication resources">
-                    {publication.links.pdf && <a href={publication.links.pdf} target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>}
-                    {publication.links.doi && <a href={publication.links.doi} target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>}
+                    {publication.links.pdf && <a href={publication.links.pdf} target="_blank" rel="noopener noreferrer">PDF</a>}
+                    {publication.links.doi && <a href={publication.links.doi} target="_blank" rel="noopener noreferrer">DOI</a>}
                     <BibtexCopyButton bibtex={publication.bibtex} variant="ghost" size="sm" className={styles.textButton} />
                 </div>
             </header>
@@ -65,7 +65,7 @@ export default async function PublicationDetailPage({ params }: PublicationDetai
                         <Image src={publication.image} alt={publication.title} fill sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 888px) calc(100vw - 48px), 840px" priority />
                     </div>
                     <figcaption className={styles.mediaCaption}>
-                        <a href={publication.image} target="_blank" rel="noopener noreferrer">View full-size image <span aria-hidden="true">↗</span></a>
+                        <a href={publication.image} target="_blank" rel="noopener noreferrer">View full-size image</a>
                     </figcaption>
                 </figure>
             )}

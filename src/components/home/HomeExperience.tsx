@@ -86,7 +86,6 @@ export function HomeExperience() {
             <section id="projects" aria-labelledby="work-heading" className={styles.textSection}>
                 <div className={styles.sectionHeading}>
                     <h2 id="work-heading">Selected work</h2>
-                    <p>Research & things I build</p>
                 </div>
 
                 <div className={styles.projectGroup}>
@@ -112,7 +111,7 @@ export function HomeExperience() {
                 <div className={styles.sectionHeading}>
                     <h2 id="publications-heading">Publications</h2>
                     <a href={siteConfig.socials.scholar} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                        Google Scholar <span aria-hidden="true">↗</span>
+                        Google Scholar
                     </a>
                 </div>
                 <div className={styles.publications}>
@@ -127,21 +126,13 @@ export function HomeExperience() {
                     <div className={styles.sectionHeading}>
                         <h2 id="writing-heading">Writing</h2>
                         <Link href="/blog" className={styles.textLink}>
-                            All writing <span aria-hidden="true">→</span>
+                            All writing
                         </Link>
                     </div>
                     <div className={styles.writing}>
-                        {recentPosts.map((post) => {
-                            const content = (
-                                <>
-                                    <span>{post.title}</span>
-                                    <span className={styles.readingTime}>{post.readingTime} <span aria-hidden="true">↗</span></span>
-                                </>
-                            );
-                            return post.staticPage
-                                ? <a key={post.slug} href={`/blog/${post.slug}/`}>{content}</a>
-                                : <Link key={post.slug} href={`/blog/${post.slug}`}>{content}</Link>;
-                        })}
+                        {recentPosts.map((post) => post.staticPage
+                            ? <a key={post.slug} href={`/blog/${post.slug}/`}>{post.title}</a>
+                            : <Link key={post.slug} href={`/blog/${post.slug}`}>{post.title}</Link>)}
                     </div>
                 </section>
             )}
@@ -178,11 +169,11 @@ function Introduction() {
                 My work spans mixed reality, embodied interaction, and AI.
             </p>
             <div className={styles.socialLinks} role="group" aria-label="Contact and profiles">
-                <a href={`mailto:${siteConfig.email}`}>Email <span aria-hidden="true">↗</span></a>
-                <a href={siteConfig.socials.scholar} target="_blank" rel="noopener noreferrer">Scholar <span aria-hidden="true">↗</span></a>
-                <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a href={siteConfig.socials.x} target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
-                <Link href="/about">More about me <span aria-hidden="true">→</span></Link>
+                <a href={`mailto:${siteConfig.email}`}>Email</a>
+                <a href={siteConfig.socials.scholar} target="_blank" rel="noopener noreferrer">Scholar</a>
+                <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href={siteConfig.socials.x} target="_blank" rel="noopener noreferrer">X</a>
+                <Link href="/about">More about me</Link>
             </div>
         </section>
     );
@@ -222,7 +213,7 @@ function ProjectEntry({ project }: { project: Project }) {
                     </div>
                 ))}
                 <div className={styles.projectHeading}>
-                    <h4 id={`${project.slug}-title`}>{project.title} <span aria-hidden="true">{project.href ? "↗" : "→"}</span></h4>
+                    <h4 id={`${project.slug}-title`}>{project.title}</h4>
                     <span className={styles.projectYear}>{project.year}</span>
                 </div>
             </ProjectCardLink>
@@ -230,7 +221,7 @@ function ProjectEntry({ project }: { project: Project }) {
             <div className={styles.projectLinks} role="group" aria-label={`${project.title} resources`}>
                 {Object.entries(project.links).map(([kind, href]) => href && (
                     <a key={kind} href={href} target="_blank" rel="noopener noreferrer">
-                        {projectLinkLabels[kind as keyof typeof projectLinkLabels]} <span aria-hidden="true">↗</span>
+                        {projectLinkLabels[kind as keyof typeof projectLinkLabels]}
                     </a>
                 ))}
             </div>
@@ -254,10 +245,10 @@ function PublicationEntry({ publication }: { publication: Publication }) {
                 </p>
                 <div className={styles.publicationLinks}>
                     {publication.links.pdf && (
-                        <a href={publication.links.pdf} target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
+                        <a href={publication.links.pdf} target="_blank" rel="noopener noreferrer">PDF</a>
                     )}
                     {publication.links.doi && (
-                        <a href={publication.links.doi} target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>
+                        <a href={publication.links.doi} target="_blank" rel="noopener noreferrer">DOI</a>
                     )}
                     <BibtexCopyButton bibtex={publication.bibtex} variant="ghost" size="sm" className={styles.citationButton} />
                 </div>

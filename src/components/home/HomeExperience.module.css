@@ -4,7 +4,7 @@
     padding-bottom: 96px;
     color: var(--portfolio-text);
     font-family: var(--portfolio-font);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.65;
 }
 
@@ -53,7 +53,7 @@
 .identity .role {
     margin-top: 8px;
     color: var(--portfolio-muted);
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.6;
 }
 
@@ -69,15 +69,15 @@
 .introduction .introLead {
     max-width: 600px;
     margin-bottom: 20px;
-    font-size: 23px;
+    font-size: 25px;
     line-height: 1.5;
     letter-spacing: -0.018em;
 }
 
 .introduction .biography {
-    max-width: 590px;
+    max-width: 620px;
     color: var(--portfolio-muted);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.75;
 }
 
@@ -94,9 +94,18 @@
 .socialLinks {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 22px;
-    margin-top: 22px;
-    font-size: 14px;
+    gap: 4px 24px;
+    margin-top: 24px;
+    font-size: 16px;
+}
+
+/* Links read as links through a quiet underline, not arrows. */
+.socialLinks a,
+.projectLinks a,
+.publicationLinks a,
+.textLink {
+    text-decoration: underline;
+    text-decoration-color: var(--portfolio-line);
 }
 
 .socialLinks a,
@@ -111,10 +120,18 @@
 .socialLinks a:hover,
 .projectLinks a:hover,
 .publicationLinks a:hover,
+.textLink:hover {
+    text-decoration-color: currentColor;
+}
+
+.socialLinks a:hover,
+.projectLinks a:hover,
+.publicationLinks a:hover,
 .textLink:hover,
+.citationButton:hover,
 .updates a:hover,
 .publication h3 a:hover,
-.writing a:hover > span:first-child {
+.writing a:hover {
     text-decoration: underline;
 }
 
@@ -133,16 +150,15 @@
 }
 
 .sectionHeading h2 {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.02em;
 }
 
-.sectionHeading p,
 .textLink {
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.6;
 }
 
@@ -151,13 +167,9 @@
 }
 
 .projectGroup .groupHeading {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
     color: var(--portfolio-muted);
-    font-family: var(--font-code);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 17px;
 }
 
 .researchList {
@@ -275,17 +287,10 @@
 }
 
 .projectHeading h4 {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.45;
     letter-spacing: -0.015em;
-}
-
-.projectHeading h4 span {
-    padding-left: 3px;
-    color: var(--portfolio-muted);
-    font-size: 14px;
-    white-space: nowrap;
 }
 
 .projectLink:hover h4 {
@@ -297,7 +302,7 @@
 .projectYear {
     flex-shrink: 0;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 14px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -305,7 +310,7 @@
     max-width: 650px;
     margin-top: 8px;
     color: var(--portfolio-muted);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
 }
 
@@ -314,9 +319,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 20px;
+    gap: 4px 22px;
     margin-top: 8px;
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .textSection {
@@ -330,27 +335,27 @@
 
 .publication {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     gap: 28px;
 }
 
 .publication .venue {
-    padding-top: 3px;
+    padding-top: 4px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 .publication h3 {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.6;
 }
 
 .publication .authors {
-    margin-top: 9px;
+    margin-top: 8px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -368,21 +373,19 @@
     background: transparent;
     color: inherit;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 430;
+    text-decoration: underline;
+    text-decoration-color: var(--portfolio-line);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
     box-shadow: none;
 }
 
 .citationButton:hover {
     background: transparent;
     color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.citationButton svg {
-    width: 13px;
-    height: 13px;
+    text-decoration-color: currentColor;
 }
 
 .updates {
@@ -395,31 +398,27 @@
 
 .updates li {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 52px minmax(0, 1fr);
     gap: 24px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
 }
 
 .updateYear {
+    padding-top: 1px;
     color: var(--portfolio-muted);
-    font-size: 13px;
+    font-size: 14px;
     font-variant-numeric: tabular-nums;
 }
 
 .writing a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
+    display: block;
     padding-block: 8px;
-    font-size: 15px;
+    font-size: 17px;
 }
 
-.readingTime {
-    flex-shrink: 0;
-    color: var(--portfolio-muted);
-    font-size: 13px;
+.writing a:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 600px) {
@@ -448,7 +447,7 @@
     }
 
     .introduction .introLead {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .socialLinks {
@@ -462,11 +461,7 @@
     }
 
     .sectionHeading h2 {
-        font-size: 19px;
-    }
-
-    .sectionHeading p {
-        width: 100%;
+        font-size: 21px;
     }
 
     .buildGrid {
@@ -487,7 +482,7 @@
     }
 
     .projectHeading h4 {
-        font-size: 17px;
+        font-size: 19px;
     }
 
     .textSection {
@@ -503,17 +498,12 @@
         gap: 16px;
     }
 
-    .writing a {
-        flex-direction: column;
-        gap: 6px;
-    }
 }
 
 /* paper restyle: data in mono */
 .projectYear,
 .publication .venue,
-.updateYear,
-.readingTime {
+.updateYear {
     font-family: var(--font-code);
-    font-size: 12px;
+    font-size: 14px;
 }

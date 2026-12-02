@@ -88,10 +88,10 @@ export default function AboutPage() {
                 </div>
 
                 <div className={styles.resources} role="group" aria-label="Contact and profiles">
-                    <a href={`mailto:${siteConfig.email}`}>Email <span aria-hidden="true">↗</span></a>
-                    <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                    <a href={siteConfig.socials.x} target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
-                    <a href={siteConfig.socials.scholar} target="_blank" rel="noopener noreferrer">Scholar <span aria-hidden="true">↗</span></a>
+                    <a href={`mailto:${siteConfig.email}`}>Email</a>
+                    <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href={siteConfig.socials.x} target="_blank" rel="noopener noreferrer">X</a>
+                    <a href={siteConfig.socials.scholar} target="_blank" rel="noopener noreferrer">Scholar</a>
                 </div>
 
                 <section className={styles.timelineSection} aria-labelledby="timeline-heading">

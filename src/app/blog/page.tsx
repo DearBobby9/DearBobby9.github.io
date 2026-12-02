@@ -52,8 +52,8 @@ export default function BlogPage() {
                             </div>
                             <h2>
                                 {post.staticPage
-                                    ? <a href={`/blog/${post.slug}/`}>{post.title} <span aria-hidden="true">↗</span></a>
-                                    : <Link href={`/blog/${post.slug}`}>{post.title} <span aria-hidden="true">↗</span></Link>}
+                                    ? <a href={`/blog/${post.slug}/`}>{post.title}</a>
+                                    : <Link href={`/blog/${post.slug}`}>{post.title}</Link>}
                             </h2>
                             <p className={styles.description}>{post.summary}</p>
                         </article>
@@ -61,7 +61,7 @@ export default function BlogPage() {
                     {filteredPosts.length === 0 && (
                         <div className={styles.emptyState}>
                             <p>No posts found with the selected topic.</p>
-                            <button type="button" className={styles.textButton} onClick={() => setActiveTag(null)}>Show all writing →</button>
+                            <button type="button" className={styles.textButton} onClick={() => setActiveTag(null)}>Show all writing</button>
                         </div>
                     )}
                 </div>

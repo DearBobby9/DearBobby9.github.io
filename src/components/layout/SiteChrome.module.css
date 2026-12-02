@@ -37,7 +37,7 @@
 .brand {
     width: fit-content;
     padding-block: 10px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.02em;
 }
@@ -45,8 +45,8 @@
 .navigation {
     display: flex;
     align-items: center;
-    gap: 24px;
-    font-size: 13px;
+    gap: 28px;
+    font-size: 15px;
     color: var(--portfolio-muted);
 }
 
@@ -109,7 +109,7 @@
     padding-block: 22px 32px;
     border-top: 1px solid var(--portfolio-line);
     color: var(--portfolio-muted);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 

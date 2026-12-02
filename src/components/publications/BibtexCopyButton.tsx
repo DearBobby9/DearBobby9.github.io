@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type BibtexCopyButtonProps = {
@@ -30,7 +29,6 @@ export function BibtexCopyButton({
 
     return (
         <Button onClick={handleCopy} {...buttonProps}>
-            <Copy className="h-3.5 w-3.5 mr-1" />
             {copied ? copiedText : idleText}
         </Button>
     );

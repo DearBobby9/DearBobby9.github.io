@@ -5,7 +5,7 @@
     margin-top: 30px;
     border-block: 1px solid var(--portfolio-line);
     background: var(--portfolio-background);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.6;
     scroll-margin-top: 24px;
 }

@@ -336,7 +336,7 @@
     display: block;
     margin-top: 8px;
     color: var(--muted-foreground);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
@@ -349,7 +349,7 @@
   .mdx-content figcaption {
     margin-top: 10px;
     color: var(--muted-foreground);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
@@ -370,7 +370,7 @@
     border-radius: 3px;
     background: var(--muted);
     color: var(--foreground);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
     white-space: pre;
     overflow-wrap: normal;
@@ -407,7 +407,7 @@
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.6;
   }
 
