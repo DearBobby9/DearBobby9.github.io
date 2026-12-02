@@ -11,7 +11,7 @@
 .home :is(h1, h2, h3, h4, p) {
     margin: 0;
     font-family: inherit;
-    font-weight: 400;
+    font-weight: 430;
     letter-spacing: normal;
     text-wrap: pretty;
 }
@@ -41,7 +41,7 @@
 
 .identity h1 {
     font-size: clamp(27px, 3.4vw, 34px);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.035em;
 }
@@ -134,7 +134,7 @@
 
 .sectionHeading h2 {
     font-size: 20px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.02em;
 }
@@ -154,7 +154,7 @@
     margin-bottom: 22px;
     color: var(--portfolio-muted);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .researchList {
@@ -204,7 +204,7 @@
 
 .projectHeading h4 {
     font-size: 18px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.45;
     letter-spacing: -0.015em;
 }
@@ -271,7 +271,7 @@
 
 .publication h3 {
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.6;
 }
 
@@ -284,7 +284,7 @@
 
 .authors strong {
     color: var(--portfolio-text);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .citationButton {
@@ -297,7 +297,7 @@
     color: inherit;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 430;
     box-shadow: none;
 }
 
@@ -435,4 +435,13 @@
         flex-direction: column;
         gap: 6px;
     }
+}
+
+/* paper restyle: data in mono */
+.projectYear,
+.publication .venue,
+.updateYear,
+.readingTime {
+    font-family: var(--font-code);
+    font-size: 12px;
 }

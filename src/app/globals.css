@@ -5,6 +5,10 @@
 
 /* Shared typography and color tokens for every public page. */
 
+@font-face { font-family: "Leon Sans"; src: url("/fonts/LeonSans-VF.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "OpenMono"; src: url("/fonts/OpenMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenMono"; src: url("/fonts/OpenMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -51,17 +55,17 @@
 
 :root {
   --radius: 0.25rem;
-  --portfolio-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --portfolio-font: "Leon Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-body: var(--portfolio-font);
   --font-heading: var(--portfolio-font);
-  --font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-code: "OpenMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --font-mono: var(--font-code);
 
-  --portfolio-background: #fafaf8;
-  --portfolio-text: #272724;
-  --portfolio-muted: #686861;
-  --portfolio-line: #deded7;
-  --portfolio-image-line: #e8e8e2;
+  --portfolio-background: #f3f1ec;
+  --portfolio-text: #1f1e1c;
+  --portfolio-muted: #64625d;
+  --portfolio-line: #d9d7d2;
+  --portfolio-image-line: #e3e1db;
 
   --background: var(--portfolio-background);
   --foreground: var(--portfolio-text);
@@ -71,11 +75,11 @@
   --popover-foreground: var(--portfolio-text);
   --primary: var(--portfolio-text);
   --primary-foreground: var(--portfolio-background);
-  --secondary: #efefeb;
+  --secondary: #ebe9e3;
   --secondary-foreground: var(--portfolio-text);
-  --muted: #efefeb;
+  --muted: #ebe9e3;
   --muted-foreground: var(--portfolio-muted);
-  --accent: #efefeb;
+  --accent: #ebe9e3;
   --accent-foreground: var(--portfolio-text);
   --destructive: #b42318;
   --border: var(--portfolio-line);
@@ -97,14 +101,14 @@
 }
 
 .dark {
-  --portfolio-background: #171716;
-  --portfolio-text: #eeeee9;
-  --portfolio-muted: #a7a7a0;
-  --portfolio-line: #393936;
-  --portfolio-image-line: #393936;
-  --secondary: #252523;
-  --muted: #252523;
-  --accent: #252523;
+  --portfolio-background: #1f1e1c;
+  --portfolio-text: #f3f1ec;
+  --portfolio-muted: #a3a19f;
+  --portfolio-line: #3b3a38;
+  --portfolio-image-line: #3b3a38;
+  --secondary: #292826;
+  --muted: #292826;
+  --accent: #292826;
   --destructive: #ff938a;
   --chart-3: #67b7ce;
 }
@@ -122,7 +126,7 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-body);
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 430;
     line-height: 1.75;
   }
 
@@ -133,7 +137,7 @@
   h5,
   h6 {
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: 600;
     text-wrap: pretty;
   }
 
@@ -157,7 +161,7 @@
 
   p {
     font-size: 1rem;
-    font-weight: 400;
+    font-weight: 430;
     line-height: 1.75;
     text-wrap: pretty;
   }

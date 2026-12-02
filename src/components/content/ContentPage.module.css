@@ -35,7 +35,7 @@
 
 .page .title {
     font-size: clamp(28px, 3.5vw, 38px);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.25;
     overflow-wrap: anywhere;
@@ -81,7 +81,7 @@
 
 .authors strong {
     color: var(--portfolio-text);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .tags {
@@ -130,7 +130,7 @@
     color: inherit;
     font-family: inherit;
     font-size: inherit;
-    font-weight: 400;
+    font-weight: 430;
     box-shadow: none;
     white-space: normal;
     cursor: pointer;
@@ -262,7 +262,7 @@
 }
 
 .aboutBody strong {
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .timelineSection {
@@ -273,7 +273,7 @@
 
 .timelineSection h2 {
     font-size: 20px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .timeline {
@@ -300,7 +300,7 @@
 
 .timeline h3 {
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.6;
 }
 
@@ -314,15 +314,16 @@
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 2px 18px;
     margin-top: 30px;
 }
 
 .filterButton {
     min-height: 38px;
-    padding: 7px 12px;
-    border: 1px solid var(--portfolio-line);
-    border-radius: 4px;
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    border-radius: 0;
     background: transparent;
     color: var(--portfolio-muted);
     font-size: 13px;
@@ -332,13 +333,11 @@
 
 .filterButton:hover {
     color: var(--portfolio-text);
-    border-color: var(--portfolio-muted);
 }
 
 .filterButton[aria-pressed="true"] {
-    border-color: var(--portfolio-text);
-    background: var(--portfolio-text);
-    color: var(--portfolio-background);
+    border-bottom-color: var(--portfolio-text);
+    color: var(--portfolio-text);
 }
 
 .page .resultCount {
@@ -365,7 +364,7 @@
 
 .postItem h2 {
     font-size: 20px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.5;
 }
@@ -439,4 +438,12 @@
     .postItem .description {
         font-size: 15px;
     }
+}
+
+/* paper restyle: data in mono */
+.period,
+.page .metadata,
+.tags {
+    font-family: var(--font-code);
+    font-size: 12px;
 }
