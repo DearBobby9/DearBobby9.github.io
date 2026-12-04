@@ -257,7 +257,7 @@ body.card-mode .masthead, body.card-mode .hero, body.card-mode .block:not(.card-
 body.card-mode .page { padding-top: 8px; padding-bottom: 28px; }
 body.card-mode .block.card-on { padding-top: 32px; }
 body.card-mode .card-on > .prose, body.card-mode .card-on > .note { display: none; }
-body.card-mode .card-on::after { content: "Three-run results · an internal personal bench for Mac · Dec 2026"; display: block; margin-top: 18px; font: 12px var(--mono); color: var(--ink-3); }
+body.card-mode .card-on::after { content: "Three-run results · MacLocalBench · Dec 2026"; display: block; margin-top: 18px; font: 12px var(--mono); color: var(--ink-3); }
 body.og-mode .theme-btn { display: none; }
 
 body.og-mode .page { max-width: 1200px; padding: 0 72px; }

@@ -12,6 +12,12 @@ export const updates: Update[] = [
     {
         year: "2026",
         type: "Project",
+        title: "I open-sourced MacLocalBench v0.1, my personal benchmark for local models on a Mac. Next, I want to build a one-command way for anyone to make their own.",
+        href: "https://github.com/DearBobby9/MacLocalBench-v0.1",
+    },
+    {
+        year: "2026",
+        type: "Project",
         title: "Can a local model handle my personal tasks? Early results from 13 models on a Mac.",
         href: "/blog/local-models-on-personal-tasks/",
     },

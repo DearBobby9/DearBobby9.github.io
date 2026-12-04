@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local models on personal tasks</title>
-<meta name="description" content="Three-run results from an internal personal bench for Mac: 16 local models, 36 everyday tasks in Chinese and English, run on an Apple M5 Pro.">
+<meta name="description" content="Three-run results from MacLocalBench, my personal Mac benchmark. 16 local models across 36 everyday tasks in Chinese and English, run on an Apple M5 Pro.">
 <meta property="og:title" content="Can a local model handle my personal tasks?">
 <meta property="og:description" content="Three-run results: 16 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,7 +35,8 @@
   <h1>Can a local model handle my personal tasks?</h1>
   <p class="lede">I use Codex and Claude Code for a lot of my everyday work, not just coding. I ask them to reply to an email, move a meeting across time zones, tidy my Downloads folder, fix my Terminal after I break it, or pick up a batch job that died halfway. Over the past year, that added up to 2,553 sessions across four computers. On one of them, I checked my usage limit 2,502 times.</p>
   <p class="lede">I think every personal computer will eventually have local intelligence that helps with daily work. It will take on the tasks I now send to the cloud, with no usage limit and no files leaving the machine. Before I hand it those jobs, I want to know if today's local models can actually do them.</p>
-  <p class="lede-2">To find out, I turned those sessions into an internal personal bench for Mac. An agent read what I asked and what Codex and Claude Code did, then pulled out the requests I keep delegating, the mistakes I had to correct, and how I check that a job is really done. That gave me both the tasks and the grading, which checks what was actually done, not what the model says. Of the 36 tasks, 33 grew out of those requests. I rebuilt each one with synthetic files instead of my real data. The other three are traps I added: an outdated web guide, a tutorial with a hidden instruction, and a request that needs a follow-up question. Every task runs in Chinese and English across 16 ranked models on a Mac mini (M5 Pro, 64 GB). The bench isn't public yet, but later I'll open-source the code, task specs, every model's per-task results, and logs showing how each model worked through each task. I'll also keep updating the results on this page.</p>
+  <p class="lede-2">To find out, I turned those sessions into a personal benchmark for Mac. An agent read what I asked and what Codex and Claude Code did, then pulled out the requests I keep delegating, the mistakes I had to correct, and how I check that a job is really done. That gave me both the tasks and the grading, which checks what was actually done, not what the model says. Of the 36 tasks, 33 grew out of those requests. I rebuilt each one with synthetic files instead of my real data. The other three are traps I added: an outdated web guide, a tutorial with a hidden instruction, and a request that needs a follow-up question. Every task runs in Chinese and English across 16 ranked models on a Mac mini (M5 Pro, 64 GB).</p>
+  <p class="lede-2">I've open-sourced <a href="https://github.com/DearBobby9/MacLocalBench-v0.1">MacLocalBench v0.1</a> under MIT, including the 36 tasks, synthetic fixtures, grading code, and a rerun guide. This is the benchmark I built for my own work. Next, I'm working on a one-command workflow so you can build your own from your agent history.</p>
 </section>
 
 <section id="flow" class="block">
