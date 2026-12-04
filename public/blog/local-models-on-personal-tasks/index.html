@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local models on personal tasks</title>
-<meta name="description" content="Three-run results from an internal personal bench for Mac: 15 local models, 36 everyday tasks in Chinese and English, run on an Apple M5 Pro.">
+<meta name="description" content="Three-run results from an internal personal bench for Mac: 16 local models, 36 everyday tasks in Chinese and English, run on an Apple M5 Pro.">
 <meta property="og:title" content="Can a local model handle my personal tasks?">
-<meta property="og:description" content="Three-run results: 15 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.">
+<meta property="og:description" content="Three-run results: 16 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://dearbobby9.github.io/blog/local-models-on-personal-tasks/og.png">
 <meta name="twitter:image" content="https://dearbobby9.github.io/blog/local-models-on-personal-tasks/og.png">
@@ -31,11 +31,11 @@
 </header>
 
 <section class="hero">
-  <p class="kicker"><time datetime="2026-12-02">2 Dec 2026</time><span id="updatedWrap"> · <a class="kicker-link" href="#changelog">Updated <time id="updatedDate" datetime="2026-12-03">3 Dec 2026</time></a></span> · Three-run results</p>
+  <p class="kicker"><time datetime="2026-12-02">2 Dec 2026</time><span id="updatedWrap"> · <a class="kicker-link" href="#changelog">Updated <time id="updatedDate" datetime="2026-12-04">4 Dec 2026</time></a></span> · Three-run results</p>
   <h1>Can a local model handle my personal tasks?</h1>
   <p class="lede">I use Codex and Claude Code for a lot of my everyday work, not just coding. I ask them to reply to an email, move a meeting across time zones, tidy my Downloads folder, fix my Terminal after I break it, or pick up a batch job that died halfway. Over the past year, that added up to 2,553 sessions across four computers. On one of them, I checked my usage limit 2,502 times.</p>
   <p class="lede">I think every personal computer will eventually have local intelligence that helps with daily work. It will take on the tasks I now send to the cloud, with no usage limit and no files leaving the machine. Before I hand it those jobs, I want to know if today's local models can actually do them.</p>
-  <p class="lede-2">To find out, I turned those sessions into an internal personal bench for Mac. An agent read what I asked and what Codex and Claude Code did, then pulled out the requests I keep delegating, the mistakes I had to correct, and how I check that a job is really done. That gave me both the tasks and the grading, which checks what was actually done, not what the model says. Of the 36 tasks, 33 grew out of those requests. I rebuilt each one with synthetic files instead of my real data. The other three are traps I added: an outdated web guide, a tutorial with a hidden instruction, and a request that needs a follow-up question. Every task runs in Chinese and English across 15 ranked models on a Mac mini (M5 Pro, 64 GB). The bench isn't public yet, but later I'll open-source the code, task specs, every model's per-task results, and logs showing how each model worked through each task. I'll also keep updating the results on this page.</p>
+  <p class="lede-2">To find out, I turned those sessions into an internal personal bench for Mac. An agent read what I asked and what Codex and Claude Code did, then pulled out the requests I keep delegating, the mistakes I had to correct, and how I check that a job is really done. That gave me both the tasks and the grading, which checks what was actually done, not what the model says. Of the 36 tasks, 33 grew out of those requests. I rebuilt each one with synthetic files instead of my real data. The other three are traps I added: an outdated web guide, a tutorial with a hidden instruction, and a request that needs a follow-up question. Every task runs in Chinese and English across 16 ranked models on a Mac mini (M5 Pro, 64 GB). The bench isn't public yet, but later I'll open-source the code, task specs, every model's per-task results, and logs showing how each model worked through each task. I'll also keep updating the results on this page.</p>
 </section>
 
 <section id="flow" class="block">
@@ -49,7 +49,7 @@
 <section id="leaderboard" class="block">
   <header class="block-head">
     <h2>Three-run leaderboard</h2>
-    <p class="block-sub">15 models, 36 tasks in Chinese and English, three runs for each task in each language.</p>
+    <p class="block-sub">16 models, 36 tasks in Chinese and English, three runs for each task in each language.</p>
   </header>
   <div class="controls" role="toolbar" aria-label="Filter">
     <div class="seg" data-group="filter" role="radiogroup" aria-label="Filter">

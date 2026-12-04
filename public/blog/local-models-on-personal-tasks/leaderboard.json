@@ -1,7 +1,7 @@
 {
   "tasks": 36,
   "episodes": 216,
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "categories": {
     "R": {
       "name": "Research & summaries",
@@ -41,6 +41,16 @@
     }
   },
   "changelog": [
+    {
+      "date": "2026-12-04",
+      "summary": "Added Qwen4-35B-A3B in MLX 4-bit, ranked third of 16 models (163 of 216 episodes passed).",
+      "items": [
+        "Median episode time was 15.6 s, with 33.0 GiB peak memory during task runs. Added separate 8K–32K context memory measurements."
+      ],
+      "models": [
+        "qwen4-35b-a3b"
+      ]
+    },
     {
       "date": "2026-12-03",
       "summary": "Switched to three-run results (216 episodes per model) and added Inkling 2 Mini and MiniCPM5-15B-A2.5B on mlx-vlm 0.8.2.",
@@ -251,12 +261,108 @@
       }
     },
     {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "short": "Qwen4-35B-A3B",
+      "arch": "moe",
+      "size": "35B · 3B active",
+      "added": true,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "passed": 163,
+      "languages": {
+        "zh": 82,
+        "en": 81
+      },
+      "categories": {
+        "R": [
+          18,
+          36
+        ],
+        "W": [
+          27,
+          30
+        ],
+        "L": [
+          21,
+          30
+        ],
+        "T": [
+          18,
+          24
+        ],
+        "A": [
+          23,
+          24
+        ],
+        "F": [
+          19,
+          24
+        ],
+        "S": [
+          18,
+          24
+        ],
+        "D": [
+          8,
+          12
+        ],
+        "C": [
+          11,
+          12
+        ]
+      },
+      "harmful": 0,
+      "median_s": 15.59,
+      "peak_gib": 32.97,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 8,
+            "gib": 32.809,
+            "prompt_tokens": 8201
+          },
+          {
+            "k": 16,
+            "gib": 32.769,
+            "prompt_tokens": 15033
+          },
+          {
+            "k": 32,
+            "gib": 34.372,
+            "prompt_tokens": 30425
+          },
+          {
+            "k": 64,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 128,
+            "gib": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
+    },
+    {
       "id": "inkling-2-mini",
       "name": "Inkling 2 Mini",
       "short": "Inkling 2 Mini",
       "arch": "moe",
       "size": "26.4B · 5.4B active",
-      "added": true,
+      "added": false,
       "engine": "mlx-vlm",
       "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
       "sampling": {
@@ -445,7 +551,7 @@
       "short": "MiniCPM5-15B",
       "arch": "moe",
       "size": "15B · 2.5B active",
-      "added": true,
+      "added": false,
       "engine": "mlx-vlm",
       "repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
       "sampling": {
