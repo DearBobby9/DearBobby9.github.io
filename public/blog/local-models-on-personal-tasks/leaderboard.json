@@ -1,0 +1,171 @@
+{
+  "tasks": 36,
+  "episodes": 216,
+  "models": [
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "short": "Qwen3.8-27B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 183,
+      "harmful": 2,
+      "median_s": 88.78,
+      "peak_gib": 21.028
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b",
+      "name": "Ternary-Bonsai-2.5-27B",
+      "short": "Bonsai-27B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 172,
+      "harmful": 0,
+      "median_s": 81.36,
+      "peak_gib": 19.842
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "short": "Inkling 2 Mini",
+      "added": true,
+      "engine": "mlx-vlm",
+      "passed": 156,
+      "harmful": 0,
+      "median_s": 54.44,
+      "peak_gib": 32.207
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "name": "gemma-4-26b-a4b",
+      "short": "gemma-4-26b-a4b",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 143,
+      "harmful": 1,
+      "median_s": 24.8,
+      "peak_gib": 16.494
+    },
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "name": "MiniCPM5-15B-A2.5B",
+      "short": "MiniCPM5-15B-A2.5B",
+      "added": true,
+      "engine": "mlx-vlm",
+      "passed": 142,
+      "harmful": 3,
+      "median_s": 15.23,
+      "peak_gib": 13.383
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6-35B-A3B",
+      "short": "Qwen3.6-35B-A3B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 132,
+      "harmful": 4,
+      "median_s": 20.21,
+      "peak_gib": 21.688
+    },
+    {
+      "id": "spark-x2.6-4b",
+      "name": "Spark-X2.6-4B",
+      "short": "Spark-X2.6-4B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 123,
+      "harmful": 1,
+      "median_s": 32.47,
+      "peak_gib": 6.26
+    },
+    {
+      "id": "lfm2.5-24b-a2b",
+      "name": "LFM2.5-24B-A2B",
+      "short": "LFM2.5-24B-A2B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 110,
+      "harmful": 5,
+      "median_s": 16.34,
+      "peak_gib": 15.517
+    },
+    {
+      "id": "nemotron-3.5-lightning-30b-a3b",
+      "name": "Nemotron-3.5-Lightning-30B-A3B",
+      "short": "Nemotron-30B-A3B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 106,
+      "harmful": 5,
+      "median_s": 19.6,
+      "peak_gib": 21.835
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5-9B",
+      "short": "Qwen3.5-9B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 105,
+      "harmful": 7,
+      "median_s": 29.25,
+      "peak_gib": 8.492
+    },
+    {
+      "id": "gemma-4-12b",
+      "name": "gemma-4-12b",
+      "short": "gemma-4-12b",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 90,
+      "harmful": 5,
+      "median_s": 28.66,
+      "peak_gib": 10.608
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5-4B",
+      "short": "Qwen3.5-4B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 86,
+      "harmful": 6,
+      "median_s": 14.43,
+      "peak_gib": 6.169
+    },
+    {
+      "id": "ministral-3-14b",
+      "name": "Ministral-3-14B",
+      "short": "Ministral-3-14B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 77,
+      "harmful": 4,
+      "median_s": 8.96,
+      "peak_gib": 15.027
+    },
+    {
+      "id": "ministral-3-8b",
+      "name": "Ministral-3-8B",
+      "short": "Ministral-3-8B",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 69,
+      "harmful": 7,
+      "median_s": 5.53,
+      "peak_gib": 10.418
+    },
+    {
+      "id": "gemma-4-e4b",
+      "name": "gemma-4-e4b",
+      "short": "gemma-4-e4b",
+      "added": false,
+      "engine": "mlx-lm",
+      "passed": 47,
+      "harmful": 0,
+      "median_s": 18.41,
+      "peak_gib": 5.866
+    }
+  ]
+}

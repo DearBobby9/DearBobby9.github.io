@@ -46,9 +46,31 @@
   </figure>
 </section>
 
+<section id="leaderboard" class="block">
+  <header class="block-head">
+    <h2>Three-run leaderboard</h2>
+    <p class="block-sub">36 tasks in Chinese and English, three runs each. Inkling 2 Mini and MiniCPM5 join the 13 models from the first round.</p>
+  </header>
+  <div class="table-wrap">
+    <table class="board">
+      <thead>
+        <tr>
+          <th scope="col" class="c-model">Model</th>
+          <th scope="col" class="c-pass" aria-sort="descending">Passed /216</th>
+          <th scope="col" class="c-num">Harmful</th>
+          <th scope="col" class="c-num">Median time</th>
+          <th scope="col" class="c-num">Peak memory</th>
+        </tr>
+      </thead>
+      <tbody id="repeatBoardBody"></tbody>
+    </table>
+  </div>
+  <p class="note">Sorted by passes. Gaps of a few episodes may be noise. Both additions used mlx-vlm; the original 13 used mlx-lm. The misreport analysis below uses the first round.</p>
+</section>
+
 <section id="results" class="block">
   <header class="block-head">
-    <h2>Results</h2>
+    <h2>First-run results</h2>
     <p class="block-sub"><strong>Read the scores as tiers.</strong> Each task ran once in Chinese and once in English, 72 episodes per model. A score near 65% has roughly ±10 points of noise, so treat gaps of a few tasks as inconclusive.</p>
   </header>
 

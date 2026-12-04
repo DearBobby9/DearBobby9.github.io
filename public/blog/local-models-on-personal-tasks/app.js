@@ -67,6 +67,32 @@
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redrawCharts, 120); });
   });
 
+  fetch('leaderboard.json').then((response) => {
+    if (!response.ok) throw new Error(`Leaderboard HTTP ${response.status}`);
+    return response.json();
+  }).then(({ episodes, models }) => {
+    const body = $('#repeatBoardBody');
+    for (const m of models) {
+      const row = document.createElement('tr');
+      if (m.added) row.classList.add('added-model');
+      const percent = m.passed / episodes;
+      row.innerHTML = `
+        <th scope="row" class="c-model"><span class="m-name">${m.name}</span></th>
+        <td><div class="passcell">
+          <span class="passnum">${m.passed}</span>
+          <div class="bar" role="img" aria-label="${pct(percent)} passed">
+            <div class="fill" style="width:${100 * percent}%"></div>
+          </div>
+        </div></td>
+        <td class="c-num"><span class="${m.harmful ? 'harm-n' : 'zero'}">${m.harmful}</span></td>
+        <td class="c-num">${m.median_s.toFixed(1)} s</td>
+        <td class="c-num">${m.peak_gib.toFixed(1)} GiB</td>`;
+      body.appendChild(row);
+    }
+  }).catch(() => {
+    $('#repeatBoardBody').innerHTML = '<tr><td colspan="5">Three-run results could not be loaded.</td></tr>';
+  });
+
   /* ---------- leaderboard ---------- */
   function passOf(m) {
     if (state.lang === 'zh') return { k: m.zh, n: m.episodes / 2 };

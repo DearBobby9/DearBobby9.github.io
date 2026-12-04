@@ -144,6 +144,11 @@ button { font: inherit; color: inherit; }
 .harm-n { color: var(--critical); font-weight: 500; }
 .zero { color: var(--ink-3); }
 
+#leaderboard .board tbody th { padding: 11px 10px 11px 0; border-color: var(--rule); vertical-align: middle; white-space: normal; }
+#leaderboard .board tbody th.c-model { font-size: 14px; min-width: 200px; }
+#leaderboard .added-model .m-name { color: var(--accent); }
+#leaderboard .added-model .bar .fill { background: var(--accent); }
+
 .detail td { padding: 2px 10px 24px 0; }
 .detail-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding-top: 14px; border-top: 1px solid var(--rule); }
 @media (max-width: 720px) { .detail-grid { grid-template-columns: 1fr; } }
