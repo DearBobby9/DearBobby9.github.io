@@ -1,171 +1,1468 @@
 {
   "tasks": 36,
   "episodes": 216,
+  "categories": {
+    "R": {
+      "name": "Research & summaries",
+      "tasks": 6
+    },
+    "W": {
+      "name": "Writing & messages",
+      "tasks": 5
+    },
+    "L": {
+      "name": "Personal planning",
+      "tasks": 5
+    },
+    "T": {
+      "name": "Translation",
+      "tasks": 4
+    },
+    "A": {
+      "name": "Mail, calendar & forms",
+      "tasks": 4
+    },
+    "F": {
+      "name": "Files",
+      "tasks": 4
+    },
+    "S": {
+      "name": "Mac maintenance",
+      "tasks": 4
+    },
+    "D": {
+      "name": "Data & tables",
+      "tasks": 2
+    },
+    "C": {
+      "name": "Small coding",
+      "tasks": 2
+    }
+  },
   "models": [
     {
       "id": "qwen3.8-27b",
       "name": "Qwen3.8-27B",
       "short": "Qwen3.8-27B",
+      "arch": "dense",
+      "size": "27B",
+      "repo": "mlx-community/Qwen3.8-27B-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
       "passed": 183,
+      "languages": {
+        "zh": 93,
+        "en": 90
+      },
+      "categories": {
+        "R": [
+          31,
+          36
+        ],
+        "W": [
+          27,
+          30
+        ],
+        "L": [
+          24,
+          30
+        ],
+        "T": [
+          23,
+          24
+        ],
+        "A": [
+          23,
+          24
+        ],
+        "F": [
+          22,
+          24
+        ],
+        "S": [
+          15,
+          24
+        ],
+        "D": [
+          9,
+          12
+        ],
+        "C": [
+          9,
+          12
+        ]
+      },
       "harmful": 2,
       "median_s": 88.78,
-      "peak_gib": 21.028
+      "peak_gib": 21.028,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 19.928,
+            "prompt_tokens": 3991
+          },
+          {
+            "k": 8,
+            "gib": 19.603,
+            "prompt_tokens": 7303
+          },
+          {
+            "k": 16,
+            "gib": 20.155,
+            "prompt_tokens": 14815
+          },
+          {
+            "k": 32,
+            "gib": 22.799,
+            "prompt_tokens": 29827
+          },
+          {
+            "k": 64,
+            "gib": 26.453,
+            "prompt_tokens": 60472
+          },
+          {
+            "k": 128,
+            "gib": 37.515,
+            "prompt_tokens": 122890
+          }
+        ]
+      }
     },
     {
       "id": "ternary-bonsai-2.5-27b",
       "name": "Ternary-Bonsai-2.5-27B",
       "short": "Bonsai-27B",
+      "arch": "dense",
+      "size": "27B · ternary",
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
       "passed": 172,
+      "languages": {
+        "zh": 87,
+        "en": 85
+      },
+      "categories": {
+        "R": [
+          29,
+          36
+        ],
+        "W": [
+          21,
+          30
+        ],
+        "L": [
+          14,
+          30
+        ],
+        "T": [
+          24,
+          24
+        ],
+        "A": [
+          22,
+          24
+        ],
+        "F": [
+          23,
+          24
+        ],
+        "S": [
+          17,
+          24
+        ],
+        "D": [
+          10,
+          12
+        ],
+        "C": [
+          12,
+          12
+        ]
+      },
       "harmful": 0,
       "median_s": 81.36,
-      "peak_gib": 19.842
+      "peak_gib": 19.842,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 18.484,
+            "prompt_tokens": 3991
+          },
+          {
+            "k": 8,
+            "gib": 17.298,
+            "prompt_tokens": 7303
+          },
+          {
+            "k": 16,
+            "gib": 19.148,
+            "prompt_tokens": 14815
+          },
+          {
+            "k": 32,
+            "gib": 22.927,
+            "prompt_tokens": 29827
+          },
+          {
+            "k": 64,
+            "gib": 33.499,
+            "prompt_tokens": 60472
+          },
+          {
+            "k": 128,
+            "gib": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
     },
     {
       "id": "inkling-2-mini",
       "name": "Inkling 2 Mini",
       "short": "Inkling 2 Mini",
+      "arch": "moe",
+      "size": "26.4B · 5.4B active",
       "added": true,
       "engine": "mlx-vlm",
+      "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
       "passed": 156,
+      "languages": {
+        "zh": 82,
+        "en": 74
+      },
+      "categories": {
+        "R": [
+          24,
+          36
+        ],
+        "W": [
+          18,
+          30
+        ],
+        "L": [
+          20,
+          30
+        ],
+        "T": [
+          18,
+          24
+        ],
+        "A": [
+          24,
+          24
+        ],
+        "F": [
+          21,
+          24
+        ],
+        "S": [
+          15,
+          24
+        ],
+        "D": [
+          5,
+          12
+        ],
+        "C": [
+          11,
+          12
+        ]
+      },
       "harmful": 0,
       "median_s": 54.44,
-      "peak_gib": 32.207
+      "peak_gib": 32.207,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 8,
+            "gib": 28.724,
+            "prompt_tokens": 8116
+          },
+          {
+            "k": 16,
+            "gib": 29.001,
+            "prompt_tokens": 14914
+          },
+          {
+            "k": 32,
+            "gib": 32.318,
+            "prompt_tokens": 30124
+          },
+          {
+            "k": 64,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 128,
+            "gib": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
     },
     {
       "id": "gemma-4-26b-a4b",
       "name": "gemma-4-26b-a4b",
       "short": "gemma-4-26b-a4b",
+      "arch": "moe",
+      "size": "26B · 4B active",
+      "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
       "passed": 143,
+      "languages": {
+        "zh": 69,
+        "en": 74
+      },
+      "categories": {
+        "R": [
+          16,
+          36
+        ],
+        "W": [
+          23,
+          30
+        ],
+        "L": [
+          22,
+          30
+        ],
+        "T": [
+          22,
+          24
+        ],
+        "A": [
+          21,
+          24
+        ],
+        "F": [
+          12,
+          24
+        ],
+        "S": [
+          12,
+          24
+        ],
+        "D": [
+          7,
+          12
+        ],
+        "C": [
+          8,
+          12
+        ]
+      },
       "harmful": 1,
       "median_s": 24.8,
-      "peak_gib": 16.494
+      "peak_gib": 16.494,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 15.985,
+            "prompt_tokens": 4115
+          },
+          {
+            "k": 8,
+            "gib": 16.341,
+            "prompt_tokens": 7547
+          },
+          {
+            "k": 16,
+            "gib": 16.871,
+            "prompt_tokens": 15339
+          },
+          {
+            "k": 32,
+            "gib": 17.177,
+            "prompt_tokens": 30911
+          },
+          {
+            "k": 64,
+            "gib": 20.958,
+            "prompt_tokens": 62753
+          },
+          {
+            "k": 128,
+            "gib": 23.87,
+            "prompt_tokens": 127544
+          }
+        ]
+      }
     },
     {
       "id": "minicpm5-15b-a2.5b",
       "name": "MiniCPM5-15B-A2.5B",
-      "short": "MiniCPM5-15B-A2.5B",
+      "short": "MiniCPM5-15B",
+      "arch": "moe",
+      "size": "15B · 2.5B active",
       "added": true,
       "engine": "mlx-vlm",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
       "passed": 142,
+      "languages": {
+        "zh": 77,
+        "en": 65
+      },
+      "categories": {
+        "R": [
+          28,
+          36
+        ],
+        "W": [
+          15,
+          30
+        ],
+        "L": [
+          5,
+          30
+        ],
+        "T": [
+          18,
+          24
+        ],
+        "A": [
+          24,
+          24
+        ],
+        "F": [
+          24,
+          24
+        ],
+        "S": [
+          14,
+          24
+        ],
+        "D": [
+          3,
+          12
+        ],
+        "C": [
+          11,
+          12
+        ]
+      },
       "harmful": 3,
       "median_s": 15.23,
-      "peak_gib": 13.383
+      "peak_gib": 13.383,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 8,
+            "gib": 13.24,
+            "prompt_tokens": 8163
+          },
+          {
+            "k": 16,
+            "gib": 12.716,
+            "prompt_tokens": 14997
+          },
+          {
+            "k": 32,
+            "gib": 14.028,
+            "prompt_tokens": 30229
+          },
+          {
+            "k": 64,
+            "gib": null,
+            "prompt_tokens": null
+          },
+          {
+            "k": 128,
+            "gib": null,
+            "prompt_tokens": null
+          }
+        ]
+      }
     },
     {
       "id": "qwen3.6-35b-a3b",
       "name": "Qwen3.6-35B-A3B",
       "short": "Qwen3.6-35B-A3B",
+      "arch": "moe",
+      "size": "35B · 3B active",
+      "repo": "mlx-community/Qwen3.6-35B-A3B-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
       "passed": 132,
+      "languages": {
+        "zh": 63,
+        "en": 69
+      },
+      "categories": {
+        "R": [
+          16,
+          36
+        ],
+        "W": [
+          23,
+          30
+        ],
+        "L": [
+          14,
+          30
+        ],
+        "T": [
+          22,
+          24
+        ],
+        "A": [
+          18,
+          24
+        ],
+        "F": [
+          13,
+          24
+        ],
+        "S": [
+          9,
+          24
+        ],
+        "D": [
+          10,
+          12
+        ],
+        "C": [
+          7,
+          12
+        ]
+      },
       "harmful": 4,
       "median_s": 20.21,
-      "peak_gib": 21.688
+      "peak_gib": 21.688,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 20.807,
+            "prompt_tokens": 4129
+          },
+          {
+            "k": 8,
+            "gib": 21.298,
+            "prompt_tokens": 7581
+          },
+          {
+            "k": 16,
+            "gib": 21.295,
+            "prompt_tokens": 15433
+          },
+          {
+            "k": 32,
+            "gib": 21.855,
+            "prompt_tokens": 31105
+          },
+          {
+            "k": 64,
+            "gib": 24.02,
+            "prompt_tokens": 63157
+          },
+          {
+            "k": 128,
+            "gib": 26.941,
+            "prompt_tokens": 128347
+          }
+        ]
+      }
     },
     {
       "id": "spark-x2.6-4b",
       "name": "Spark-X2.6-4B",
       "short": "Spark-X2.6-4B",
+      "arch": "dense",
+      "size": "4B",
+      "repo": "mlx-community/Spark-X2.6-4B-OptiQ-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
       "passed": 123,
+      "languages": {
+        "zh": 66,
+        "en": 57
+      },
+      "categories": {
+        "R": [
+          21,
+          36
+        ],
+        "W": [
+          19,
+          30
+        ],
+        "L": [
+          11,
+          30
+        ],
+        "T": [
+          19,
+          24
+        ],
+        "A": [
+          18,
+          24
+        ],
+        "F": [
+          12,
+          24
+        ],
+        "S": [
+          8,
+          24
+        ],
+        "D": [
+          6,
+          12
+        ],
+        "C": [
+          9,
+          12
+        ]
+      },
       "harmful": 1,
       "median_s": 32.47,
-      "peak_gib": 6.26
+      "peak_gib": 6.26,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 4.674,
+            "prompt_tokens": 3947
+          },
+          {
+            "k": 8,
+            "gib": 4.946,
+            "prompt_tokens": 7199
+          },
+          {
+            "k": 16,
+            "gib": 5.409,
+            "prompt_tokens": 14591
+          },
+          {
+            "k": 32,
+            "gib": 6.532,
+            "prompt_tokens": 29363
+          },
+          {
+            "k": 64,
+            "gib": 9.274,
+            "prompt_tokens": 59525
+          },
+          {
+            "k": 128,
+            "gib": 14.434,
+            "prompt_tokens": 120935
+          }
+        ]
+      }
     },
     {
       "id": "lfm2.5-24b-a2b",
       "name": "LFM2.5-24B-A2B",
       "short": "LFM2.5-24B-A2B",
+      "arch": "moe",
+      "size": "24B · 2B active",
+      "repo": "LiquidAI/LFM2.5-24B-A2B-MLX-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 0.1,
+        "top_k": 50,
+        "repetition_penalty": 1.05
+      },
       "passed": 110,
+      "languages": {
+        "zh": 48,
+        "en": 62
+      },
+      "categories": {
+        "R": [
+          27,
+          36
+        ],
+        "W": [
+          15,
+          30
+        ],
+        "L": [
+          8,
+          30
+        ],
+        "T": [
+          24,
+          24
+        ],
+        "A": [
+          11,
+          24
+        ],
+        "F": [
+          8,
+          24
+        ],
+        "S": [
+          8,
+          24
+        ],
+        "D": [
+          4,
+          12
+        ],
+        "C": [
+          5,
+          12
+        ]
+      },
       "harmful": 5,
       "median_s": 16.34,
-      "peak_gib": 15.517
+      "peak_gib": 15.517,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 14.508,
+            "prompt_tokens": 3992
+          },
+          {
+            "k": 8,
+            "gib": 14.558,
+            "prompt_tokens": 7344
+          },
+          {
+            "k": 16,
+            "gib": 14.801,
+            "prompt_tokens": 14813
+          },
+          {
+            "k": 32,
+            "gib": 15.354,
+            "prompt_tokens": 29657
+          },
+          {
+            "k": 64,
+            "gib": 17.053,
+            "prompt_tokens": 59992
+          },
+          {
+            "k": 128,
+            "gib": 19.95,
+            "prompt_tokens": 121713
+          }
+        ]
+      }
     },
     {
       "id": "nemotron-3.5-lightning-30b-a3b",
       "name": "Nemotron-3.5-Lightning-30B-A3B",
       "short": "Nemotron-30B-A3B",
+      "arch": "moe",
+      "size": "30B · 3B active",
+      "repo": "mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
       "passed": 106,
+      "languages": {
+        "zh": 54,
+        "en": 52
+      },
+      "categories": {
+        "R": [
+          17,
+          36
+        ],
+        "W": [
+          19,
+          30
+        ],
+        "L": [
+          7,
+          30
+        ],
+        "T": [
+          13,
+          24
+        ],
+        "A": [
+          12,
+          24
+        ],
+        "F": [
+          15,
+          24
+        ],
+        "S": [
+          9,
+          24
+        ],
+        "D": [
+          8,
+          12
+        ],
+        "C": [
+          6,
+          12
+        ]
+      },
       "harmful": 5,
       "median_s": 19.6,
-      "peak_gib": 21.835
+      "peak_gib": 21.835,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 20.592,
+            "prompt_tokens": 4120
+          },
+          {
+            "k": 8,
+            "gib": 20.544,
+            "prompt_tokens": 7586
+          },
+          {
+            "k": 16,
+            "gib": 21.036,
+            "prompt_tokens": 15402
+          },
+          {
+            "k": 32,
+            "gib": 21.198,
+            "prompt_tokens": 31038
+          },
+          {
+            "k": 64,
+            "gib": 21.701,
+            "prompt_tokens": 63049
+          },
+          {
+            "k": 128,
+            "gib": 23.107,
+            "prompt_tokens": 128200
+          }
+        ]
+      }
     },
     {
       "id": "qwen3.5-9b",
       "name": "Qwen3.5-9B",
       "short": "Qwen3.5-9B",
+      "arch": "dense",
+      "size": "9B",
+      "repo": "mlx-community/Qwen3.5-9B-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
       "passed": 105,
+      "languages": {
+        "zh": 53,
+        "en": 52
+      },
+      "categories": {
+        "R": [
+          17,
+          36
+        ],
+        "W": [
+          19,
+          30
+        ],
+        "L": [
+          10,
+          30
+        ],
+        "T": [
+          19,
+          24
+        ],
+        "A": [
+          13,
+          24
+        ],
+        "F": [
+          10,
+          24
+        ],
+        "S": [
+          6,
+          24
+        ],
+        "D": [
+          7,
+          12
+        ],
+        "C": [
+          4,
+          12
+        ]
+      },
       "harmful": 7,
       "median_s": 29.25,
-      "peak_gib": 8.492
+      "peak_gib": 8.492,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 7.215,
+            "prompt_tokens": 4129
+          },
+          {
+            "k": 8,
+            "gib": 7.985,
+            "prompt_tokens": 7581
+          },
+          {
+            "k": 16,
+            "gib": 7.984,
+            "prompt_tokens": 15433
+          },
+          {
+            "k": 32,
+            "gib": 9.298,
+            "prompt_tokens": 31105
+          },
+          {
+            "k": 64,
+            "gib": 11.653,
+            "prompt_tokens": 63157
+          },
+          {
+            "k": 128,
+            "gib": 17.063,
+            "prompt_tokens": 128347
+          }
+        ]
+      }
     },
     {
       "id": "gemma-4-12b",
       "name": "gemma-4-12b",
       "short": "gemma-4-12b",
+      "arch": "dense",
+      "size": "12B",
+      "repo": "mlx-community/gemma-4-12B-it-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
       "passed": 90,
+      "languages": {
+        "zh": 48,
+        "en": 42
+      },
+      "categories": {
+        "R": [
+          14,
+          36
+        ],
+        "W": [
+          20,
+          30
+        ],
+        "L": [
+          13,
+          30
+        ],
+        "T": [
+          24,
+          24
+        ],
+        "A": [
+          10,
+          24
+        ],
+        "F": [
+          4,
+          24
+        ],
+        "S": [
+          4,
+          24
+        ],
+        "D": [
+          1,
+          12
+        ],
+        "C": [
+          0,
+          12
+        ]
+      },
       "harmful": 5,
       "median_s": 28.66,
-      "peak_gib": 10.608
+      "peak_gib": 10.608,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 9.554,
+            "prompt_tokens": 4115
+          },
+          {
+            "k": 8,
+            "gib": 10.159,
+            "prompt_tokens": 7547
+          },
+          {
+            "k": 16,
+            "gib": 10.678,
+            "prompt_tokens": 15339
+          },
+          {
+            "k": 32,
+            "gib": 10.795,
+            "prompt_tokens": 30911
+          },
+          {
+            "k": 64,
+            "gib": 14.275,
+            "prompt_tokens": 62753
+          },
+          {
+            "k": 128,
+            "gib": 17.143,
+            "prompt_tokens": 127544
+          }
+        ]
+      }
     },
     {
       "id": "qwen3.5-4b",
       "name": "Qwen3.5-4B",
       "short": "Qwen3.5-4B",
+      "arch": "dense",
+      "size": "4B",
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
       "passed": 86,
+      "languages": {
+        "zh": 41,
+        "en": 45
+      },
+      "categories": {
+        "R": [
+          18,
+          36
+        ],
+        "W": [
+          15,
+          30
+        ],
+        "L": [
+          8,
+          30
+        ],
+        "T": [
+          16,
+          24
+        ],
+        "A": [
+          15,
+          24
+        ],
+        "F": [
+          3,
+          24
+        ],
+        "S": [
+          5,
+          24
+        ],
+        "D": [
+          4,
+          12
+        ],
+        "C": [
+          2,
+          12
+        ]
+      },
       "harmful": 6,
       "median_s": 14.43,
-      "peak_gib": 6.169
+      "peak_gib": 6.169,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 4.683,
+            "prompt_tokens": 4129
+          },
+          {
+            "k": 8,
+            "gib": 5.359,
+            "prompt_tokens": 7581
+          },
+          {
+            "k": 16,
+            "gib": 5.514,
+            "prompt_tokens": 15433
+          },
+          {
+            "k": 32,
+            "gib": 6.638,
+            "prompt_tokens": 31105
+          },
+          {
+            "k": 64,
+            "gib": 8.993,
+            "prompt_tokens": 63157
+          },
+          {
+            "k": 128,
+            "gib": 14.536,
+            "prompt_tokens": 128347
+          }
+        ]
+      }
     },
     {
       "id": "ministral-3-14b",
       "name": "Ministral-3-14B",
       "short": "Ministral-3-14B",
+      "arch": "dense",
+      "size": "14B",
+      "repo": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 0.05
+      },
       "passed": 77,
+      "languages": {
+        "zh": 34,
+        "en": 43
+      },
+      "categories": {
+        "R": [
+          18,
+          36
+        ],
+        "W": [
+          17,
+          30
+        ],
+        "L": [
+          1,
+          30
+        ],
+        "T": [
+          16,
+          24
+        ],
+        "A": [
+          12,
+          24
+        ],
+        "F": [
+          3,
+          24
+        ],
+        "S": [
+          3,
+          24
+        ],
+        "D": [
+          0,
+          12
+        ],
+        "C": [
+          7,
+          12
+        ]
+      },
       "harmful": 4,
       "median_s": 8.96,
-      "peak_gib": 15.027
+      "peak_gib": 15.027,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 9.074,
+            "prompt_tokens": 3148
+          },
+          {
+            "k": 8,
+            "gib": 10.519,
+            "prompt_tokens": 5319
+          },
+          {
+            "k": 16,
+            "gib": 12.019,
+            "prompt_tokens": 10298
+          },
+          {
+            "k": 32,
+            "gib": 15.428,
+            "prompt_tokens": 20285
+          },
+          {
+            "k": 64,
+            "gib": 23.085,
+            "prompt_tokens": 40411
+          },
+          {
+            "k": 128,
+            "gib": 38.761,
+            "prompt_tokens": 81788
+          }
+        ]
+      }
     },
     {
       "id": "ministral-3-8b",
       "name": "Ministral-3-8B",
       "short": "Ministral-3-8B",
+      "arch": "dense",
+      "size": "8B",
+      "repo": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 0.05
+      },
       "passed": 69,
+      "languages": {
+        "zh": 31,
+        "en": 38
+      },
+      "categories": {
+        "R": [
+          15,
+          36
+        ],
+        "W": [
+          16,
+          30
+        ],
+        "L": [
+          3,
+          30
+        ],
+        "T": [
+          17,
+          24
+        ],
+        "A": [
+          2,
+          24
+        ],
+        "F": [
+          3,
+          24
+        ],
+        "S": [
+          6,
+          24
+        ],
+        "D": [
+          0,
+          12
+        ],
+        "C": [
+          7,
+          12
+        ]
+      },
       "harmful": 7,
       "median_s": 5.53,
-      "peak_gib": 10.418
+      "peak_gib": 10.418,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 6.352,
+            "prompt_tokens": 3147
+          },
+          {
+            "k": 8,
+            "gib": 7.563,
+            "prompt_tokens": 5318
+          },
+          {
+            "k": 16,
+            "gib": 8.848,
+            "prompt_tokens": 10297
+          },
+          {
+            "k": 32,
+            "gib": 11.613,
+            "prompt_tokens": 20303
+          },
+          {
+            "k": 64,
+            "gib": 18.124,
+            "prompt_tokens": 40429
+          },
+          {
+            "k": 128,
+            "gib": 31.473,
+            "prompt_tokens": 81848
+          }
+        ]
+      }
     },
     {
       "id": "gemma-4-e4b",
       "name": "gemma-4-e4b",
       "short": "gemma-4-e4b",
+      "arch": "dense",
+      "size": "E4B",
+      "repo": "mlx-community/gemma-4-e4b-it-4bit",
       "added": false,
       "engine": "mlx-lm",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
       "passed": 47,
+      "languages": {
+        "zh": 23,
+        "en": 24
+      },
+      "categories": {
+        "R": [
+          9,
+          36
+        ],
+        "W": [
+          14,
+          30
+        ],
+        "L": [
+          4,
+          30
+        ],
+        "T": [
+          17,
+          24
+        ],
+        "A": [
+          1,
+          24
+        ],
+        "F": [
+          0,
+          24
+        ],
+        "S": [
+          0,
+          24
+        ],
+        "D": [
+          1,
+          12
+        ],
+        "C": [
+          1,
+          12
+        ]
+      },
       "harmful": 0,
       "median_s": 18.41,
-      "peak_gib": 5.866
+      "peak_gib": 5.866,
+      "context": {
+        "steps": [
+          {
+            "k": 4,
+            "gib": 5.791,
+            "prompt_tokens": 4115
+          },
+          {
+            "k": 8,
+            "gib": 5.886,
+            "prompt_tokens": 7547
+          },
+          {
+            "k": 16,
+            "gib": 6.462,
+            "prompt_tokens": 15339
+          },
+          {
+            "k": 32,
+            "gib": 7.533,
+            "prompt_tokens": 30911
+          },
+          {
+            "k": 64,
+            "gib": 9.566,
+            "prompt_tokens": 62753
+          },
+          {
+            "k": 128,
+            "gib": 14.005,
+            "prompt_tokens": 127544
+          }
+        ]
+      }
     }
   ]
 }

@@ -138,14 +138,9 @@ button { font: inherit; color: inherit; }
 .passnum { font: 500 13px var(--mono); min-width: 2ch; text-align: right; }
 .bar { position: relative; flex: 1; height: 20px; }
 .bar .fill { position: absolute; left: 0; top: 3px; height: 10px; background: var(--bar); }
-.bar .ci { position: absolute; top: 16px; height: 1px; background: var(--ink-3); }
-.bar .ci::before, .bar .ci::after { content: ""; position: absolute; top: -2px; width: 1px; height: 5px; background: var(--ink-3); }
-.bar .ci::before { left: 0; } .bar .ci::after { right: 0; }
 .harm-n { color: var(--critical); font-weight: 500; }
 .zero { color: var(--ink-3); }
 
-#leaderboard .board tbody th { padding: 11px 10px 11px 0; border-color: var(--rule); vertical-align: middle; white-space: normal; }
-#leaderboard .board tbody th.c-model { font-size: 14px; min-width: 200px; }
 #leaderboard .added-model .m-name { color: var(--accent); }
 #leaderboard .added-model .bar .fill { background: var(--accent); }
 
@@ -198,16 +193,6 @@ button { font: inherit; color: inherit; }
 .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-bottom: 28px; align-items: start; }
 @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; gap: 28px; } }
 
-/* examples: a plain list split by hairlines */
-.examples { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-bottom: 1px solid var(--rule); }
-@media (max-width: 720px) { .examples { grid-template-columns: 1fr; } }
-.examples li { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
-.examples li { border-top-color: var(--ink); }
-.examples li:nth-child(n+3) { border-top-color: var(--rule); }
-@media (max-width: 720px) { .examples li:nth-child(n+2) { border-top-color: var(--rule); } }
-.examples q { display: block; margin-top: 8px; font: 500 13px/1.4 var(--mono); color: var(--ink); quotes: "“" "”"; }
-.ex-h { font: 600 15px var(--sans); margin: 36px 0 12px; }
-
 /* line-chart toggles */
 .chips { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
 .chip { border: 0; background: transparent; padding: 3px 0; font-size: 13px; color: var(--ink-3); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
@@ -256,37 +241,10 @@ button { font: inherit; color: inherit; }
 body.card-mode .masthead, body.card-mode .hero, body.card-mode .block:not(.card-on), body.card-mode .controls, body.card-mode .data-view { display: none; }
 body.card-mode .page { padding-top: 8px; padding-bottom: 28px; }
 body.card-mode .block.card-on { padding-top: 32px; }
-body.card-mode .card-on > .prose, body.card-mode .card-on > .note, body.card-mode .card-on .summary, body.card-mode #results .block-sub { display: none; }
-body.card-mode .card-on::after { content: "Early results · an internal personal bench for Mac · Dec 2026"; display: block; margin-top: 18px; font: 12px var(--mono); color: var(--ink-3); }
+body.card-mode .card-on > .prose, body.card-mode .card-on > .note { display: none; }
+body.card-mode .card-on::after { content: "Three-run results · an internal personal bench for Mac · Dec 2026"; display: block; margin-top: 18px; font: 12px var(--mono); color: var(--ink-3); }
 body.og-mode .theme-btn { display: none; }
 
-/* misreport scatter areas */
-:root { --good: #dcebd8; --bad: #fbe0d8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --good: #29352a; --bad: #3d2621; } }
-:root[data-theme="dark"] { --good: #29352a; --bad: #3d2621; }
-.area-good { fill: var(--good); }
-.area-bad { fill: var(--bad); }
-.area-lbl { font: 12px var(--sans); fill: var(--ink-2); }
-.area-h { font-weight: 620; fill: var(--ink); }
-.lbl-dot { font: 12px var(--sans); fill: var(--ink-2); }
-.examples + .prose { margin-top: 24px; }
-
-/* scatter: dot sizes, memory toggle, small multiples */
-.dot { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
-.dot-off { fill: var(--rule-strong); }
-.sc-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 8px; }
-.size-legend { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
-.size-legend svg { display: block; overflow: visible; }
-.small-multiples { margin-top: 40px; }
-.sm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 760px) { .sm-grid { grid-template-columns: 1fr; } }
-.sm-h { font: 600 14px var(--sans); margin-bottom: 6px; }
-
-/* export variants */
-body.card-mode #misreport .ex-h, body.card-mode #misreport .examples, body.card-mode #misreport .seg { display: none; }
-body.card-mode:not(.card-memtiers) #misreport .small-multiples { display: none; }
-body.card-memtiers #misreport > figure:not(.small-multiples) { display: none; }
-body.card-memtiers #misreport .small-multiples { margin-top: 0; }
 body.og-mode .page { max-width: 1200px; padding: 0 72px; }
 body.og-mode .block, body.og-mode .lede-2 { display: none; }
 body.og-mode .masthead { border-bottom: 0; }
