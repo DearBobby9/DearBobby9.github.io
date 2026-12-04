@@ -48,6 +48,12 @@
   const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
 
   const pct = (x) => Math.round(x * 100) + '%';
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function formatDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+  }
   const state = { filter: 'all', sort: 'pass', dir: -1, open: new Set() };
   let DATA, ranked;
 
@@ -62,6 +68,7 @@
     renderHeat();
     initCtx();
     redrawCharts();
+    renderChangelog();
     let timer;
     addEventListener('resize', () => {
       clearTimeout(timer);
@@ -282,6 +289,77 @@
   }
 
   function redrawCharts() { if (!DATA) return; drawCtx(); }
+
+  /* ---------- changelog ---------- */
+  const CHANGELOG_LIMIT = 5;
+  function changelogEntryEl(entry) {
+    const li = document.createElement('li');
+    const time = document.createElement('time');
+    time.className = 'cl-date';
+    time.setAttribute('datetime', entry.date);
+    time.textContent = entry.date;
+    const body = document.createElement('div');
+    body.className = 'cl-body';
+    const p = document.createElement('p');
+    p.className = 'cl-summary';
+    p.textContent = entry.summary;
+    body.appendChild(p);
+    if (Array.isArray(entry.items) && entry.items.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'cl-items';
+      for (const text of entry.items) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        ul.appendChild(item);
+      }
+      body.appendChild(ul);
+    }
+    li.append(time, body);
+    return li;
+  }
+  function renderChangelog() {
+    const section = $('#changelog');
+    const list = $('#changelogList');
+    const more = $('#changelogMore');
+    const olderList = $('#changelogOlder');
+    const moreSummary = $('#changelogMoreSummary');
+    const updatedWrap = $('#updatedWrap');
+    const updatedDate = $('#updatedDate');
+    const latestNote = $('#latestNote');
+    const entries = Array.isArray(DATA.changelog) ? DATA.changelog : [];
+    const latestDate = DATA.updated || (entries[0] && entries[0].date) || '';
+    if (latestDate && updatedDate) {
+      updatedDate.setAttribute('datetime', latestDate);
+      updatedDate.textContent = formatDate(latestDate);
+      if (updatedWrap) updatedWrap.hidden = false;
+    } else if (updatedWrap) {
+      updatedWrap.hidden = true;
+    }
+    if (latestNote) {
+      latestNote.textContent = '';
+      if (latestDate && entries.length) {
+        latestNote.append('Latest update: ');
+        const a = document.createElement('a');
+        a.href = '#changelog';
+        a.textContent = formatDate(latestDate);
+        latestNote.append(a, '.');
+      }
+    }
+    if (!section || !list) return;
+    if (!entries.length) { section.hidden = true; return; }
+    section.hidden = false;
+    list.textContent = '';
+    for (const entry of entries.slice(0, CHANGELOG_LIMIT)) list.appendChild(changelogEntryEl(entry));
+    const older = entries.slice(CHANGELOG_LIMIT);
+    if (older.length && more && olderList && moreSummary) {
+      olderList.textContent = '';
+      for (const entry of older) olderList.appendChild(changelogEntryEl(entry));
+      moreSummary.textContent = `Earlier updates (${older.length})`;
+      more.hidden = false;
+    } else if (more) {
+      more.hidden = true;
+    }
+  }
 })();
 
 document.addEventListener('click', () => { const t = document.getElementById('tip'); if (t) t.hidden = true; });

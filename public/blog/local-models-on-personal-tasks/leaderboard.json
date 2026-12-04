@@ -1,6 +1,7 @@
 {
   "tasks": 36,
   "episodes": 216,
+  "updated": "2026-12-03",
   "categories": {
     "R": {
       "name": "Research & summaries",
@@ -39,6 +40,25 @@
       "tasks": 2
     }
   },
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "summary": "Switched to three-run results (216 episodes per model) and added Inkling 2 Mini and MiniCPM5-15B-A2.5B on mlx-vlm 0.8.2.",
+      "items": [
+        "Recomputed the original 13 models across all 36 tasks, 2 languages, and 3 runs.",
+        "Added 8K–32K context memory probes for Inkling 2 Mini and MiniCPM5-15B-A2.5B.",
+        "Retired the single-run table and blind-judge misreport chart."
+      ],
+      "models": [
+        "inkling-2-mini",
+        "minicpm5-15b-a2.5b"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "summary": "Published initial single-run results for 13 ranked models across 36 bilingual tasks, plus 4K–128K context memory probes."
+    }
+  ],
   "models": [
     {
       "id": "qwen3.8-27b",

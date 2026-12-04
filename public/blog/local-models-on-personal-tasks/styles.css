@@ -94,6 +94,8 @@ button { font: inherit; color: inherit; }
 /* hero */
 .hero { padding: 56px 0 8px; }
 .kicker { margin: 0 0 12px; font-size: 14px; color: var(--ink-3); }
+.kicker-link { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+.kicker-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .hero h1 { font: 600 clamp(28px, 3.4vw, 34px)/1.2 var(--sans); letter-spacing: -0.02em; max-width: 30ch; margin-bottom: 20px; }
 .lede { font-size: 18px; line-height: 1.6; max-width: 64ch; }
 .lede-2 { font-size: 16px; max-width: 64ch; color: var(--ink-2); }
@@ -106,6 +108,8 @@ button { font: inherit; color: inherit; }
 .block-sub strong { color: var(--ink); font-weight: 620; }
 .prose { max-width: 68ch; }
 .note { font-size: 13px; color: var(--ink-3); max-width: 80ch; margin: 12px 0 0; }
+.note a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-strong); }
+.note a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .mt { margin-top: 40px; }
 
 /* controls: plain text tabs */
@@ -212,6 +216,16 @@ button { font: inherit; color: inherit; }
 .learned li, .next li { margin-bottom: 10px; color: var(--ink-2); }
 .learned strong { color: var(--ink); font-weight: 620; }
 
+/* changelog */
+.changelog { list-style: none; margin: 0; padding: 0; max-width: 76ch; border-top: 1px solid var(--rule); }
+.changelog > li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.changelog .cl-date { font: 400 13px/1.6 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.changelog .cl-summary { margin: 0; color: var(--ink); }
+.changelog .cl-items { margin: 6px 0 0; padding-left: 16px; color: var(--ink-2); }
+.changelog .cl-items li { margin-bottom: 3px; }
+.changelog .cl-items li:last-child { margin-bottom: 0; }
+.changelog-older { border-top: 0; }
+
 .summary { margin-top: 28px; max-width: 68ch; }
 .summary p { margin-bottom: 0.8em; }
 .summary strong { font-weight: 620; }
@@ -234,6 +248,7 @@ button { font: inherit; color: inherit; }
   .cats td:first-child { white-space: normal; }
   .cats th:nth-child(2), .cats td:nth-child(2) { width: 40px; }
   .hint { margin-left: 0; width: 100%; }
+  .changelog > li { grid-template-columns: 1fr; gap: 4px; }
 }
 .heat .hh.sticky { z-index: 2; }
 
@@ -256,6 +271,7 @@ body.og-mode .lede { font-size: 23px; max-width: 54ch; color: var(--ink-2); }
 .mast-link + .theme-btn { margin-left: 8px; }
 body.og-mode .mast-link { display: none; }
 body.og-mode .lede + .lede { display: none; }
+body.og-mode #updatedWrap { display: none; }
 
 /* ---------- pipeline diagram ---------- */
 .flow-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
