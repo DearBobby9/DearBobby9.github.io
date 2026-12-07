@@ -14,6 +14,16 @@ export interface Post {
 
 export const posts: Post[] = [
     {
+        slug: "parking-local-agent-sessions-on-the-ssd",
+        title: "Parking Local Agent Sessions on the SSD",
+        date: "2026-12-07",
+        readingTime: "6 min read",
+        summary:
+            "Eight 128K sessions of Qwen4-35B-A3B on a 64 GB Mac: 20.7 GiB parked on the SSD instead of 41.5 GiB in memory, with a 1.86 s switch back.",
+        tags: ["Local LLMs", "KV cache", "Mac"],
+        staticPage: true,
+    },
+    {
         slug: "local-models-on-personal-tasks",
         title: "Can a local model handle my personal tasks? Early results",
         date: "2026-12-02",

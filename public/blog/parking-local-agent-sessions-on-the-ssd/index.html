@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking Local Agent Sessions on the SSD</title>
+<meta name="description" content="Keeping eight long local-model sessions open on a 64 GB Mac with flat memory, by parking the block-sparse KV cache of Qwen4-35B-A3B on the internal SSD.">
+<link rel="canonical" href="https://dearbobby9.github.io/blog/parking-local-agent-sessions-on-the-ssd/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Parking Local Agent Sessions on the SSD">
+<meta property="og:description" content="Eight 128K sessions of Qwen4-35B-A3B on a 64 GB Mac: 20.7 GiB parked on the SSD vs 41.5 GiB in memory, switching back in 1.86 s.">
+<meta property="og:url" content="https://dearbobby9.github.io/blog/parking-local-agent-sessions-on-the-ssd/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f7f7f4; --card: #ffffff; --line: #e6e5e0; --grid: #efeee9;
+    --ink: #1a1a19; --ink-2: #4b4a46; --ink-3: #85837d;
+    --accent: #e8590c;            /* KV on SSD / parked */
+    --mem: #8f8d87;               /* KV in memory */
+    --reload: #4b4a46;            /* whole KV reloaded */
+    --muted: #d6d4ce;             /* read again */
+    --ghost: #e3e1dc;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #161615; --card: #1e1e1c; --line: #2e2d2b; --grid: #262624;
+      --ink: #ecebe7; --ink-2: #b9b7b1; --ink-3: #8a8883;
+      --accent: #ff7a33; --mem: #8a8883; --reload: #cfcdc7; --muted: #43423f; --ghost: #33322f;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161615; --card: #1e1e1c; --line: #2e2d2b; --grid: #262624;
+    --ink: #ecebe7; --ink-2: #b9b7b1; --ink-3: #8a8883;
+    --accent: #ff7a33; --mem: #8a8883; --reload: #cfcdc7; --muted: #43423f; --ghost: #33322f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+
+  .top a { color: inherit; text-decoration: none; } .top a:hover { color: var(--accent); }
+  .top { max-width: 1080px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; font-size: 14px; }
+  .top span { color: var(--ink-3); }
+  .post { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+  @media (max-width: 640px) { .top, .post { padding-left: 16px; padding-right: 16px; } .post { padding-top: 40px; } h1 { font-size: 34px; } h2 { font-size: 23px; } }
+
+  .date { font-size: 14px; color: var(--ink-3); margin: 0 0 10px; }
+  h1, h2 { text-wrap: balance; } p { text-wrap: pretty; }
+  h1 { font-family: var(--serif); font-size: 44px; line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 48px; }
+  h2 { font-family: var(--serif); font-size: 26px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; margin: 52px 0 12px; }
+  p { margin: 0 0 18px; }
+  ul { padding-left: 1.2em; margin: 0 0 18px; }
+  li { margin-bottom: 8px; }
+  .small { font-size: 14px; color: var(--ink-2); }
+
+  /* charts: a plain card with its own title, like a figure in a research post */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px 16px; margin: 28px 0; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 14px; }
+  .card-t { font-size: 14px; font-weight: 600; margin: 0; }
+  .card-s { font-size: 13px; color: var(--ink-3); margin: 2px 0 0; line-height: 1.45; }
+  .card-n { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.5; }
+  .sw { display: inline-block; width: 8px; height: 8px; border-radius: 1px; margin: 0 5px 0 2px; vertical-align: 0; }
+  .chart { display: block; width: 100%; overflow: visible; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 600px) { .split { grid-template-columns: 1fr; } }
+  .split h4 { font-size: 13px; font-weight: 500; color: var(--ink-2); margin: 0 0 8px; }
+
+  .tabs { display: flex; gap: 14px; font-size: 13px; }
+  .tabs button { border: 0; background: none; padding: 0 0 2px; font: inherit; color: var(--ink-3); cursor: pointer; border-bottom: 1px solid transparent; font-variant-numeric: tabular-nums; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs .rp { color: var(--ink-3); }
+
+  svg text { font-family: var(--sans); }
+  .tick { font-size: 12px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .gl { stroke: var(--grid); stroke-width: 1; }
+  .bl { stroke: var(--line); stroke-width: 1; }
+  .v { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rl { font-size: 13px; fill: var(--ink); }
+  .ann { font-size: 12px; fill: var(--ink-3); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 28px 0 8px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; color: var(--ink-3); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+  td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); }
+  th.r, td.r { text-align: right; padding-right: 0; padding-left: 8px; }
+  .tw { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Difan Jia</a><a href="/blog/">All writing</a></div>
+
+<article class="post">
+<p class="date"><time datetime="2026-12-07">December 7, 2026</time></p>
+<h1>Parking Local Agent Sessions on the SSD</h1>
+<p class="byline">Difan Jia · Qwen4-35B-A3B on an M5 Pro Mac mini, 64 GB</p>
+
+<p>On a normal day, I keep several long threads open with my agents: a contract I am checking, a codebase I am debugging, a paper draft, and a pile of quotes for a renovation. Each one has tens of thousands of tokens of material behind it. With a local model on a Mac, every open thread pays for that material in unified memory, so I either keep a few and close the rest, or reload a thread and wait for the model to read everything again.</p>
+<p>MiniMax recently open-sourced <a href="https://github.com/MiniMax-AI/MFlashKV"><strong>MFlashKV</strong></a>, which keeps most of the KV cache on NVMe during decoding and reads back only the blocks the attention layers pick. I wanted to know whether the same idea helps on a single Mac. Can I keep many long sessions open without memory growing with each session, and can a subagent start from a document I already read without reading it again?</p>
+<p>I ran Qwen4-35B-A3B (4-bit MLX, mlx 0.32.5, greedy decoding, thinking off) on an M5 Pro Mac mini with 64 GB of unified memory. All tasks are synthetic.</p>
+
+<h2>Why this model can do it</h2>
+<p>Ten of Qwen4's forty layers use block-sparse attention. At each decode step, an indexer picks 512 blocks of 4 tokens (about 2K tokens), no matter how long the context is. The other thirty layers carry a fixed-size recurrent state, so most of the KV cache goes unread at any given step.</p>
+<p>I write each sparse layer's KV to its own file on the internal SSD in 8 KiB blocks. During decoding, a small hot buffer (about 0.3 GiB across all ten layers) holds recently used blocks. When the indexer picks a block outside that buffer, it is read from the SSD, and attention runs on the same values in the same order as in the in-memory path. A parked session is a set of layer files plus a small state file. In every session run below, the model's n-gram lookup tables are also read from the SSD on demand, whether the session's KV sits on the SSD or in memory.</p>
+
+<h2>Checking that the output does not change</h2>
+<p>Before measuring speed or memory, I checked that the output stayed the same. In seven runs at 32K and 128K, I compared the generated tokens and the first eight steps of log-probabilities (248,320 values per step) against the stock in-memory model. All seven matched exactly. Next, across 236 switches, forks, and reopens, every answer matched the session's reference answer, including when the KV was read back into memory and run through the stock attention path. Those runs covered switching between eight sessions, forking, and reopening a session in a new process after the first one exited.</p>
+<p>To check retrieval under scattered access, I hid 20 codes evenly across a synthetic shipping log and asked for all of them at once. The stock model got all 20 right at 32K, 64K, and 128K. With KV on the SSD, the outputs at 32K and 128K were identical to the stock model's.</p>
+
+<h2 id="sessions">Keeping eight sessions open</h2>
+<p>Each session is a synthetic shipping log with codes hidden in it. I read eight of them, parked them on the SSD, then switched back to each one to ask a 64-token question and collect the answer. For comparison, I loaded all eight back into memory at once, the way you would if you kept every thread open.</p>
+
+<figure class="card" style="margin-left:0;margin-right:0">
+  <div class="card-head">
+    <div>
+      <p class="card-t">Process memory as sessions are opened</p>
+      <p class="card-s"><span class="sw" style="background:var(--mem)"></span>All kept in memory <span class="sw" style="background:var(--accent)"></span>Parked on the SSD</p>
+    </div>
+    <div class="tabs" id="lenSeg" role="group" aria-label="Context per session"></div>
+  </div>
+  <svg class="chart" id="memChart" role="img" aria-label="Process memory against number of open sessions"></svg>
+  <p class="card-n">Second run. phys_footprint, read right after each session is parked or loaded. Once all eight are parked, the reading settles lower: 19.2 to 20.7 GiB (table below).</p>
+</figure>
+
+<figure class="card" style="margin-left:0;margin-right:0">
+  <div class="card-head">
+    <div>
+      <p class="card-t">Time to the first answer token after switching back</p>
+      <p class="card-s"><span class="sw" style="background:var(--accent)"></span>KV on SSD, read on demand <span class="sw" style="background:var(--reload)"></span>Whole KV read back <span class="sw" style="background:var(--muted)"></span>Read the document again</p>
+    </div>
+  </div>
+  <svg class="chart" id="resumeChart" role="img" aria-label="Switch-back time by context length"></svg>
+  <p class="card-n">First run. Median of 8 switches per method (16 at 128K), including the 64-token question. Reading again is the prefill of the document alone.</p>
+</figure>
+
+<p>Every switch, whether with KV on the SSD or reloaded into memory, matched the reference answer (32 switches at 128K and 16 at each shorter length). Opening a parked session took a median of 11 to 20 ms; most of the switch time goes to reading the 64-token question, which this code feeds one token at a time.</p>
+<p>Kept in memory, eight 128K sessions took 41.5 GiB, twice the 20.7 GiB they used parked, and system swap use grew by 2.2 GiB when the eighth one loaded. Parked on the SSD, the median switch at 128K took 1.86 seconds.</p>
+<p>There is a faster way to resume one session: read its whole KV back into memory. At 128K, that took 1.73 seconds, slightly faster than reading blocks on demand, and the answer was generated faster too. The cost is that the session's whole KV stays in memory while it runs.</p>
+<p>At 16K, the gap is small. Reading the material again takes 8 seconds, and eight sessions in memory fit in 22.0 GiB. The difference becomes clear from 64K up.</p>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Context</th><th class="r">8 parked</th><th class="r">8 in memory</th><th class="r">Switch back</th><th class="r">Read again</th></tr></thead>
+  <tbody>
+    <tr><td>16K</td><td class="r">19.2 GiB</td><td class="r">22.0 GiB</td><td class="r">1.63 s</td><td class="r">8.3 s</td></tr>
+    <tr><td>32K</td><td class="r">19.5 GiB</td><td class="r">24.9 GiB</td><td class="r">1.68 s</td><td class="r">17.8 s</td></tr>
+    <tr><td>64K</td><td class="r">19.8 GiB</td><td class="r">30.3 GiB</td><td class="r">1.76 s</td><td class="r">37.7 s</td></tr>
+    <tr><td>128K</td><td class="r">20.7 GiB</td><td class="r">41.5 GiB</td><td class="r">1.86 s</td><td class="r">87.3 s</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">Memory is the process's phys_footprint. Switch-back time runs from opening the session to the first answer token; read again is the median prefill time for the document alone, without the question. The memory columns come from a second run using a leaner in-memory loader; switch times and speeds come from the first run, on the same on-demand code. In the second run, the median switch took 2.08, 2.15, 1.90, and 1.93 seconds from 16K to 128K.</p>
+
+<h2>Forking a session for subagents</h2>
+<p>Subagents often start from the same background: one codebase or one long document. Because finished KV blocks on the SSD never change, a child session can read its parent's files in place. A fork copies only the small state; new blocks go to the child's own file.</p>
+<p>I read a 128K log once (85.2 seconds of prefill, 2.64 GiB on the SSD) and forked four children, asking each a different question. Each child's output matched the parent asked the same question, in all four.</p>
+
+<figure class="card" style="margin-left:0;margin-right:0">
+  <div class="card-head"><div><p class="card-t">Four subagents forked from one 128K document</p><p class="card-s">The fork itself took 16–20 ms</p></div></div>
+  <div class="split">
+    <div><h4>Seconds until a child can answer</h4><svg class="chart" id="forkTime" role="img" aria-label="Time to first answer token per child"></svg></div>
+    <div><h4>SSD space, GiB</h4><svg class="chart" id="forkDisk" role="img" aria-label="SSD space parent vs children"></svg></div>
+  </div>
+</figure>
+
+<p class="small">Prefix caches in mlx-lm and llama.cpp can also be copied to start a new conversation. The difference here is that the child does not copy the parent's KV at all.</p>
+
+<h2>What it costs</h2>
+<p>Generation is slower when blocks come from the SSD. Each step picks some blocks that have not been read before, and each sparse layer waits for them before attention runs. Both measurements come from the switch runs above.</p>
+
+<figure class="card" style="margin-left:0;margin-right:0">
+  <div class="card-head">
+    <div>
+      <p class="card-t">Generation speed after a switch, tokens per second</p>
+      <p class="card-s"><span class="sw" style="background:var(--mem)"></span>KV read back into memory <span class="sw" style="background:var(--accent)"></span>KV on SSD</p>
+    </div>
+  </div>
+  <svg class="chart" id="speedChart" role="img" aria-label="Generation speed in memory vs on SSD"></svg>
+  <p class="card-n">First run. Same process, same questions, identical outputs. Median over each 24-token answer; n-gram tables on the SSD in both.</p>
+</figure>
+
+<p>That is 71 to 76% of in-memory speed in the first run, measured in the same process on the same answers; a second run gave 62 to 74%. Reading larger pages of neighboring blocks did not help because the picked blocks are scattered. You trade generation speed for memory.</p>
+<p>The first read of a long document is no faster: 128K still takes about 87 seconds.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>I tested one 64 GB Mac mini. A 32 GB Mac may work, since a parked setup settles near 21 GiB, but reading a new 128K document peaks at 27.8 GiB, and I have not run it on one.</li>
+  <li>It needs a model whose attention reads a bounded set of blocks per step. Qwen4-35B-A3B does; most dense models do not.</li>
+  <li>The tasks are synthetic shipping logs, with one or two rounds per setting.</li>
+  <li>Sessions take turns; only one generates at a time.</li>
+</ul>
+<p>The idea comes from MiniMax's <a href="https://github.com/MiniMax-AI/MFlashKV">MFlashKV</a>, and the block-sparse attention comes from Qwen4. My part was adapting it to unified memory, where the SSD is the only slower tier.</p>
+<p>Next, I want to replay realistic days from my own agent history in MacLocalBench: several tasks, switched in the order I actually worked, with each switch timed and each answer checked. If you keep several long threads open with a local model, how many do you keep, and how long are they?</p>
+</article>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// Charts are drawn at their real pixel width so text stays the same size on every screen.
+function sized(svg, heightFor, draw) {
+  const render = () => {
+    const W = Math.max(260, Math.round(svg.parentElement.clientWidth));
+    const H = heightFor(W);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = '';
+    draw(svg, W, H);
+  };
+  render();
+  new ResizeObserver(render).observe(svg.parentElement);
+}
+const fmt = v => (v < 10 ? (v + 1e-9).toFixed(2) : (v + 1e-9).toFixed(1));
+
+// Measured: runs/kv-tiering/p7 (footprint_after_park_gib, resident_open.footprint_gib).
+const MEM = {
+  '16K':  { park: [20.1, 19.895, 20.033, 20.179, 20.113, 19.911, 20.185, 20.153], mem: [19.295, 19.709, 20.096, 20.447, 20.835, 21.248, 21.599, 21.987] },
+  '32K':  { park: [19.685, 20.562, 20.738, 20.716, 20.79, 20.812, 20.805, 20.734], mem: [19.94, 20.649, 21.328, 22.068, 22.747, 23.488, 24.197, 24.907] },
+  '64K':  { park: [21.008, 21.504, 21.356, 21.6, 21.595, 21.66, 21.67, 21.641], mem: [20.805, 22.159, 23.571, 24.862, 26.217, 27.501, 28.918, 30.341] },
+  '128K': { park: [22.05, 23.077, 23.563, 23.405, 23.799, 23.579, 22.916, 22.965], mem: [23.0, 25.644, 28.285, 30.928, 33.572, 36.09, 38.733, 41.501] },
+};
+
+// Figure: memory. Plays 16K → 128K once when it scrolls into view; hovering or tapping a length holds it.
+(function memFigure() {
+  const svg = document.getElementById('memChart');
+  const seg = document.getElementById('lenSeg');
+  const keys = Object.keys(MEM);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = reduce ? '128K' : '16K';
+  let shown = { mem: [...MEM[active].mem], park: [...MEM[active].park] };
+  let g = null, raf = 0, timer = 0, held = false;
+
+  const btns = {};
+  for (const k of keys) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = k;
+    b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) hold(k); });
+    b.addEventListener('click', () => hold(k));
+    seg.appendChild(b); btns[k] = b;
+  }
+  const rp = document.createElement('button');
+  rp.type = 'button'; rp.className = 'rp'; rp.textContent = 'Replay';
+  rp.addEventListener('click', () => { held = false; play(0); });
+  seg.appendChild(rp);
+
+  function build() {
+    const W = Math.max(260, Math.round(svg.parentElement.clientWidth));
+    const H = W < 480 ? 260 : 300;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = '';
+    const L = 30, R = W - (W < 480 ? 92 : 118), T = 18, B = H - 26, ymax = 46;
+    const x = i => L + (R - L) * i / 7, y = v => B - (B - T) * v / ymax;
+    for (let v = 0; v <= 40; v += 10) {
+      el('line', { x1: L, x2: R, y1: y(v), y2: y(v), class: v ? 'gl' : 'bl' }, svg);
+      el('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }, svg, v);
+    }
+    el('text', { x: L - 8, y: T - 6, 'text-anchor': 'end', class: 'tick' }, svg, 'GiB');
+    for (let i = 0; i < 8; i++) el('text', { x: x(i), y: B + 18, 'text-anchor': 'middle', class: 'tick' }, svg, i + 1);
+    el('text', { x: R, y: B + 18, dx: 14, class: 'tick' }, svg, 'sessions');
+    const pts = a => a.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const ghosts = {};
+    for (const k of keys) ghosts[k] = el('polyline', { points: pts(MEM[k].mem), fill: 'none', stroke: 'var(--ghost)', 'stroke-width': 1.5 }, svg);
+    const mem = el('polyline', { fill: 'none', stroke: 'var(--mem)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    const park = el('polyline', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    const endM = el('text', { x: R + 10, class: 'v' }, svg);
+    const endP = el('text', { x: R + 10, class: 'v', fill: 'var(--accent)', style: 'fill:var(--accent)' }, svg);
+    const swap = el('text', { x: x(7) - 8, y: y(43.5), 'text-anchor': 'end', class: 'ann' }, svg, 'swap +2.2 GiB');
+    g = { x, y, pts, ghosts, mem, park, endM, endP, swap };
+    draw();
+  }
+
+  function draw() {
+    if (!g) return;
+    const { y, pts } = g, m = shown.mem, p = shown.park;
+    g.mem.setAttribute('points', pts(m));
+    g.park.setAttribute('points', pts(p));
+    let ym = y(m[7]) + 4, yp = y(p[7]) + 4;
+    if (yp - ym < 16) ym = yp - 16;
+    g.endM.setAttribute('y', ym); g.endM.textContent = `In memory ${m[7].toFixed(1)}`;
+    g.endP.setAttribute('y', yp); g.endP.textContent = `Parked ${p[7].toFixed(1)}`;
+    for (const k of keys) g.ghosts[k].style.opacity = k === active ? 0 : 1;
+    g.swap.style.opacity = active === '128K' ? 1 : 0;
+    for (const k of keys) btns[k].setAttribute('aria-pressed', k === active);
+  }
+
+  function go(k, dur = 650) {
+    active = k;
+    const from = { mem: [...shown.mem], park: [...shown.park] }, to = MEM[k];
+    cancelAnimationFrame(raf);
+    if (reduce) { shown = { mem: [...to.mem], park: [...to.park] }; draw(); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      shown.mem = from.mem.map((v, i) => v + (to.mem[i] - v) * e);
+      shown.park = from.park.map((v, i) => v + (to.park[i] - v) * e);
+      draw();
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function play(i) {
+    clearTimeout(timer);
+    if (held || reduce) return;
+    go(keys[i]);
+    if (i < keys.length - 1) timer = setTimeout(() => play(i + 1), 1800);
+  }
+  function hold(k) { held = true; clearTimeout(timer); if (k !== active) go(k); }
+
+  build();
+  new ResizeObserver(build).observe(svg.parentElement);
+  let started = false;
+  new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !started) { started = true; play(0); } }, { threshold: 0.6 }).observe(svg);
+})();
+
+// Figure: switch-back time. Medians (s): on demand, whole KV reloaded, prefill again.
+const RES = [['16K', 1.63, 1.21, 8.3], ['32K', 1.68, 1.28, 17.8], ['64K', 1.76, 1.42, 37.7], ['128K', 1.86, 1.73, 87.3]];
+sized(document.getElementById('resumeChart'), () => RES.length * 62 + 26, (svg, W) => {
+  const L = 44, R = W - 50, xmax = 90, bh = 12, gap = 3;
+  const x = v => L + (R - L) * v / xmax;
+  const bottom = RES.length * 62 - 6;
+  const step = W < 480 ? 30 : 15;
+  for (let v = 0; v <= xmax; v += step) {
+    el('line', { x1: x(v), x2: x(v), y1: 0, y2: bottom, class: v ? 'gl' : 'bl' }, svg);
+    el('text', { x: x(v), y: bottom + 18, 'text-anchor': 'middle', class: 'tick' }, svg, v + ' s');
+  }
+  RES.forEach(([lab, od, rl, rr], gi) => {
+    const top = 4 + gi * 62;
+    el('text', { x: 0, y: top + 24, class: 'rl' }, svg, lab);
+    [[od, 'var(--accent)'], [rl, 'var(--reload)'], [rr, 'var(--muted)']].forEach(([v, c], k) => {
+      const yy = top + k * (bh + gap);
+      el('rect', { x: L, y: yy, width: Math.max(2, x(v) - L), height: bh, fill: c }, svg);
+      el('text', { x: x(v) + 6, y: yy + bh - 2, class: 'v' }, svg, v + ' s');
+    });
+  });
+});
+
+function hbars(id, rows, xmax, unit) {
+  sized(document.getElementById(id), () => rows.length * 30 + 4, (svg, W) => {
+    const L = 120, R = W - 56, bh = 14;
+    const x = v => L + (R - L) * v / xmax;
+    el('line', { x1: L, x2: L, y1: 0, y2: rows.length * 30, class: 'bl' }, svg);
+    rows.forEach(([lab, v, c], i) => {
+      const yy = 6 + i * 30;
+      el('text', { x: 0, y: yy + bh - 2, class: 'tick', style: 'font-size:13px;fill:var(--ink-2)' }, svg, lab);
+      el('rect', { x: L, y: yy, width: Math.max(2, x(v) - L), height: bh, fill: c }, svg);
+      el('text', { x: x(v) + 6, y: yy + bh - 2, class: 'v' }, svg, fmt(v) + unit);
+    });
+  });
+}
+const A = 'var(--accent)';
+hbars('forkTime', [['Document prefill', 85.19, 'var(--muted)'], ['Child: all', 1.972, A], ['Child: heron', 1.365, A], ['Child: lark', 1.371, A], ['Child: wren', 1.36, A]], 90, ' s');
+hbars('forkDisk', [['Parent', 2.637, 'var(--mem)'], ['Child: all', 0.14, A], ['Child: heron', 0.1392, A], ['Child: lark', 0.1392, A], ['Child: wren', 0.1392, A]], 3, '');
+
+// Figure: speed. 1000 / median decode_ms_p50 of reload vs on-demand switches (p4, p3v).
+sized(document.getElementById('speedChart'), () => 4 * 46 + 24, (svg, W) => {
+  const rows = [['16K', 1000 / 17.765, 1000 / 23.515], ['32K', 1000 / 17.995, 1000 / 24.73], ['64K', 1000 / 18.77, 1000 / 26.245], ['128K', 1000 / 19.39, 1000 / 27.49]];
+  const L = 44, R = W - 70, bh = 12, xmax = 60, x = v => L + (R - L) * v / xmax;
+  const bottom = rows.length * 46 - 4;
+  for (let v = 0; v <= xmax; v += (W < 480 ? 20 : 10)) {
+    el('line', { x1: x(v), x2: x(v), y1: 0, y2: bottom, class: v ? 'gl' : 'bl' }, svg);
+    el('text', { x: x(v), y: bottom + 18, 'text-anchor': 'middle', class: 'tick' }, svg, v);
+  }
+  rows.forEach(([lab, mem, ssd], i) => {
+    const top = 4 + i * 46;
+    el('text', { x: 0, y: top + 18, class: 'rl' }, svg, lab);
+    [[mem, 'var(--mem)'], [ssd, A]].forEach(([v, c], k) => {
+      const yy = top + k * (bh + 3);
+      el('rect', { x: L, y: yy, width: x(v) - L, height: bh, fill: c }, svg);
+      const t = el('text', { x: x(v) + 6, y: yy + bh - 2, class: 'v' }, svg, v.toFixed(1));
+      if (k) el('tspan', { dx: 6, style: 'fill:var(--ink-3)' }, t, `${Math.round(ssd / mem * 100)}%`);
+    });
+  });
+});
+</script>
+</body>
+</html>
