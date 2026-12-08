@@ -102,8 +102,9 @@
 <h1>Parking Local Agent Sessions on the SSD</h1>
 <p class="byline">Difan Jia · Qwen4-35B-A3B on an M5 Pro Mac mini, 64 GB</p>
 
-<p>On a normal day, I keep several long threads open with my agents: a contract I am checking, a codebase I am debugging, a paper draft, and a pile of quotes for a renovation. Each one has tens of thousands of tokens of material behind it. With a local model on a Mac, every open thread pays for that material in unified memory, so I either keep a few and close the rest, or reload a thread and wait for the model to read everything again.</p>
-<p>MiniMax recently open-sourced <a href="https://github.com/MiniMax-AI/MFlashKV"><strong>MFlashKV</strong></a>, which keeps most of the KV cache on NVMe during decoding and reads back only the blocks the attention layers pick. I wanted to know whether the same idea helps on a single Mac. Can I keep many long sessions open without memory growing with each session, and can a subagent start from a document I already read without reading it again?</p>
+<p>MiniMax recently open-sourced <a href="https://github.com/MiniMax-AI/MFlashKV"><strong>MFlashKV</strong></a>, which moves a model's KV cache (its working memory of a long conversation) from GPU memory to NVMe SSDs and reads back only the blocks the attention layers pick. On December 4, Google started keeping Gemini 4's cached prompts on SSD for up to 12 hours. Inspired by both, I wondered if a local model could keep its KV cache on my Mac's SSD the same way.</p>
+
+<p>On a normal day, I keep several long threads open with my agents: a contract I am checking, a codebase I am debugging, a paper draft, and a pile of renovation quotes. Each one has tens of thousands of tokens of material behind it. With a local model on a Mac, every open thread pays for that material in unified memory, so I can only keep a few open at once. Going back to a closed thread means waiting for the model to read everything again. Can I keep many long threads open without memory growing for each one, and can a helper start from a document the model already read without reading it again?</p>
 <p>I ran Qwen4-35B-A3B (4-bit MLX, mlx 0.32.5, greedy decoding, thinking off) on an M5 Pro Mac mini with 64 GB of unified memory. All tasks are synthetic.</p>
 
 <h2>Why this model can do it</h2>
@@ -115,7 +116,7 @@
 <p>To check retrieval under scattered access, I hid 20 codes evenly across a synthetic shipping log and asked for all of them at once. The stock model got all 20 right at 32K, 64K, and 128K. With KV on the SSD, the outputs at 32K and 128K were identical to the stock model's.</p>
 
 <h2 id="sessions">Keeping eight sessions open</h2>
-<p>Each session is a synthetic shipping log with codes hidden in it. I read eight of them, parked them on the SSD, then switched back to each one to ask a 64-token question and collect the answer. For comparison, I loaded all eight back into memory at once, the way you would if you kept every thread open.</p>
+<p>Each session is a synthetic shipping log with codes hidden in it. At 128K tokens, each log is about the length of a book. I read eight of them, parked them on the SSD, then switched back to each one to ask a 64-token question and collect the answer. For comparison, I loaded all eight back into memory at once, the way you would if you kept every thread open.</p>
 
 <figure class="card" style="margin-left:0;margin-right:0">
   <div class="card-head">
@@ -159,7 +160,7 @@
 <p class="small">Memory is the process's phys_footprint. Switch-back time runs from opening the session to the first answer token; read again is the median prefill time for the document alone, without the question. The memory columns come from a second run using a leaner in-memory loader; switch times and speeds come from the first run, on the same on-demand code. In the second run, the median switch took 2.08, 2.15, 1.90, and 1.93 seconds from 16K to 128K.</p>
 
 <h2>Forking a session for subagents</h2>
-<p>Subagents often start from the same background: one codebase or one long document. Because finished KV blocks on the SSD never change, a child session can read its parent's files in place. A fork copies only the small state; new blocks go to the child's own file.</p>
+<p>Subagents often start from the same background: one codebase or one long document. Say I have loaded a long contract and want one helper to check the payment terms and another the deadlines. Because finished KV blocks on the SSD never change, a child session can read its parent's files in place. A fork copies only the small state; new blocks go to the child's own file.</p>
 <p>I read a 128K log once (85.2 seconds of prefill, 2.64 GiB on the SSD) and forked four children, asking each a different question. All four children matched the parent's output when asked the same question.</p>
 
 <figure class="card" style="margin-left:0;margin-right:0">
