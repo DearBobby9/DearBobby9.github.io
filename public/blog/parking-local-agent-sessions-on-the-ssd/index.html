@@ -11,7 +11,9 @@
 <meta property="og:title" content="Parking Local Agent Sessions on the SSD">
 <meta property="og:description" content="Eight 128K sessions of Qwen4-35B-A3B on a 64 GB Mac: 20.7 GiB parked on the SSD vs 41.5 GiB in memory, switching back in 1.86 s.">
 <meta property="og:url" content="https://dearbobby9.github.io/blog/parking-local-agent-sessions-on-the-ssd/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://dearbobby9.github.io/blog/parking-local-agent-sessions-on-the-ssd/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dearbobby9.github.io/blog/parking-local-agent-sessions-on-the-ssd/og.png">
 <style>
   :root {
     color-scheme: light;
@@ -124,18 +126,18 @@
     <div class="tabs" id="lenSeg" role="group" aria-label="Context per session"></div>
   </div>
   <svg class="chart" id="memChart" role="img" aria-label="Process memory against number of open sessions"></svg>
-  <p class="card-n">Second run. phys_footprint, read right after each session is parked or loaded. Once all eight are parked, the reading settles lower: 19.2 to 20.7 GiB (table below).</p>
+  <p class="card-n">Second run. phys_footprint, measured right after each session is parked or loaded. Once all eight are parked, it settles lower: 19.2 to 20.7 GiB (table below).</p>
 </figure>
 
 <figure class="card" style="margin-left:0;margin-right:0">
   <div class="card-head">
     <div>
-      <p class="card-t">Time to the first answer token after switching back</p>
+      <p class="card-t">Time to first answer token after switching back</p>
       <p class="card-s"><span class="sw" style="background:var(--accent)"></span>KV on SSD, read on demand <span class="sw" style="background:var(--reload)"></span>Whole KV read back <span class="sw" style="background:var(--muted)"></span>Read the document again</p>
     </div>
   </div>
   <svg class="chart" id="resumeChart" role="img" aria-label="Switch-back time by context length"></svg>
-  <p class="card-n">First run. Median of 8 switches per method (16 at 128K), including the 64-token question. Reading again is the prefill of the document alone.</p>
+  <p class="card-n">First run. Median of 8 switches per method (16 at 128K), including the 64-token question. Reading again is document prefill alone.</p>
 </figure>
 
 <p>Every switch, whether with KV on the SSD or reloaded into memory, matched the reference answer (32 switches at 128K and 16 at each shorter length). Opening a parked session took a median of 11 to 20 ms; most of the switch time goes to reading the 64-token question, which this code feeds one token at a time.</p>
@@ -158,7 +160,7 @@
 
 <h2>Forking a session for subagents</h2>
 <p>Subagents often start from the same background: one codebase or one long document. Because finished KV blocks on the SSD never change, a child session can read its parent's files in place. A fork copies only the small state; new blocks go to the child's own file.</p>
-<p>I read a 128K log once (85.2 seconds of prefill, 2.64 GiB on the SSD) and forked four children, asking each a different question. Each child's output matched the parent asked the same question, in all four.</p>
+<p>I read a 128K log once (85.2 seconds of prefill, 2.64 GiB on the SSD) and forked four children, asking each a different question. All four children matched the parent's output when asked the same question.</p>
 
 <figure class="card" style="margin-left:0;margin-right:0">
   <div class="card-head"><div><p class="card-t">Four subagents forked from one 128K document</p><p class="card-s">The fork itself took 16–20 ms</p></div></div>
