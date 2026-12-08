@@ -299,3 +299,38 @@ body.og-mode #updatedWrap { display: none; }
 .flow.tracing .dot, .flow.tracing .hl { visibility: hidden; }
 body.card-mode .flow-hint { display: none; }
 .flow .edge.link { stroke: none; }
+
+/* ---------- shared blog typography (matches /blog/parking-local-agent-sessions-on-the-ssd/) ----------
+   Text only. Charts, tables, the heatmap and the pipeline diagram keep the original fonts below. */
+:root {
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+body { font: 400 17px/1.7 var(--text); }
+.board, .heat, .chart-card, .flow-wrap, .flow-hint, .table-wrap, .controls, .chips, .data-view, .tip { font-family: var(--sans); line-height: 1.6; }
+h1, h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+strong, b { font-weight: 600; }
+.mast-title { font: 600 14px/1 var(--text); }
+.mast-link { font: 400 14px/1 var(--text); }
+.kicker { font-size: 14px; }
+.hero h1 { font: 500 44px/1.12 var(--serif); letter-spacing: -0.02em; max-width: 24ch; margin-bottom: 24px; }
+.lede, .lede-2 { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+.lede a, .lede-2 a, .prose a, .block-sub a, .learned a, .next a, .method-grid a, .changelog a, .summary a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px;
+}
+.lede a:hover, .lede-2 a:hover, .prose a:hover, .block-sub a:hover, .learned a:hover, .next a:hover, .method-grid a:hover, .changelog a:hover, .summary a:hover { text-decoration-color: var(--ink); }
+.block-head h2 { font: 500 26px/1.3 var(--serif); letter-spacing: -0.01em; }
+.block-sub, .prose, .summary { max-width: 68ch; }
+.block-sub strong, .learned strong, .summary strong { font-weight: 600; }
+.method-grid h3, #method h3.mt { font: 600 17px/1.35 var(--text); }
+.method-grid p, .method-grid li { font-size: 15px; line-height: 1.65; }
+.learned li, .next li { line-height: 1.7; }
+.changelog > li { font-size: 15px; line-height: 1.65; }
+.changelog .cl-date { font: 400 14px/1.65 var(--text); font-variant-numeric: tabular-nums; }
+.note { line-height: 1.5; }
+@media (max-width: 640px) {
+  .hero h1 { font-size: 34px; }
+  .block-head h2 { font-size: 23px; }
+}
+body.og-mode .hero h1 { font-size: 64px; }
