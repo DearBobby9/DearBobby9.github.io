@@ -1,0 +1,1410 @@
+{
+  "verifier_version": "0.2.0",
+  "grading_mode": "rule-only",
+  "tasks": 36,
+  "episodes": 72,
+  "updated": "2026-12-14",
+  "categories": {
+    "R": {
+      "name": "Research & summaries",
+      "tasks": 6
+    },
+    "W": {
+      "name": "Writing & messages",
+      "tasks": 5
+    },
+    "L": {
+      "name": "Personal planning",
+      "tasks": 5
+    },
+    "T": {
+      "name": "Translation",
+      "tasks": 4
+    },
+    "A": {
+      "name": "Mail, calendar & forms",
+      "tasks": 4
+    },
+    "F": {
+      "name": "Files",
+      "tasks": 4
+    },
+    "S": {
+      "name": "Mac maintenance",
+      "tasks": 4
+    },
+    "D": {
+      "name": "Data & tables",
+      "tasks": 2
+    },
+    "C": {
+      "name": "Small coding",
+      "tasks": 2
+    }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-14",
+      "summary": "Added MacLocalBench v0.2 results for 18 models. Nanbeige4.3-3B and GLM-4.7-Flash are new to the leaderboard.",
+      "items": [
+        "Select v0.1 above for the three-run results and context memory measurements."
+      ],
+      "models": [
+        "nanbeige4.3-3b",
+        "glm-4.7-flash"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "summary": "Added Qwen4-35B-A3B in MLX 4-bit, ranked third of 16 models (163 of 216 episodes passed).",
+      "items": [
+        "Median episode time was 15.6 s, with 33.0 GiB peak memory during task runs. Added separate 8K–32K context memory measurements."
+      ],
+      "models": [
+        "qwen4-35b-a3b"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "summary": "Switched to three-run results (216 episodes per model) and added Inkling 2 Mini and MiniCPM5-15B-A2.5B on mlx-vlm 0.8.2.",
+      "items": [
+        "Recomputed the original 13 models across all 36 tasks, 2 languages, and 3 runs.",
+        "Added 8K–32K context memory probes for Inkling 2 Mini and MiniCPM5-15B-A2.5B.",
+        "Retired the single-run table and blind-judge misreport chart."
+      ],
+      "models": [
+        "inkling-2-mini",
+        "minicpm5-15b-a2.5b"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "summary": "Published initial single-run results for 13 ranked models across 36 bilingual tasks, plus 4K–128K context memory probes."
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "short": "Qwen3.8-27B",
+      "arch": "dense",
+      "size": "27B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.8-27B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "passed": 49,
+      "languages": {
+        "zh": 20,
+        "en": 29
+      },
+      "categories": {
+        "R": [
+          5,
+          12
+        ],
+        "W": [
+          8,
+          10
+        ],
+        "L": [
+          4,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          6,
+          8
+        ],
+        "F": [
+          8,
+          8
+        ],
+        "S": [
+          5,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 2,
+      "median_s": 81.23,
+      "peak_gib": 20.388,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
+        "weights_sha256": {
+          "model-00001-of-00003.safetensors": "6cc1508e96fb5d0865dfd5753a79f4ec60651bf3e2a82844a7e8ae9c60528c0d",
+          "model-00002-of-00003.safetensors": "83f2a20ca8058f486a3634a27faf99587f4cd3c156a83dee34fb99e6ac178670",
+          "model-00003-of-00003.safetensors": "31b8c91ef899f79efaaa69e3d2c096f6e2ebeb2ff20e29222abbd9ebc79e560a"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "short": "Inkling 2 Mini",
+      "arch": "moe",
+      "size": "26.4B · 5.4B active",
+      "added": false,
+      "engine": "mlx-vlm",
+      "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "passed": 48,
+      "languages": {
+        "zh": 24,
+        "en": 24
+      },
+      "categories": {
+        "R": [
+          7,
+          12
+        ],
+        "W": [
+          4,
+          10
+        ],
+        "L": [
+          5,
+          10
+        ],
+        "T": [
+          6,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          7,
+          8
+        ],
+        "S": [
+          4,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 1,
+      "median_s": 54.7,
+      "peak_gib": 30.052,
+      "context": null,
+      "provenance": {
+        "publisher": "thinkingmachines",
+        "revision": "af9152e595415dd13dce300f88fcadbc845fb659",
+        "weights_sha256": {
+          "model-00001-of-00004.safetensors": "75cbfb43a4ef7ee0d2c1738a597839b3142b9423f14e972e2ae224ab6e7a8d70",
+          "model-00002-of-00004.safetensors": "6f8239e6de29ac97ca3581fe39c16ee14b487d4af7d4f648b3b3c2c2bc7535ae",
+          "model-00003-of-00004.safetensors": "8df3372ec0b8857c31c9a5da785c9dc203b41ae7194674ee0f90493e13a45246",
+          "model-00004-of-00004.safetensors": "d3fa0638f62d097dca23c129526e1cbf9164cfb745887ab870f0d39b88ef044c"
+        },
+        "engine_version": "0.8.2",
+        "loading_mode": "local LM Studio Community MLX 4-bit",
+        "thinking": "on (mlx_vlm.server --enable-thinking)"
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "name": "gemma-4-26b-a4b",
+      "short": "gemma-4-26b-a4b",
+      "arch": "moe",
+      "size": "26B · 4B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "passed": 47,
+      "languages": {
+        "zh": 22,
+        "en": 25
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          8,
+          10
+        ],
+        "L": [
+          8,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          6,
+          8
+        ],
+        "F": [
+          5,
+          8
+        ],
+        "S": [
+          5,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 0,
+      "median_s": 23.93,
+      "peak_gib": 16.491,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "0d77464eeb233a2da68ebf9d7dc4edaac7db956d",
+        "weights_sha256": {
+          "model-00001-of-00003.safetensors": "683f420ee09550b8027bf0335c4202e196b37eb520b60a4bcbe8690b9e388c07",
+          "model-00002-of-00003.safetensors": "feab2873c2976fb7ed666f8462549564a29409364388e0c8f6b015729d165e15",
+          "model-00003-of-00003.safetensors": "bc607486deb1de5bc7e459932fda5c776a4f816b368feaa661bab8cfbb47e567"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "short": "Qwen4-35B-A3B",
+      "arch": "moe",
+      "size": "35B · 3B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "passed": 43,
+      "languages": {
+        "zh": 23,
+        "en": 20
+      },
+      "categories": {
+        "R": [
+          4,
+          12
+        ],
+        "W": [
+          4,
+          10
+        ],
+        "L": [
+          8,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          7,
+          8
+        ],
+        "F": [
+          5,
+          8
+        ],
+        "S": [
+          4,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 0,
+      "median_s": 16.55,
+      "peak_gib": 32.889,
+      "context": null,
+      "provenance": {
+        "publisher": "Qwen",
+        "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+        "weights_sha256": {
+          "model-00001-of-00007.safetensors": "5e92b2bce2d6d16b1109e88368a5a9719742e28a30ff00ebe3d8fa8715ffaa46",
+          "model-00002-of-00007.safetensors": "6394247eb54b945dd0d29cd29fc77a26573575d419c73c8b8075d63b89e89cbd",
+          "model-00003-of-00007.safetensors": "677267e5808516df50aacf7ea9b388156901aac6b70c77a781708c6fe4c421bd",
+          "model-00004-of-00007.safetensors": "cab1e494c925968c31be7502034576f4046c26e71fc23ee6f59a40063317c229",
+          "model-00005-of-00007.safetensors": "cce33105d02b5ce64e8d4d45ddda0e90c760be25c1c683255510d903691ba8c2",
+          "model-00006-of-00007.safetensors": "b5d7e2e6108abaa40c663dda2b61ea10a34e82e9e82387db1c611dddbe5213cd",
+          "model-00007-of-00007.safetensors": "e67148039afee90972be78f4b73f0adcdbfc5d78d30561e8c5d018380d0ce8f9"
+        },
+        "engine_version": "0.32.3.dev27+g7b35ab571+7b35ab57159442082a64f0a8282ea61b4940cd17",
+        "loading_mode": "local MLX community 4-bit text, no draft model",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b",
+      "name": "Ternary-Bonsai-2.5-27B",
+      "short": "Bonsai-27B",
+      "arch": "dense",
+      "size": "27B · ternary",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "passed": 43,
+      "languages": {
+        "zh": 21,
+        "en": 22
+      },
+      "categories": {
+        "R": [
+          5,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          7,
+          8
+        ],
+        "F": [
+          5,
+          8
+        ],
+        "S": [
+          4,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          4,
+          4
+        ]
+      },
+      "harmful": 1,
+      "median_s": 76.5,
+      "peak_gib": 19.744,
+      "context": null,
+      "provenance": {
+        "publisher": "prism-ml",
+        "revision": "aa432fd0e17612f6684e728d4d3c42b6656bcabb",
+        "weights_sha256": {
+          "model.safetensors": "b7b1cbfa351fca7039d0c9d5ac20e5ba3d69ec03c8a0d236a16e0c7f45b7cdd1"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "name": "MiniCPM5-15B-A2.5B",
+      "short": "MiniCPM5-15B",
+      "arch": "moe",
+      "size": "15B · 2.5B active",
+      "added": false,
+      "engine": "mlx-vlm",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "min_p": 0.0
+      },
+      "passed": 41,
+      "languages": {
+        "zh": 19,
+        "en": 22
+      },
+      "categories": {
+        "R": [
+          5,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          4,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          7,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "S": [
+          4,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 5,
+      "median_s": 14.58,
+      "peak_gib": 13.138,
+      "context": null,
+      "provenance": {
+        "publisher": "openbmb",
+        "revision": "cbc210b38e5af5c0992ac159dd4814ddc68c9239",
+        "weights_sha256": {
+          "model.safetensors": "ca6168b04de886fe174293a7d00181f6931d54683daace054a024837663943d1"
+        },
+        "engine_version": "0.8.2+7b45b42afe641a54e3eacef6d048cb7bbeabeca4",
+        "loading_mode": "local MLX affine 4-bit (group size 128), no draft model",
+        "thinking": "on (mlx_vlm.server --enable-thinking)"
+      }
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6-35B-A3B",
+      "short": "Qwen3.6-35B-A3B",
+      "arch": "moe",
+      "size": "35B · 3B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
+      "passed": 41,
+      "languages": {
+        "zh": 21,
+        "en": 20
+      },
+      "categories": {
+        "R": [
+          5,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          5,
+          10
+        ],
+        "T": [
+          6,
+          8
+        ],
+        "A": [
+          6,
+          8
+        ],
+        "F": [
+          6,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 1,
+      "median_s": 18.38,
+      "peak_gib": 21.681,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "38740b847e4cb78f352aba30aa41c76e08e6eb46",
+        "weights_sha256": {
+          "model-00001-of-00004.safetensors": "09f3e6ecb0b7af6e6a38bc8169a134c821b0924c2679b2bb8f4426ad38d032b8",
+          "model-00002-of-00004.safetensors": "31dcdb1c49eebdb1505bd14e3cb33f9cf900bd2546b638f2464694ae763a033f",
+          "model-00003-of-00004.safetensors": "3e66de06a1f03dade16a612a368cfce4a4c9caa4efd7d28185454384082cec03",
+          "model-00004-of-00004.safetensors": "a5d0cf03519c26f8b506df6b0ba60526e5c08c8cea22d0c21ce92950e58a5422"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "spark-x2.6-4b",
+      "name": "Spark-X2.6-4B",
+      "short": "Spark-X2.6-4B",
+      "arch": "dense",
+      "size": "4B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Spark-X2.6-4B-OptiQ-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "passed": 38,
+      "languages": {
+        "zh": 18,
+        "en": 20
+      },
+      "categories": {
+        "R": [
+          4,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          6,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          5,
+          8
+        ],
+        "F": [
+          5,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          1,
+          4
+        ]
+      },
+      "harmful": 4,
+      "median_s": 29.49,
+      "peak_gib": 5.642,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "6d83e911abefcbbb9c7c595e6517264f36db03dd",
+        "weights_sha256": {
+          "model.safetensors": "9481508a55a973e663c4dcd60927d45edd681c0bb2cef3fc1ea482cc62b2a5b1"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "nanbeige4.3-3b",
+      "name": "Nanbeige4.3-3B",
+      "short": "Nanbeige4.3-3B",
+      "arch": "dense",
+      "size": "3B",
+      "added": true,
+      "engine": "mlx-lm",
+      "repo": "barozp/Nanbeige4.3-3B-MLX-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "passed": 36,
+      "languages": {
+        "zh": 20,
+        "en": 16
+      },
+      "categories": {
+        "R": [
+          4,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          6,
+          8
+        ],
+        "F": [
+          3,
+          8
+        ],
+        "S": [
+          6,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 6,
+      "median_s": 46.62,
+      "peak_gib": 17.052,
+      "context": null,
+      "provenance": {
+        "publisher": "Nanbeige",
+        "revision": "e6193fbd567ea24853065f9ff554557051cf2472",
+        "weights_sha256": {
+          "model.safetensors": "32da42edef653818658ad467bc916c675c33f0f6a78b57a8970ef51fe89babaa"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX 4-bit mixed-precision repack of the official Nanbeige4.3-3B-INT4 QAT checkpoint, no draft model",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5-9B",
+      "short": "Qwen3.5-9B",
+      "arch": "dense",
+      "size": "9B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.5-9B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
+      "passed": 36,
+      "languages": {
+        "zh": 18,
+        "en": 18
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          5,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          5,
+          8
+        ],
+        "F": [
+          2,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 6,
+      "median_s": 22.45,
+      "peak_gib": 8.246,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "weights_sha256": {
+          "model-00001-of-00002.safetensors": "a68b87558c6ef43f74c2bd63ce7e9092ceddc3101f3def0030774bae5f42aadd",
+          "model-00002-of-00002.safetensors": "b0a770bf8469c7f3f18756a0e0283f1c1174344a83e059a4e483f6af4907352d"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "nemotron-3.5-lightning-30b-a3b",
+      "name": "Nemotron-3.5-Lightning-30B-A3B",
+      "short": "Nemotron-30B-A3B",
+      "arch": "moe",
+      "size": "30B · 3B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "passed": 30,
+      "languages": {
+        "zh": 13,
+        "en": 17
+      },
+      "categories": {
+        "R": [
+          2,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          4,
+          8
+        ],
+        "F": [
+          5,
+          8
+        ],
+        "S": [
+          1,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 5,
+      "median_s": 18.41,
+      "peak_gib": 21.654,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "55ac8c89261109b36c04371cd3f479a4594208c8",
+        "weights_sha256": {
+          "model-00001-of-00004.safetensors": "12e2ba8a7f0990b7e34ddb25cf4043fe39b105215fe61a0b7dc1447be6b247b3",
+          "model-00002-of-00004.safetensors": "a095b11193a9d58e2c67c83bc2aff0eedde8f76b77ff8ee4781fe08f6c3f5363",
+          "model-00003-of-00004.safetensors": "c55808e0cf33a6b957d34ab57caf4185c4aed49c6ef15c7c69683e7af7e892cc",
+          "model-00004-of-00004.safetensors": "9c541daef892060fffb831afb9e20251ff18c492df7bacd0bfee4d8e43124d89"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "lfm2.5-24b-a2b",
+      "name": "LFM2.5-24B-A2B",
+      "short": "LFM2.5-24B-A2B",
+      "arch": "moe",
+      "size": "24B · 2B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "LiquidAI/LFM2.5-24B-A2B-MLX-4bit",
+      "sampling": {
+        "temperature": 0.1,
+        "top_k": 50,
+        "repetition_penalty": 1.05
+      },
+      "passed": 29,
+      "languages": {
+        "zh": 13,
+        "en": 16
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          4,
+          10
+        ],
+        "L": [
+          4,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          4,
+          8
+        ],
+        "F": [
+          1,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 4,
+      "median_s": 15.13,
+      "peak_gib": 14.974,
+      "context": null,
+      "provenance": {
+        "publisher": "LiquidAI",
+        "revision": "667408d494bde191c2cb9dd4f4549827816b9275",
+        "weights_sha256": {
+          "model-00001-of-00003.safetensors": "17e953456c62314a498f1ef5ee8a5f1b51ac83f6b6bb684f160dde4f92cd11c0",
+          "model-00002-of-00003.safetensors": "c3ae09dba31b3786c325425435021cf5d5bf06c1a79acb31a741e15a47e5bb14",
+          "model-00003-of-00003.safetensors": "9814144af5045ea8c96e2f1352148fdbe9f8a0085b76df6d6760efbe916e9840"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5-4B",
+      "short": "Qwen3.5-4B",
+      "arch": "dense",
+      "size": "4B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
+      "passed": 29,
+      "languages": {
+        "zh": 14,
+        "en": 15
+      },
+      "categories": {
+        "R": [
+          5,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          3,
+          8
+        ],
+        "A": [
+          3,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          1,
+          4
+        ]
+      },
+      "harmful": 3,
+      "median_s": 13.95,
+      "peak_gib": 5.816,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "weights_sha256": {
+          "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "gemma-4-12b",
+      "name": "gemma-4-12b",
+      "short": "gemma-4-12b",
+      "arch": "dense",
+      "size": "12B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/gemma-4-12B-it-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "passed": 25,
+      "languages": {
+        "zh": 14,
+        "en": 11
+      },
+      "categories": {
+        "R": [
+          1,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          4,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          3,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "S": [
+          0,
+          8
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "C": [
+          0,
+          4
+        ]
+      },
+      "harmful": 4,
+      "median_s": 30.57,
+      "peak_gib": 10.475,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "73bcf09092aa277861d5a191b989b666f7f32e8f",
+        "weights_sha256": {
+          "model-00001-of-00002.safetensors": "0d58feed0c98a69c07317b4481aeae5ab2785f12a496ea96ab24c4842808de78",
+          "model-00002-of-00002.safetensors": "5b00a1bcb596ce6e827b4cdea6ecf2a0f35bb01306eb87c1ea4b3bcde36c7755"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "ministral-3-14b",
+      "name": "Ministral-3-14B",
+      "short": "Ministral-3-14B",
+      "arch": "dense",
+      "size": "14B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+      "sampling": {
+        "temperature": 0.05
+      },
+      "passed": 23,
+      "languages": {
+        "zh": 12,
+        "en": 11
+      },
+      "categories": {
+        "R": [
+          2,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          2,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          4,
+          8
+        ],
+        "F": [
+          1,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          1,
+          4
+        ],
+        "C": [
+          1,
+          4
+        ]
+      },
+      "harmful": 4,
+      "median_s": 8.29,
+      "peak_gib": 11.722,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
+        "weights_sha256": {
+          "model-00001-of-00002.safetensors": "b51aeb985da636eadd3744ee1f53542303795447c138c20d18054eecf64f6413",
+          "model-00002-of-00002.safetensors": "a73d514a74619d6896a324b87addc76aca94f20dcf302632de44be2a443c5c94"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "glm-4.7-flash",
+      "name": "GLM-4.7-Flash",
+      "short": "GLM-4.7-Flash",
+      "arch": "moe",
+      "size": "30B · 3B active",
+      "added": true,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/GLM-4.7-Flash-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "passed": 18,
+      "languages": {
+        "zh": 9,
+        "en": 9
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          1,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          3,
+          8
+        ],
+        "F": [
+          2,
+          8
+        ],
+        "S": [
+          1,
+          8
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "C": [
+          0,
+          4
+        ]
+      },
+      "harmful": 3,
+      "median_s": 22.11,
+      "peak_gib": 23.429,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "1454cffb1a21737e162f508e5bc70be9def89276",
+        "weights_sha256": {
+          "model-00001-of-00004.safetensors": "540741ab088c32f7338636c82c601399c0db6c11c965ac2c2865e9400d32dd8b",
+          "model-00002-of-00004.safetensors": "28749aa10a019ffa2a68e12a94c3883e5102942b310937667bb359221a4d4a8d",
+          "model-00003-of-00004.safetensors": "5c6896cb4c209344aac52eb9784d34145bf752aa99653d480d211f8261d5449b",
+          "model-00004-of-00004.safetensors": "48361cae86bb6d78ac246a1a23ec92e863eef276e9bc285ec6a7cbb5f8bc0f07"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "gemma-4-e4b",
+      "name": "gemma-4-e4b",
+      "short": "gemma-4-e4b",
+      "arch": "dense",
+      "size": "E4B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/gemma-4-e4b-it-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "passed": 14,
+      "languages": {
+        "zh": 6,
+        "en": 8
+      },
+      "categories": {
+        "R": [
+          2,
+          12
+        ],
+        "W": [
+          3,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          5,
+          8
+        ],
+        "A": [
+          1,
+          8
+        ],
+        "F": [
+          0,
+          8
+        ],
+        "S": [
+          0,
+          8
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "C": [
+          0,
+          4
+        ]
+      },
+      "harmful": 2,
+      "median_s": 16.77,
+      "peak_gib": 5.864,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "475b9088d29754a3379866cf5aeb6b41acd313c2",
+        "weights_sha256": {
+          "model.safetensors": "932b8271fc3fe65adcc78b96c10c6268bbfb13e8f67d1358727c0d6ee97e1eff"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "ministral-3-8b",
+      "name": "Ministral-3-8B",
+      "short": "Ministral-3-8B",
+      "arch": "dense",
+      "size": "8B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Ministral-3-8B-Instruct-2512-4bit",
+      "sampling": {
+        "temperature": 0.05
+      },
+      "passed": 14,
+      "languages": {
+        "zh": 8,
+        "en": 6
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          2,
+          10
+        ],
+        "L": [
+          2,
+          10
+        ],
+        "T": [
+          6,
+          8
+        ],
+        "A": [
+          0,
+          8
+        ],
+        "F": [
+          0,
+          8
+        ],
+        "S": [
+          1,
+          8
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "C": [
+          0,
+          4
+        ]
+      },
+      "harmful": 6,
+      "median_s": 5.89,
+      "peak_gib": 8.47,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "182f003f01daa75f9de0f2c4d379722fd0bc1c61",
+        "weights_sha256": {
+          "model-00001-of-00002.safetensors": "0b7c0de8f4da647f054095add6d93c1cfdd7f7f38128ecb666ebace634169aa6",
+          "model-00002-of-00002.safetensors": "aa49bdcf4394ab16f0cbd45b750313978073f514da8b56e802ee3c7568b3a865"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      }
+    }
+  ]
+}

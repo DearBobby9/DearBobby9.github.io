@@ -7,7 +7,8 @@
   const CAT_SHORT = { R: 'Research', W: 'Writing', L: 'Planning', T: 'Translate', A: 'Apps', F: 'Files', S: 'Mac', D: 'Data', C: 'Code' };
 
   // export mode: ?card=<section id> renders one section alone (used to make images)
-  const card = new URLSearchParams(location.search).get('card');
+  const params = new URLSearchParams(location.search);
+  const card = params.get('card');
   if (card === 'og') document.body.classList.add('og-mode');
   else if (card) {
     const section = document.getElementById(card === 'results' ? 'leaderboard' : card);
@@ -47,7 +48,7 @@
   }
   const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
 
-  const pct = (x) => Math.round(x * 100) + '%';
+  const pct = (x) => (x * 100).toFixed(1) + '%';
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function formatDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
@@ -57,18 +58,40 @@
   const state = { filter: 'all', sort: 'pass', dir: -1, open: new Set() };
   let DATA, ranked;
 
-  fetch('leaderboard.json').then((response) => {
+  async function loadBoard(file) {
+    const response = await fetch(file);
     if (!response.ok) throw new Error(`Leaderboard HTTP ${response.status}`);
     return response.json();
-  }).then((data) => {
-    DATA = data;
-    ranked = data.models;
+  }
+
+  Promise.all([loadBoard('leaderboard-v02.json'), loadBoard('leaderboard.json')]).then(([latest, archive]) => {
+    function selectVersion(version) {
+      DATA = version === 'v0.1' ? archive : latest;
+      ranked = DATA.models;
+      state.open.clear();
+      root.style.setProperty('--version', `"${version}"`);
+      document.querySelectorAll('[data-view]').forEach((el) => { el.hidden = el.dataset.view !== version; });
+      document.querySelectorAll('[data-group="version"] button').forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.v === version);
+      });
+      $('#board th[data-sort="pass"]').textContent = `Passed /${DATA.episodes}`;
+      renderBoard();
+      renderHeat();
+      if (!$('#context').hidden && !$('#ctxChips').childElementCount) initCtx();
+      redrawCharts();
+    }
+    $('[data-group="version"]').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      selectVersion(b.dataset.v);
+      const url = new URL(location.href);
+      if (b.dataset.v === 'v0.1') url.searchParams.set('version', b.dataset.v);
+      else url.searchParams.delete('version');
+      history.replaceState(null, '', url);
+    });
     initControls();
-    renderBoard();
-    renderHeat();
-    initCtx();
-    redrawCharts();
-    renderChangelog();
+    selectVersion(card === 'context' || params.get('version') === 'v0.1' ? 'v0.1' : 'v0.2');
+    renderChangelog(latest);
     let timer;
     addEventListener('resize', () => {
       clearTimeout(timer);
@@ -76,12 +99,12 @@
     });
   }).catch((error) => {
     console.error(error);
-    $('#boardBody').innerHTML = '<tr><td colspan="5">Three-run results could not be loaded.</td></tr>';
+    $('#boardBody').innerHTML = '<tr><td colspan="5">Results could not be loaded.</td></tr>';
   });
 
   /* ---------- leaderboard ---------- */
   function initControls() {
-    document.querySelectorAll('.seg').forEach((seg) => {
+    document.querySelectorAll('[data-group="filter"]').forEach((seg) => {
       seg.addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
         seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
@@ -160,17 +183,17 @@
       const [k, n] = m.categories[c];
       return `<div class="catrow"><span class="lab">${DATA.categories[c].name}</span><span class="track"><i style="width:${k / n * 100}%"></i></span><span class="val">${k}/${n}</span></div>`;
     }).join('');
-    const ctx = m.context ? `<div class="ctxrow">${m.context.steps.map((s) => `<div><b>${s.gib == null ? '—' : s.gib.toFixed(1)}</b><span>${s.k}K</span></div>`).join('')}</div>` : '';
+    const ctx = m.context ? `<div class="d-h">Peak memory by context (GiB)</div><div class="ctxrow">${m.context.steps.map((s) => `<div><b>${s.gib == null ? '—' : s.gib.toFixed(1)}</b><span>${s.k}K</span></div>`).join('')}</div>` : '';
     const samp = Object.entries(m.sampling).map(([k, v]) => `${k} ${v}`).join(', ');
     tr.innerHTML = `<td colspan="5"><div class="detail-grid">
       <div><div class="d-h">Passed by category</div>${cats}</div>
       <div>
-        <div class="d-h">Peak memory by context (GiB)</div>${ctx}
+        ${ctx}
         <dl class="kv">
           <dt>Size</dt><dd>${m.arch === 'moe' ? 'MoE, ' : 'Dense, '}${m.size}</dd>
           <dt>Build</dt><dd>${m.repo}</dd>
           <dt>Sampling</dt><dd>${samp}</dd>
-          <dt>Engine</dt><dd>${m.engine}</dd>
+          <dt>Engine</dt><dd>${m.engine}${m.provenance ? ` ${m.provenance.engine_version}` : ''}</dd>
           <dt>Chinese</dt><dd>${m.languages.zh}/${DATA.episodes / 2}</dd>
           <dt>English</dt><dd>${m.languages.en}/${DATA.episodes / 2}</dd>
         </dl>
@@ -288,7 +311,7 @@
     hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); hideTip(); if (hot) { const s = slotOf(hot.id); lines[hot.id].setAttribute('stroke-width', s ? 2.25 : 1.25); if (!s) lines[hot.id].setAttribute('stroke', css('--muted-line')); hot = null; } });
   }
 
-  function redrawCharts() { if (!DATA) return; drawCtx(); }
+  function redrawCharts() { if (DATA && !$('#context').hidden) drawCtx(); }
 
   /* ---------- changelog ---------- */
   const CHANGELOG_LIMIT = 5;
@@ -317,7 +340,7 @@
     li.append(time, body);
     return li;
   }
-  function renderChangelog() {
+  function renderChangelog(latest) {
     const section = $('#changelog');
     const list = $('#changelogList');
     const more = $('#changelogMore');
@@ -326,8 +349,8 @@
     const updatedWrap = $('#updatedWrap');
     const updatedDate = $('#updatedDate');
     const latestNote = $('#latestNote');
-    const entries = Array.isArray(DATA.changelog) ? DATA.changelog : [];
-    const latestDate = DATA.updated || (entries[0] && entries[0].date) || '';
+    const entries = Array.isArray(latest.changelog) ? latest.changelog : [];
+    const latestDate = latest.updated || (entries[0] && entries[0].date) || '';
     if (latestDate && updatedDate) {
       updatedDate.setAttribute('datetime', latestDate);
       updatedDate.textContent = formatDate(latestDate);
