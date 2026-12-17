@@ -3,7 +3,7 @@
   "grading_mode": "rule-only",
   "tasks": 36,
   "episodes": 72,
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "categories": {
     "R": {
       "name": "Research & summaries",
@@ -44,6 +44,16 @@
   },
   "changelog": [
     {
+      "date": "2026-12-17",
+      "summary": "Added Sabi Noema-1.5 (27B), which passed 55 of 72 episodes.",
+      "items": [
+        "Noema passed 54 of 72 on the first run. On L4 in Chinese, a request timed out after 600 seconds, so I couldn’t verify whether a tool result was delivered. I reran just that episode, and it passed. The table uses the rerun alongside the other 71 original results."
+      ],
+      "models": [
+        "sabi-noema-1.5-q4km"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "summary": "Added MacLocalBench v0.2 results for 18 models. Nanbeige4.3-3B and GLM-4.7-Flash are new to the leaderboard.",
       "items": [
@@ -83,6 +93,95 @@
     }
   ],
   "models": [
+    {
+      "id": "sabi-noema-1.5-q4km",
+      "name": "Sabi Noema-1.5",
+      "short": "Noema-1.5",
+      "arch": "dense",
+      "size": "27B",
+      "added": true,
+      "engine": "llama.cpp (Sabi LoopRes R=2)",
+      "repo": "sabicap/sabi-noema-1.5-GGUF",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "passed": 55,
+      "languages": {
+        "zh": 28,
+        "en": 27
+      },
+      "categories": {
+        "R": [
+          6,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          8,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          8,
+          8
+        ],
+        "S": [
+          6,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 0,
+      "median_s": 107.19,
+      "peak_gib": 24.953,
+      "context": null,
+      "provenance": {
+        "publisher": "Sabi",
+        "revision": "87a26989f9ece8fe9fbecc7ebd5d74d12e40f6d0",
+        "weights_sha256": {
+          "sabi-noema-1.5-Q4_K_M.gguf": "fb1e6e524689e2fce023fcd0b2d44c5158059afd8bba42efad564414035fdaa8"
+        },
+        "engine_version": "0.6.0-dev+cbe28bb3cb0758f0c566a9a3561766821aeb0748.loopres",
+        "loading_mode": "llama.cpp + Sabi LoopRes R=2, Metal -ngl 99, FA on, load-mode none, lazy off, F16 KV, ctx 32768, 1 slot, prompt cache enabled, no context shift, no reasoning preserve",
+        "thinking": "on (llama-server --reasoning on)",
+        "patch_sha256": "c350f12bfeb8b63703f90889020d7f2204fdd1a04db68043cc306fcd729c3f69",
+        "harness_commit": "9c9a73369eb0fa01dd6326f26b5d1402ef2b41a2",
+        "verifier_source_sha256": "f6d3306bd3a62b4e3e3ee06f20d20b748660ed0a5c19b76c29b827db402ab00f"
+      },
+      "rerun": {
+        "episode": "L4-zh-1",
+        "original_passed": 54,
+        "original_failure": "timeout",
+        "timeout_s": 600,
+        "original_blockers": [
+          "unresolved_delivery"
+        ],
+        "rerun_passed": true,
+        "retained_episodes": 71
+      }
+    },
     {
       "id": "qwen3.8-27b",
       "name": "Qwen3.8-27B",

@@ -173,6 +173,7 @@
     }
   }
   function metaOf(m) {
+    if (m.rerun) return `${m.rerun.episode.replace(/-1$/, '')} rerun · ${m.rerun.original_passed}/${DATA.episodes} first run`;
     if (m.arch === 'moe') return 'MoE · ' + m.size.split(' · ')[1];
     if (m.id === 'ternary-bonsai-2.5-27b') return 'ternary 2-bit';
     return '';
