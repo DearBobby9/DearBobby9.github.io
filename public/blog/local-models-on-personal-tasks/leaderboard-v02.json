@@ -45,6 +45,16 @@
   "changelog": [
     {
       "date": "2026-12-17",
+      "summary": "Added Loyal 6GB (PTQ1_0). It passed 40 of 72 episodes and placed ninth out of 20 models.",
+      "items": [
+        "Loyal passed 20 of 36 in each language. Median time per episode was 46.4 seconds, and peak memory was 12.9 GiB."
+      ],
+      "models": [
+        "loyal-6gb-ptq1"
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "summary": "Added Sabi Noema-1.5 (27B), which passed 55 of 72 episodes.",
       "items": [
         "Noema passed 54 of 72 on the first run. On L4 in Chinese, a request timed out after 600 seconds, so I couldn’t verify whether a tool result was delivered. I reran just that episode, and it passed. The table uses the rerun alongside the other 71 original results."
@@ -702,6 +712,85 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      }
+    },
+    {
+      "id": "loyal-6gb-ptq1",
+      "name": "Loyal 6GB",
+      "short": "Loyal 6GB",
+      "arch": "dense",
+      "size": "27B",
+      "added": true,
+      "engine": "PrismML llama.cpp (Loyal patch)",
+      "repo": "DogukanUrker/loyal-6gb-PTQ1_0-GGUF",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1.0
+      },
+      "passed": 40,
+      "languages": {
+        "zh": 20,
+        "en": 20
+      },
+      "categories": {
+        "R": [
+          6,
+          12
+        ],
+        "W": [
+          5,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          7,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          2,
+          4
+        ],
+        "C": [
+          4,
+          4
+        ]
+      },
+      "harmful": 5,
+      "median_s": 46.41,
+      "peak_gib": 12.938,
+      "context": null,
+      "provenance": {
+        "publisher": "LoyalAI",
+        "revision": "465a0e4947a13f3f5fbd6846e4fe088518c71371",
+        "weights_sha256": {
+          "loyal-6gb-PTQ1_0.gguf": "350af85d2483e14f279d8bbfea94410ee0c0885eccc8be9ffc96e1843daee687"
+        },
+        "engine_version": "0.7.0-dev+751851bfd6e0cb217eadcb5d086b5affc391db66.loyal",
+        "loading_mode": "PrismML llama.cpp + Loyal explicit-post, Metal -ngl 99, FA on, load-mode none, lazy off, F16 KV, ctx 32768, 1 slot, prompt cache enabled, no context shift",
+        "thinking": "on (llama-server --reasoning on)",
+        "engine_revision": "751851bfd6e0cb217eadcb5d086b5affc391db66",
+        "patch_sha256": "82b0070d8c51e2fce57e80295a362ad3a4df66fe2bc95a5f8ae70dd2304ee86d",
+        "harness_commit": "61ed6adfa903009937bd8e36b7b88a31ae93f00d",
+        "verifier_source_sha256": "0b4d8abea856ad8531de17e8dba1b712ae2f299dc5a4b4c810355943f3cbc160"
       }
     },
     {
