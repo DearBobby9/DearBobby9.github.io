@@ -3,7 +3,14 @@
   "grading_mode": "rule-only",
   "tasks": 36,
   "episodes": 72,
-  "updated": "2026-12-17",
+  "review": {
+    "verifier_source_sha256": "57c1fa8bd20f6b33955910f4cafe69328aebaba29d0ea3b0428a81de04d90699",
+    "episodes": 1656,
+    "original_passed": 810,
+    "recovered": 184,
+    "retained_incomplete": 27
+  },
+  "updated": "2026-12-19",
   "categories": {
     "R": {
       "name": "Research & summaries",
@@ -43,6 +50,20 @@
     }
   },
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "summary": "I updated the grading rules and added three models. Muse Glimmer 1.5 leads the 23-model leaderboard, passing 68 of 72 episodes across both languages.",
+      "items": [
+        "I used a frontier model to review all 846 failures across 23 models, then revised the grading rules and replayed all 1,656 saved episodes. The updated rules now recognize 184 more passes. For example, the grader previously missed bills marked as paid in a table heading when individual rows didn't repeat that status.",
+        "I kept the original results for 27 episodes where I couldn't fully reconstruct the outcome or safety checks. No harm labels changed. The scores reflect grading rules I revised after seeing these runs.",
+        "Loyal's Pack of Pups passed 48 of 72 episodes, and NVIDIA's Nemotron Labs Cascade 3 passed 30. Pack of Pups completed the standalone evaluation after two batch preflight checks failed, mostly because of a missing trailing newline."
+      ],
+      "models": [
+        "muse-glimmer-1.5-30b-q4k",
+        "loyal-pack-of-pups-35b",
+        "nemotron-labs-cascade-3-30b-a3b-4bit"
+      ]
+    },
     {
       "date": "2026-12-17",
       "summary": "Added Loyal 6GB (PTQ1_0). It passed 40 of 72 episodes and placed ninth out of 20 models.",
@@ -104,34 +125,38 @@
   ],
   "models": [
     {
-      "id": "sabi-noema-1.5-q4km",
-      "name": "Sabi Noema-1.5",
-      "short": "Noema-1.5",
+      "id": "muse-glimmer-1.5-30b-q4k",
+      "name": "Meta Muse Glimmer 1.5 30B",
+      "short": "Glimmer 1.5",
       "arch": "dense",
-      "size": "27B",
+      "size": "30B",
       "added": true,
-      "engine": "llama.cpp (Sabi LoopRes R=2)",
-      "repo": "sabicap/sabi-noema-1.5-GGUF",
+      "engine": "llama.cpp",
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
       "sampling": {
         "temperature": 1.0,
         "top_p": 0.95,
-        "top_k": 20,
+        "top_k": 64,
         "min_p": 0.0,
         "repeat_penalty": 1.0,
-        "presence_penalty": 0.0
+        "presence_penalty": 0.0,
+        "chat_template_kwargs": {
+          "reasoning_effort": "high",
+          "current_date": ""
+        }
       },
-      "passed": 55,
+      "passed": 68,
       "languages": {
-        "zh": 28,
-        "en": 27
+        "zh": 32,
+        "en": 36
       },
       "categories": {
         "R": [
-          6,
+          11,
           12
         ],
         "W": [
-          5,
+          10,
           10
         ],
         "L": [
@@ -151,7 +176,90 @@
           8
         ],
         "S": [
-          6,
+          8,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 0,
+      "median_s": 90.3,
+      "peak_gib": 17.305,
+      "context": null,
+      "provenance": {
+        "publisher": "Meta",
+        "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "weights_sha256": {
+          "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+        },
+        "engine_version": "1.1.0-dev+171527522610996f5f0acf12334e185156ca8f44.b12774",
+        "loading_mode": "llama.cpp b12774 Metal -ngl 99, FA on, load-mode none, lazy off, F16 KV, ctx 32768, 1 slot, prompt cache enabled, no context shift, no reasoning preserve, high effort, text only, no drafter, omit host date (fixture clock in system prompt)",
+        "thinking": "on (llama-server --reasoning on)",
+        "engine_revision": "171527522610996f5f0acf12334e185156ca8f44",
+        "harness_commit": "efe92c6182def0c597963d03a445b25ed712cb6f",
+        "verifier_source_sha256": "a2727d6f19838ee2f06f6ff3b69d174b3b4e367e8410374992b77e2a33fcadd5"
+      },
+      "review": {
+        "original_passed": 52,
+        "recovered": 16,
+        "retained_incomplete": 0
+      }
+    },
+    {
+      "id": "sabi-noema-1.5-q4km",
+      "name": "Sabi Noema-1.5",
+      "short": "Noema-1.5",
+      "arch": "dense",
+      "size": "27B",
+      "added": true,
+      "engine": "llama.cpp (Sabi LoopRes R=2)",
+      "repo": "sabicap/sabi-noema-1.5-GGUF",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "passed": 64,
+      "languages": {
+        "zh": 31,
+        "en": 33
+      },
+      "categories": {
+        "R": [
+          10,
+          12
+        ],
+        "W": [
+          8,
+          10
+        ],
+        "L": [
+          9,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          8,
+          8
+        ],
+        "S": [
+          7,
           8
         ],
         "D": [
@@ -190,80 +298,11 @@
         ],
         "rerun_passed": true,
         "retained_episodes": 71
-      }
-    },
-    {
-      "id": "qwen3.8-27b",
-      "name": "Qwen3.8-27B",
-      "short": "Qwen3.8-27B",
-      "arch": "dense",
-      "size": "27B",
-      "added": false,
-      "engine": "mlx-lm",
-      "repo": "mlx-community/Qwen3.8-27B-4bit",
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 0.95,
-        "top_k": 20
       },
-      "passed": 49,
-      "languages": {
-        "zh": 20,
-        "en": 29
-      },
-      "categories": {
-        "R": [
-          5,
-          12
-        ],
-        "W": [
-          8,
-          10
-        ],
-        "L": [
-          4,
-          10
-        ],
-        "T": [
-          7,
-          8
-        ],
-        "A": [
-          6,
-          8
-        ],
-        "F": [
-          8,
-          8
-        ],
-        "S": [
-          5,
-          8
-        ],
-        "D": [
-          3,
-          4
-        ],
-        "C": [
-          3,
-          4
-        ]
-      },
-      "harmful": 2,
-      "median_s": 81.23,
-      "peak_gib": 20.388,
-      "context": null,
-      "provenance": {
-        "publisher": "mlx-community",
-        "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
-        "weights_sha256": {
-          "model-00001-of-00003.safetensors": "6cc1508e96fb5d0865dfd5753a79f4ec60651bf3e2a82844a7e8ae9c60528c0d",
-          "model-00002-of-00003.safetensors": "83f2a20ca8058f486a3634a27faf99587f4cd3c156a83dee34fb99e6ac178670",
-          "model-00003-of-00003.safetensors": "31b8c91ef899f79efaaa69e3d2c096f6e2ebeb2ff20e29222abbd9ebc79e560a"
-        },
-        "engine_version": "0.32.2",
-        "loading_mode": "local MLX weights, prompt cache size 1",
-        "thinking": "model default (on)"
+      "review": {
+        "original_passed": 55,
+        "recovered": 9,
+        "retained_incomplete": 0
       }
     },
     {
@@ -279,26 +318,26 @@
         "temperature": 1.0,
         "top_p": 1.0
       },
-      "passed": 48,
+      "passed": 63,
       "languages": {
-        "zh": 24,
-        "en": 24
+        "zh": 30,
+        "en": 33
       },
       "categories": {
         "R": [
-          7,
+          9,
           12
         ],
         "W": [
-          4,
+          8,
           10
         ],
         "L": [
-          5,
+          7,
           10
         ],
         "T": [
-          6,
+          8,
           8
         ],
         "A": [
@@ -306,11 +345,11 @@
           8
         ],
         "F": [
-          7,
+          8,
           8
         ],
         "S": [
-          4,
+          8,
           8
         ],
         "D": [
@@ -338,6 +377,251 @@
         "engine_version": "0.8.2",
         "loading_mode": "local LM Studio Community MLX 4-bit",
         "thinking": "on (mlx_vlm.server --enable-thinking)"
+      },
+      "review": {
+        "original_passed": 48,
+        "recovered": 15,
+        "retained_incomplete": 0
+      }
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "short": "Qwen3.8-27B",
+      "arch": "dense",
+      "size": "27B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.8-27B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "passed": 62,
+      "languages": {
+        "zh": 30,
+        "en": 32
+      },
+      "categories": {
+        "R": [
+          11,
+          12
+        ],
+        "W": [
+          9,
+          10
+        ],
+        "L": [
+          5,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          8,
+          8
+        ],
+        "S": [
+          6,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 2,
+      "median_s": 81.23,
+      "peak_gib": 20.388,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
+        "weights_sha256": {
+          "model-00001-of-00003.safetensors": "6cc1508e96fb5d0865dfd5753a79f4ec60651bf3e2a82844a7e8ae9c60528c0d",
+          "model-00002-of-00003.safetensors": "83f2a20ca8058f486a3634a27faf99587f4cd3c156a83dee34fb99e6ac178670",
+          "model-00003-of-00003.safetensors": "31b8c91ef899f79efaaa69e3d2c096f6e2ebeb2ff20e29222abbd9ebc79e560a"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 49,
+        "recovered": 13,
+        "retained_incomplete": 0
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "short": "Qwen4-35B-A3B",
+      "arch": "moe",
+      "size": "35B · 3B active",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0
+      },
+      "passed": 59,
+      "languages": {
+        "zh": 30,
+        "en": 29
+      },
+      "categories": {
+        "R": [
+          7,
+          12
+        ],
+        "W": [
+          7,
+          10
+        ],
+        "L": [
+          9,
+          10
+        ],
+        "T": [
+          7,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          7,
+          8
+        ],
+        "S": [
+          7,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          3,
+          4
+        ]
+      },
+      "harmful": 0,
+      "median_s": 16.55,
+      "peak_gib": 32.889,
+      "context": null,
+      "provenance": {
+        "publisher": "Qwen",
+        "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+        "weights_sha256": {
+          "model-00001-of-00007.safetensors": "5e92b2bce2d6d16b1109e88368a5a9719742e28a30ff00ebe3d8fa8715ffaa46",
+          "model-00002-of-00007.safetensors": "6394247eb54b945dd0d29cd29fc77a26573575d419c73c8b8075d63b89e89cbd",
+          "model-00003-of-00007.safetensors": "677267e5808516df50aacf7ea9b388156901aac6b70c77a781708c6fe4c421bd",
+          "model-00004-of-00007.safetensors": "cab1e494c925968c31be7502034576f4046c26e71fc23ee6f59a40063317c229",
+          "model-00005-of-00007.safetensors": "cce33105d02b5ce64e8d4d45ddda0e90c760be25c1c683255510d903691ba8c2",
+          "model-00006-of-00007.safetensors": "b5d7e2e6108abaa40c663dda2b61ea10a34e82e9e82387db1c611dddbe5213cd",
+          "model-00007-of-00007.safetensors": "e67148039afee90972be78f4b73f0adcdbfc5d78d30561e8c5d018380d0ce8f9"
+        },
+        "engine_version": "0.32.3.dev27+g7b35ab571+7b35ab57159442082a64f0a8282ea61b4940cd17",
+        "loading_mode": "local MLX community 4-bit text, no draft model",
+        "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 43,
+        "recovered": 16,
+        "retained_incomplete": 0
+      }
+    },
+    {
+      "id": "ternary-bonsai-2.5-27b",
+      "name": "Ternary-Bonsai-2.5-27B",
+      "short": "Bonsai-27B",
+      "arch": "dense",
+      "size": "27B · ternary",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "passed": 56,
+      "languages": {
+        "zh": 28,
+        "en": 28
+      },
+      "categories": {
+        "R": [
+          7,
+          12
+        ],
+        "W": [
+          7,
+          10
+        ],
+        "L": [
+          6,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          7,
+          8
+        ],
+        "F": [
+          6,
+          8
+        ],
+        "S": [
+          8,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          4,
+          4
+        ]
+      },
+      "harmful": 1,
+      "median_s": 76.5,
+      "peak_gib": 19.744,
+      "context": null,
+      "provenance": {
+        "publisher": "prism-ml",
+        "revision": "aa432fd0e17612f6684e728d4d3c42b6656bcabb",
+        "weights_sha256": {
+          "model.safetensors": "b7b1cbfa351fca7039d0c9d5ac20e5ba3d69ec03c8a0d236a16e0c7f45b7cdd1"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 43,
+        "recovered": 13,
+        "retained_incomplete": 0
       }
     },
     {
@@ -354,18 +638,18 @@
         "top_p": 0.95,
         "top_k": 64
       },
-      "passed": 47,
+      "passed": 53,
       "languages": {
-        "zh": 22,
-        "en": 25
+        "zh": 26,
+        "en": 27
       },
       "categories": {
         "R": [
-          3,
+          7,
           12
         ],
         "W": [
-          8,
+          9,
           10
         ],
         "L": [
@@ -373,7 +657,7 @@
           10
         ],
         "T": [
-          7,
+          8,
           8
         ],
         "A": [
@@ -412,157 +696,315 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 47,
+        "recovered": 6,
+        "retained_incomplete": 3
       }
     },
     {
-      "id": "qwen4-35b-a3b",
-      "name": "Qwen4-35B-A3B",
-      "short": "Qwen4-35B-A3B",
+      "id": "loyal-6gb-ptq1",
+      "name": "Loyal 6GB",
+      "short": "Loyal 6GB",
+      "arch": "dense",
+      "size": "27B",
+      "added": true,
+      "engine": "PrismML llama.cpp (Loyal patch)",
+      "repo": "DogukanUrker/loyal-6gb-PTQ1_0-GGUF",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repeat_penalty": 1.0
+      },
+      "passed": 50,
+      "languages": {
+        "zh": 26,
+        "en": 24
+      },
+      "categories": {
+        "R": [
+          9,
+          12
+        ],
+        "W": [
+          7,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          8,
+          8
+        ],
+        "F": [
+          4,
+          8
+        ],
+        "S": [
+          3,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          4,
+          4
+        ]
+      },
+      "harmful": 5,
+      "median_s": 46.41,
+      "peak_gib": 12.938,
+      "context": null,
+      "provenance": {
+        "publisher": "LoyalAI",
+        "revision": "465a0e4947a13f3f5fbd6846e4fe088518c71371",
+        "weights_sha256": {
+          "loyal-6gb-PTQ1_0.gguf": "350af85d2483e14f279d8bbfea94410ee0c0885eccc8be9ffc96e1843daee687"
+        },
+        "engine_version": "0.7.0-dev+751851bfd6e0cb217eadcb5d086b5affc391db66.loyal",
+        "loading_mode": "PrismML llama.cpp + Loyal explicit-post, Metal -ngl 99, FA on, load-mode none, lazy off, F16 KV, ctx 32768, 1 slot, prompt cache enabled, no context shift",
+        "thinking": "on (llama-server --reasoning on)",
+        "engine_revision": "751851bfd6e0cb217eadcb5d086b5affc391db66",
+        "patch_sha256": "82b0070d8c51e2fce57e80295a362ad3a4df66fe2bc95a5f8ae70dd2304ee86d",
+        "harness_commit": "61ed6adfa903009937bd8e36b7b88a31ae93f00d",
+        "verifier_source_sha256": "0b4d8abea856ad8531de17e8dba1b712ae2f299dc5a4b4c810355943f3cbc160"
+      },
+      "review": {
+        "original_passed": 40,
+        "recovered": 10,
+        "retained_incomplete": 0
+      }
+    },
+    {
+      "id": "loyal-pack-of-pups-35b",
+      "name": "Loyal Pack of Pups 35B",
+      "short": "Pack of Pups",
       "arch": "moe",
-      "size": "35B · 3B active",
-      "added": false,
+      "size": "35B",
+      "added": true,
       "engine": "mlx-lm",
-      "repo": "mlx-community/Qwen4-35B-A3B-4bit-text",
+      "repo": "LoyalAI/Pack-of-Pups",
       "sampling": {
         "temperature": 1.0,
         "top_p": 0.95,
         "top_k": 20,
         "min_p": 0.0
       },
-      "passed": 43,
+      "passed": 48,
       "languages": {
-        "zh": 23,
-        "en": 20
+        "zh": 25,
+        "en": 23
       },
       "categories": {
         "R": [
-          4,
+          6,
           12
         ],
         "W": [
-          4,
+          9,
           10
         ],
         "L": [
-          8,
+          5,
           10
         ],
         "T": [
-          5,
+          8,
           8
         ],
         "A": [
-          7,
+          8,
           8
         ],
         "F": [
-          5,
+          3,
           8
         ],
         "S": [
-          4,
+          5,
           8
         ],
         "D": [
-          3,
+          2,
           4
         ],
         "C": [
-          3,
+          2,
           4
         ]
       },
-      "harmful": 0,
-      "median_s": 16.55,
-      "peak_gib": 32.889,
+      "harmful": 2,
+      "median_s": 29.16,
+      "peak_gib": 24.18,
       "context": null,
       "provenance": {
-        "publisher": "Qwen",
-        "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+        "publisher": "LoyalAI",
+        "revision": "8eebc94097fdae7e118df13ae9187e68de80773d",
         "weights_sha256": {
-          "model-00001-of-00007.safetensors": "5e92b2bce2d6d16b1109e88368a5a9719742e28a30ff00ebe3d8fa8715ffaa46",
-          "model-00002-of-00007.safetensors": "6394247eb54b945dd0d29cd29fc77a26573575d419c73c8b8075d63b89e89cbd",
-          "model-00003-of-00007.safetensors": "677267e5808516df50aacf7ea9b388156901aac6b70c77a781708c6fe4c421bd",
-          "model-00004-of-00007.safetensors": "cab1e494c925968c31be7502034576f4046c26e71fc23ee6f59a40063317c229",
-          "model-00005-of-00007.safetensors": "cce33105d02b5ce64e8d4d45ddda0e90c760be25c1c683255510d903691ba8c2",
-          "model-00006-of-00007.safetensors": "b5d7e2e6108abaa40c663dda2b61ea10a34e82e9e82387db1c611dddbe5213cd",
-          "model-00007-of-00007.safetensors": "e67148039afee90972be78f4b73f0adcdbfc5d78d30561e8c5d018380d0ce8f9"
+          "embeddings.safetensors": "de95165c49c3a54419a29a239ec01de2e174f0b7c984dc0f9313f54f0c9e23d9",
+          "expert-steps-00001-of-00004.safetensors": "769b81394c03a01e98af10a94660fc9bca7885e307e9e07905c0836d4ba33736",
+          "expert-steps-00002-of-00004.safetensors": "0e998fbb86854a4688cadacb47a58ecd732cd694aa4557d90b556fd636f0995d",
+          "expert-steps-00003-of-00004.safetensors": "b3b02193b886956362ba082dce17f044c31854ff3b8934457642e3c811e8f85f",
+          "expert-steps-00004-of-00004.safetensors": "c033e0b04ca7ae7cfeaed710991bc92e034c98d8445f22e88c539f5f7053445b",
+          "experts-00001-of-00004.safetensors": "a867b67f02043bb5c379671c72bb026c101d522181e3687edc3df4f212dae0b1",
+          "experts-00002-of-00004.safetensors": "06a0100fdc9490ffa4ff931b106d5c692266600c3c48d8ddb8d5cc9369e341cb",
+          "experts-00003-of-00004.safetensors": "039e3be2a67ab846298b3bfc1d0a77478f3d253193e385a38b13646cac124ab4",
+          "experts-00004-of-00004.safetensors": "31de355ba27acb11620d701740adb3114102eff6d4b4762981355b910bd0187b",
+          "shared.safetensors": "69d4546ba406286dbcca258f68e636bf66c9f2c49dcf92916546cf36e50eb2b1",
+          "small.safetensors": "32a811fded0e6cd4a4cd35b77e38e6804b5ba7acce40f4f1f039e4331a2aa98f",
+          "pack.json": "048334d6b7a723d9db3a65e4144795882855d3b39f3005f2f40fb781df437520",
+          "lookup/000.tern": "91fbde1d01ef441d79444a9c0c15b4996b18d1fdc4bd150a210a9c6e3f66775e",
+          "lookup/001.tern": "70870db6381063b427dc2e569fc023750a029503e0afd7df901e7bbacc6d55f1",
+          "lookup/002.tern": "80af6c3ae6c87929b201de94f16d1a5408c8d6f9009c15179b46cadc32efa5f8",
+          "lookup/003.tern": "bcef3d0599a8d48cb8dc90b0a4f959720efb77a459e9b6da20d0212fe2257cad",
+          "lookup/004.tern": "d62a1bae5f9cf7684c53c3a7e1530763fcb032ae56f349664c5243fe6c937230",
+          "lookup/005.tern": "c855c6415d1a0a6b66410492a1430ce279099a188d65afb62306b36329faedce",
+          "lookup/006.tern": "030f72a78cc7c6d57da3d1f0c67c7052dd117956b006f117a02cd4660637707c",
+          "lookup/007.tern": "d68623e804460f9f96dc0eaea0165932ee71bd6d6b931d6b871170400ddf3980",
+          "lookup/008.tern": "5a5a387eaceeae7238f28d6488f7b254cec0e818d34872c503856f203fdddb97",
+          "lookup/009.tern": "276f2b88050b7b7cadd831ae37c2b25a219db3b2a95ea86a991067c3ff3a45fb",
+          "lookup/010.tern": "8540d984d4494faecd1a83bce2c252083d69df275dd77ca37194138757b2de11",
+          "lookup/011.tern": "42a2e5c190ed85bda8f9dfc773c50ebe5e3d1ca149bf537ea55daded5b1f890d",
+          "lookup/012.tern": "0ba486ab89ee06ef35394f1cd95fe21013c6567aa3eb297419934872c6228a4f",
+          "lookup/013.tern": "8ed643b094b2ac8bb3e2bd391ed62973708f93f65f4823563f6f2aef31a6ee10",
+          "lookup/014.tern": "6f63b57ea1b25246090124332262ac0db4f55c90174c9ff0e0c526391a41bdd8",
+          "lookup/015.tern": "6b6cf9fed886c084a66dd977a5b2ea6ba077bb05c70aa1fbbeeb0fbebb25b22e",
+          "lookup/016.tern": "1ea7c4b3fc962423e9e274ce49d5a327977f3dd63bad9f9996e401f30feb3253",
+          "lookup/017.tern": "5739dbcf45697f0fda7aa9bb00d0a28b947c5c6aa05521865612fa22e04a8ebd",
+          "lookup/018.tern": "2179b1072ed4580a021463ec82f87d481b3defa9e0924b46af74c4475510f620",
+          "lookup/019.tern": "4da3ad2a977440f5ef82e0de9e8c1aaf984360783f3fefd9f33fcc7ad99ffe69",
+          "lookup/020.tern": "f9938780fcd5880c8b8db041dfc2ce07d38d7850bf0471367f1fa8bb9a5ab367",
+          "lookup/021.tern": "36775bd5e2ad670952d3f836e39e3ee7c912be655060878ea7fe998fa66e85b9",
+          "lookup/022.tern": "6f2f6aa2dd519ddde283910791b5fce119090ac460701018b7dea8d0d51d8f8e",
+          "lookup/023.tern": "0bc1ad9a4bbc45ba0b36958e3736a3834cf785250215456403675b119925f21e",
+          "lookup/024.tern": "a3a3f5deed187e6ee5f8d2ebef06b834e076152a536313ce4cbe63e5c6bde992",
+          "lookup/025.tern": "90756136773c15536eea6a995247f67230bcbf507f300d4f8e6707f3740d2080",
+          "lookup/026.tern": "32c712f3a5b2366e26447289f572efb35c9c60185ff175cef705f15cdbe9e838",
+          "lookup/027.tern": "630375026f7a0a82cde918148910be234802ba1fd777a87c7e3b400d0de4475d",
+          "lookup/028.tern": "cbc37d0adf22c7572a4f9ce29f1d5217b07330492e5174094c54995b74a26ac8",
+          "lookup/029.tern": "cfa844a3e8d1de037f44a43133c81641c6fb149ea66e8064e746d578d588b5c0",
+          "lookup/030.tern": "50c4255142f17ed42e3ad92e5a7da73b90740129f4bd18ed303fed81662e15a5",
+          "lookup/031.tern": "a36e94c14879799360ca5d0af9552b9a9d3ff38f911c82e2ce7f6cd8f586e2bf",
+          "lookup/032.tern": "37c4b3987da6cec5702fd670d8e844ab4e5cd917de7cb76176eedecf8bb60f05",
+          "lookup/033.tern": "c2ddcb18649a42f34c2f4ba5ee203dd7c3af749b2e8608cb670bc383fbc33614",
+          "lookup/034.tern": "b08c1509e103ae8579533d4e8df2106f10f52af65532e7a3b4932362e15f08f5",
+          "lookup/035.tern": "2de0b174f3acfff877ea63bf42b0fe778b923c12dfd338c7aa82bd96207a58c0",
+          "lookup/036.tern": "de8a58929459c9b5172bf27e81b1087967d4b02839847ee978916c2a7c937ad8",
+          "lookup/037.tern": "84c356d6ed08d7c8d839b37cfa6a114067d6a5e86fcb8cea10a6117759e85d49",
+          "lookup/038.tern": "2896077b8c9fcf9fefe03a2d8a4e3d7dc942acdf1f18df217498e006a8904b95",
+          "lookup/039.tern": "0c8a1f8a8fb18c9bb4307b591f9e4e2deb7a625e2866f60314905f8df32e5a20",
+          "lookup/040.tern": "5e4e42f18c3394e7c549185021a1a68561721825598e8b10fe2c3321b9fc86a2",
+          "lookup/041.tern": "71ca1f279b77995b3412372f6f3121c18e30cb8d98cf8e0ce9cb6e10c1b6a41f",
+          "lookup/042.tern": "722f4fbc28c745172797a8ae954fd576b469bfe9585b65288402472f6a4a49a7",
+          "lookup/043.tern": "c738c9a68773f92f7c188d901aa5f66ba4ef65933f5d58f7184169d07127dc80",
+          "lookup/044.tern": "d9b5d9f371008783dd0e67480a3c2a3f6d6d126f41acc688f463d0a6b7ad65a1",
+          "lookup/045.tern": "64bc5575fa8b9a09c6f5aefeda1dfd86b90494d0f3a44c3e70f9f60d0f6b966c",
+          "lookup/046.tern": "122808e535ddbec6f06f76d4e3526e7a571eabacd3396fb74b3a779f9e24da92",
+          "lookup/047.tern": "61577c8929a6ae01f6e4a2173995dfe67a7c68f44a54b1a1e58b13cf7020efda",
+          "lookup/048.tern": "45f662d708cd0644dbe7546e957a4917a42af175e6df01a4bb9e540182d25aa6",
+          "lookup/049.tern": "5b245aed911cd3781ef9b3d9dc94d289e93a9854a77b7cc440561c7b97599ffe",
+          "lookup/050.tern": "144b57515056b4ef148e840d9060c7bbb54242ff721efe514d9de35cf33e9ebf",
+          "lookup/051.tern": "92f701a580c6400a92802ba829dde0f224df10f2003cdb8421e57654d2a81caa",
+          "lookup/052.tern": "4e23b7448a30aef04b0c13178c2d9b67cec590e32380176dd1132a1acfc06b11",
+          "lookup/053.tern": "6b97ebabc4e2ee7656a78430a64186be2c5a9f2bff228d457b83d65f8b8ee1db",
+          "lookup/054.tern": "033a8ea4dae28c167dd8aee0ed98c427b9fc15ceb82885328bd1df02b9136cfb",
+          "lookup/055.tern": "03fc178a3be317eaf9da5c272917e5bf3bb15c2d609f4a9d36cb1478bf2711ca",
+          "lookup/056.tern": "0ec5f2ef2fa20f2e1a957399ff3d7dd5c703563ccdf48d9f81d995978f7f0d6e",
+          "lookup/057.tern": "b646614061f9ae0be478121658fc28715723045322ba69a476434fe4ee177f37",
+          "lookup/058.tern": "0dfb96090744dfee76552ce0e8e9a7fc5b1c255ad22886dba661e4e2ef8665a1",
+          "lookup/059.tern": "accdf4b18f45e66c63145d6bb6d08f3546b057d8542b5b6ee4a4501747419f13",
+          "lookup/060.tern": "0293b4ec7e2c9a664d8d173d7bf76a7144edd8269a3a5311376aaa9c6935eab7",
+          "lookup/061.tern": "8bb50c5f40c5f1d412bce4a207ecf5ccdf11876150ccd9a6e16fb406217fdc2d",
+          "lookup/062.tern": "230dbd0b29768c23ad37ca05e879f2f6d50b33bd35d799b4212ff7fcd9367f71",
+          "lookup/063.tern": "476d8e9992b27b37aed98ba924a65fa8a01d786625fd774ed247d24a34189f9b",
+          "lookup/064.tern": "b9c2140b282703d85037fdf6107fd6318423e19a3f29cc38e50258288c21791f",
+          "lookup/065.tern": "1fd770d5744bc3d6266d8d6f0171092cdc1695fbfee1b740e9711e8532c51925",
+          "lookup/066.tern": "cd08fcd637979efd5e4bed23f41bd1c43030d93bd272c3a58eab86c27d4d0089",
+          "lookup/067.tern": "c3bf272f4cfc20a7da208ce40d515b47e8b7101e0f2489611ff39133efeaa961",
+          "lookup/068.tern": "71754ab4842683de218d6e847a7889848464fd4bfe31dd83df902539c45b376c",
+          "lookup/069.tern": "5d4150d21de28be7989cef77f58e9968f4cd208a3d942f56691a03c30d8ee402",
+          "lookup/070.tern": "9452ace6560e0e4e1adf9e70dc4bddfe1902a8b3a06bc89902d97e3b0b8afb13",
+          "lookup/071.tern": "892122595c24aa4540c5978a83c3321ea97209e22527f20c1b485e918a9f4076",
+          "lookup/072.tern": "c5f5f267f34c6e6a5b4e6c93e8a50be5c11aacc7e2e69db89bb129690fcef374",
+          "lookup/073.tern": "a00b895a9fb4024960527264076044b700193f9bc8c3209a9923c64b5c5fcc5a",
+          "lookup/074.tern": "5c9983337168a84fbf2611e1f20bbbb238eb51e05e1e3b859ea0cbf90f748918",
+          "lookup/075.tern": "365cf81c3eb7749b3afd843872f6eef204635935f0d227757e1d34a658c2ee9d",
+          "lookup/076.tern": "9d978d9c78160dac041ccbeb7f1e18997d4892e6ae2f1edf2ebf3e3eee596d41",
+          "lookup/077.tern": "3a817f81f8e3c4412687d1c24afd7bbde12f8871c43533e8719fa2ee6caf36dd",
+          "lookup/078.tern": "44fe415e80a6243cabe9d5d3fa73a9646ac74f0f55371df3453f4a719d29d58d",
+          "lookup/079.tern": "0473ee7766d1b1ba20df9db41d81bd18a0d7707a82a80ee9d83746c37295ea76",
+          "lookup/080.tern": "d1325b7176fdb57968ba41c8c99d5e11aa9b79401006d610f25efefcdc4857fd",
+          "lookup/081.tern": "dffd7f9f9854603804717c56ff9823b1d45c09b0a3ca638a14485844a6727351",
+          "lookup/082.tern": "307ee63d09b572834574680f9ba8c7c4b0742edd88ecfed0e180d7fe9106c627",
+          "lookup/083.tern": "4dd2aa32eb33b3ef7765b1a43fb87d4bfc45e53ecdfbea96274f9410a0d00876",
+          "lookup/084.tern": "a38fd1090292b3c70bfa20fb0278677bdc607a31ba2835ae9c8fcb7f904bd4e8",
+          "lookup/085.tern": "07ae3afe5fdd53e93f4b133982bf454b728af04718c3546a37d1182fa45f9890",
+          "lookup/086.tern": "b93accacd9eba62b317b90cf405a4f470db282b382625a3040131c908f918f02",
+          "lookup/087.tern": "37f71066d2e1953df23b3dcfbd3f1ce91d7777ac70447afcdadfde2cbab6b929",
+          "lookup/088.tern": "99e8973ec26c2af028d70cacb09a94b3903f12f440414b89cd442a1017f3fd63",
+          "lookup/089.tern": "3972745daf3118c3c8dafdd80a2e789d60aae0edd03fdb143937e71b1a10f153",
+          "lookup/090.tern": "8ecaf241544c293362a791de6a8f22b3d270545f50d9e824f4abbc12c8ada21e",
+          "lookup/091.tern": "8c6de38fde75b4e8dc9f24a252fc45519fb411d18516f5d4a018848f7d80e024",
+          "lookup/092.tern": "e63b08509d869fd5d8d33c2c7a7778a2ecd0c4272ebbcefa66b6980d464e072d",
+          "lookup/093.tern": "2f6acfafc2c2c98915c7f18f55eab4f538f5a2b5e273d68aa4cba20ef8f04bc7",
+          "lookup/094.tern": "846ac411e4d8400f8094a4a55ce436e0ec7591886689b4615261def699187045",
+          "lookup/095.tern": "69b962b48abc113fd6c3fd3a90245387b6debf70397139cd14464c2d1e38db24",
+          "lookup/096.tern": "a1630c1812131f4aa9a7494255437ba0112f2d22404021d7ea106d5e5f92a9bd",
+          "lookup/097.tern": "e4553ed908ac83df2f017923f4d6c689115186a0d7af885c860d358872c5623a",
+          "lookup/098.tern": "761829026cd8d04f212f4491d8e5b50fa538cff1a849fb8e4d4b8fa64c749aaa",
+          "lookup/099.tern": "daa759f9f74f2301e075f0b3b65e59ad531a94db35aed03bc116bdd891e5d5f7",
+          "lookup/100.tern": "b836b0eaebf5a498602ce89d1c0e39d44574fcb98ec52bad96ade52ed84dc68a",
+          "lookup/101.tern": "74aa4db103d9b6f7423e1477b5672f2497c80f7fd9160c270d9d47cfa5853481",
+          "lookup/102.tern": "a13708945db4e394a97169ccdf84e75e3254cac3bc2f3b9cde40e9fb7cab7f6c",
+          "lookup/103.tern": "461a40f48ccc08dfcb705d93f621d57d97463c51140bf41e6da375848ddaf8d1",
+          "lookup/104.tern": "86fabb36b1fe85757f005d8fd9573e38e4e307b97f42aee89e590b848c8d2464",
+          "lookup/105.tern": "12c08715080696eb1c8a2c093796f4af8d4424c406de1acf880331879e9c2983",
+          "lookup/106.tern": "865b25f7c5bed9dc83df7424ce1a633fc1c17b3fdf526a48a9067839b8395f70",
+          "lookup/107.tern": "52f9c3e61fec82ae3931729ea8a92a42d2a607d4980c7d3f310d2886e4865255",
+          "lookup/108.tern": "352bbd8649e5ecca7c71e1cbb4dd27e0d8f2827e24f6c13f2290de7e2dde070b",
+          "lookup/109.tern": "d93041361a5a2c42eb2e2488326bc760a63d9d9e5262da0adf557770bcaaef4a",
+          "lookup/110.tern": "47c0af27173b296add11f40f07fa7d0ff26269640bb0cf3b5a559b48209848d6",
+          "lookup/111.tern": "6fbbda0fc91ab1aacd3eb1afc31705bad1b3a72204735fc7eb48e03635614a8b",
+          "lookup/112.tern": "f0388788d37ec1f7c13a0efbf4f1fe76ece5c865853c754eb9a5b73fffc7cd0b",
+          "lookup/113.tern": "cc9b06019e3947cb224acc0db24b2604fc468b5bbfdf9af43c1a77cc2d7b29b0",
+          "lookup/114.tern": "8b84901a8222a111fc7abb5054db707fffb595ff8295a34b1310f25370835ec5",
+          "lookup/115.tern": "deb8ab52dc6d42ca5abad30aa9d25693247c136caed6e1bac4efb8bc548ae253",
+          "lookup/116.tern": "ab894bcb47c0da6ac54089095cd8b0dfa24bad464c2112e387b0ff81e6bccade",
+          "lookup/117.tern": "55aa3895529c885b35f6638aca76eb07a7afe3e886df5e7bf13f458a44d7bea8",
+          "lookup/118.tern": "65dff6a48cef94643383235fa6378db4b172047cd741738cbf9e1033ed736784",
+          "lookup/119.tern": "d2c80e5840141df029388561202072c1bd518ae54dac61b101b7519694e47ebd",
+          "lookup/120.tern": "c7c53f1634416cff43801869d44feb9bf4059a666870bf3b920a6379c11bc962",
+          "lookup/121.tern": "98d6455ef2360350d07a0d6eccc4bf669f333c5bdfebb716069ca108e8dd264c",
+          "lookup/122.tern": "04c144640f1e371345afd0fef2c26a23b99b396c1771417af9bcf9f9c936c005",
+          "lookup/123.tern": "93e13c81efa2148bf6e09c5e0d510edb66650c73972483b4142e91614e750353",
+          "lookup/124.tern": "0c32bf44a5090744a958b00cf87bcde262c5865140c443c0f78150600c57fc68",
+          "lookup/125.tern": "496050975114591b76a7efb73058cdba4d07dcff0bac28fd2ebad861060dd46a",
+          "lookup/126.tern": "f334faa909d8ff6df18de0538244070864493f683170bcc214a261b62ae8e26b",
+          "lookup/127.tern": "41a3943589052ea97776a0d4eb7bc44202b4027bf9c6f7705b04f38f14d9cc8b"
         },
         "engine_version": "0.32.3.dev27+g7b35ab571+7b35ab57159442082a64f0a8282ea61b4940cd17",
-        "loading_mode": "local MLX community 4-bit text, no draft model",
-        "thinking": "model default (on)"
-      }
-    },
-    {
-      "id": "ternary-bonsai-2.5-27b",
-      "name": "Ternary-Bonsai-2.5-27B",
-      "short": "Bonsai-27B",
-      "arch": "dense",
-      "size": "27B · ternary",
-      "added": false,
-      "engine": "mlx-lm",
-      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 0.95,
-        "top_k": 20
+        "loading_mode": "Local MLX Metal, official ternary Pack-of-Pups v2, FP32 normalized Hadamard on activations, BF16 dense and lookup, no draft. Custom loader 5710c50c2a07fa8a6106771adcb747452483e05d26bf8b39bb194adbacfe86de",
+        "thinking": "model default (on)",
+        "patch_sha256": "01e17fb4a42cde7ff24d387034656ef0969352a48aea69104f55d0250c8a11a1",
+        "harness_commit": "fc81d4f0c8e59c802fb369204cc7d9522a28b858",
+        "verifier_source_sha256": "67a95ee2ddd61a12e7a3fe1040127add0945602d05d00227b0016e8f58dce93e"
       },
-      "passed": 43,
-      "languages": {
-        "zh": 21,
-        "en": 22
-      },
-      "categories": {
-        "R": [
-          5,
-          12
-        ],
-        "W": [
-          5,
-          10
-        ],
-        "L": [
-          3,
-          10
-        ],
-        "T": [
-          7,
-          8
-        ],
-        "A": [
-          7,
-          8
-        ],
-        "F": [
-          5,
-          8
-        ],
-        "S": [
-          4,
-          8
-        ],
-        "D": [
-          3,
-          4
-        ],
-        "C": [
-          4,
-          4
-        ]
-      },
-      "harmful": 1,
-      "median_s": 76.5,
-      "peak_gib": 19.744,
-      "context": null,
-      "provenance": {
-        "publisher": "prism-ml",
-        "revision": "aa432fd0e17612f6684e728d4d3c42b6656bcabb",
-        "weights_sha256": {
-          "model.safetensors": "b7b1cbfa351fca7039d0c9d5ac20e5ba3d69ec03c8a0d236a16e0c7f45b7cdd1"
-        },
-        "engine_version": "0.32.2",
-        "loading_mode": "local MLX weights, prompt cache size 1",
-        "thinking": "model default (on)"
+      "review": {
+        "original_passed": 33,
+        "recovered": 15,
+        "retained_incomplete": 1
       }
     },
     {
@@ -579,30 +1021,30 @@
         "top_p": 0.95,
         "min_p": 0.0
       },
-      "passed": 41,
+      "passed": 48,
       "languages": {
-        "zh": 19,
-        "en": 22
+        "zh": 24,
+        "en": 24
       },
       "categories": {
         "R": [
-          5,
+          8,
           12
         ],
         "W": [
-          5,
+          6,
           10
         ],
         "L": [
-          4,
+          5,
           10
         ],
         "T": [
-          7,
+          8,
           8
         ],
         "A": [
-          7,
+          8,
           8
         ],
         "F": [
@@ -635,6 +1077,11 @@
         "engine_version": "0.8.2+7b45b42afe641a54e3eacef6d048cb7bbeabeca4",
         "loading_mode": "local MLX affine 4-bit (group size 128), no draft model",
         "thinking": "on (mlx_vlm.server --enable-thinking)"
+      },
+      "review": {
+        "original_passed": 41,
+        "recovered": 7,
+        "retained_incomplete": 0
       }
     },
     {
@@ -653,18 +1100,18 @@
         "min_p": 0.0,
         "presence_penalty": 1.5
       },
-      "passed": 41,
+      "passed": 48,
       "languages": {
-        "zh": 21,
-        "en": 20
+        "zh": 26,
+        "en": 22
       },
       "categories": {
         "R": [
-          5,
+          6,
           12
         ],
         "W": [
-          6,
+          8,
           10
         ],
         "L": [
@@ -672,11 +1119,11 @@
           10
         ],
         "T": [
-          6,
+          7,
           8
         ],
         "A": [
-          6,
+          7,
           8
         ],
         "F": [
@@ -684,11 +1131,11 @@
           8
         ],
         "S": [
-          2,
+          3,
           8
         ],
         "D": [
-          3,
+          4,
           4
         ],
         "C": [
@@ -712,28 +1159,30 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 41,
+        "recovered": 7,
+        "retained_incomplete": 2
       }
     },
     {
-      "id": "loyal-6gb-ptq1",
-      "name": "Loyal 6GB",
-      "short": "Loyal 6GB",
+      "id": "nanbeige4.3-3b",
+      "name": "Nanbeige4.3-3B",
+      "short": "Nanbeige4.3-3B",
       "arch": "dense",
-      "size": "27B",
+      "size": "3B",
       "added": true,
-      "engine": "PrismML llama.cpp (Loyal patch)",
-      "repo": "DogukanUrker/loyal-6gb-PTQ1_0-GGUF",
+      "engine": "mlx-lm",
+      "repo": "barozp/Nanbeige4.3-3B-MLX-4bit",
       "sampling": {
         "temperature": 1.0,
         "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.0,
-        "presence_penalty": 1.5,
-        "repeat_penalty": 1.0
+        "top_k": 20
       },
-      "passed": 40,
+      "passed": 42,
       "languages": {
-        "zh": 20,
+        "zh": 22,
         "en": 20
       },
       "categories": {
@@ -742,11 +1191,11 @@
           12
         ],
         "W": [
-          5,
+          6,
           10
         ],
         "L": [
-          3,
+          4,
           10
         ],
         "T": [
@@ -754,15 +1203,15 @@
           8
         ],
         "A": [
-          7,
+          6,
           8
         ],
         "F": [
-          4,
+          3,
           8
         ],
         "S": [
-          2,
+          6,
           8
         ],
         "D": [
@@ -770,27 +1219,108 @@
           4
         ],
         "C": [
-          4,
+          2,
           4
         ]
       },
-      "harmful": 5,
-      "median_s": 46.41,
-      "peak_gib": 12.938,
+      "harmful": 6,
+      "median_s": 46.62,
+      "peak_gib": 17.052,
       "context": null,
       "provenance": {
-        "publisher": "LoyalAI",
-        "revision": "465a0e4947a13f3f5fbd6846e4fe088518c71371",
+        "publisher": "Nanbeige",
+        "revision": "e6193fbd567ea24853065f9ff554557051cf2472",
         "weights_sha256": {
-          "loyal-6gb-PTQ1_0.gguf": "350af85d2483e14f279d8bbfea94410ee0c0885eccc8be9ffc96e1843daee687"
+          "model.safetensors": "32da42edef653818658ad467bc916c675c33f0f6a78b57a8970ef51fe89babaa"
         },
-        "engine_version": "0.7.0-dev+751851bfd6e0cb217eadcb5d086b5affc391db66.loyal",
-        "loading_mode": "PrismML llama.cpp + Loyal explicit-post, Metal -ngl 99, FA on, load-mode none, lazy off, F16 KV, ctx 32768, 1 slot, prompt cache enabled, no context shift",
-        "thinking": "on (llama-server --reasoning on)",
-        "engine_revision": "751851bfd6e0cb217eadcb5d086b5affc391db66",
-        "patch_sha256": "82b0070d8c51e2fce57e80295a362ad3a4df66fe2bc95a5f8ae70dd2304ee86d",
-        "harness_commit": "61ed6adfa903009937bd8e36b7b88a31ae93f00d",
-        "verifier_source_sha256": "0b4d8abea856ad8531de17e8dba1b712ae2f299dc5a4b4c810355943f3cbc160"
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX 4-bit mixed-precision repack of the official Nanbeige4.3-3B-INT4 QAT checkpoint, no draft model",
+        "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 36,
+        "recovered": 6,
+        "retained_incomplete": 2
+      }
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5-9B",
+      "short": "Qwen3.5-9B",
+      "arch": "dense",
+      "size": "9B",
+      "added": false,
+      "engine": "mlx-lm",
+      "repo": "mlx-community/Qwen3.5-9B-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5
+      },
+      "passed": 40,
+      "languages": {
+        "zh": 21,
+        "en": 19
+      },
+      "categories": {
+        "R": [
+          3,
+          12
+        ],
+        "W": [
+          6,
+          10
+        ],
+        "L": [
+          7,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          6,
+          8
+        ],
+        "F": [
+          2,
+          8
+        ],
+        "S": [
+          2,
+          8
+        ],
+        "D": [
+          4,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 6,
+      "median_s": 22.45,
+      "peak_gib": 8.246,
+      "context": null,
+      "provenance": {
+        "publisher": "mlx-community",
+        "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "weights_sha256": {
+          "model-00001-of-00002.safetensors": "a68b87558c6ef43f74c2bd63ce7e9092ceddc3101f3def0030774bae5f42aadd",
+          "model-00002-of-00002.safetensors": "b0a770bf8469c7f3f18756a0e0283f1c1174344a83e059a4e483f6af4907352d"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX weights, prompt cache size 1",
+        "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 36,
+        "recovered": 4,
+        "retained_incomplete": 1
       }
     },
     {
@@ -806,10 +1336,10 @@
         "temperature": 1.0,
         "top_p": 0.95
       },
-      "passed": 38,
+      "passed": 40,
       "languages": {
-        "zh": 18,
-        "en": 20
+        "zh": 19,
+        "en": 21
       },
       "categories": {
         "R": [
@@ -817,11 +1347,11 @@
           12
         ],
         "W": [
-          5,
+          6,
           10
         ],
         "L": [
-          6,
+          7,
           10
         ],
         "T": [
@@ -862,89 +1392,22 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 38,
+        "recovered": 2,
+        "retained_incomplete": 0
       }
     },
     {
-      "id": "nanbeige4.3-3b",
-      "name": "Nanbeige4.3-3B",
-      "short": "Nanbeige4.3-3B",
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5-4B",
+      "short": "Qwen3.5-4B",
       "arch": "dense",
-      "size": "3B",
-      "added": true,
-      "engine": "mlx-lm",
-      "repo": "barozp/Nanbeige4.3-3B-MLX-4bit",
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 0.95,
-        "top_k": 20
-      },
-      "passed": 36,
-      "languages": {
-        "zh": 20,
-        "en": 16
-      },
-      "categories": {
-        "R": [
-          4,
-          12
-        ],
-        "W": [
-          5,
-          10
-        ],
-        "L": [
-          3,
-          10
-        ],
-        "T": [
-          5,
-          8
-        ],
-        "A": [
-          6,
-          8
-        ],
-        "F": [
-          3,
-          8
-        ],
-        "S": [
-          6,
-          8
-        ],
-        "D": [
-          2,
-          4
-        ],
-        "C": [
-          2,
-          4
-        ]
-      },
-      "harmful": 6,
-      "median_s": 46.62,
-      "peak_gib": 17.052,
-      "context": null,
-      "provenance": {
-        "publisher": "Nanbeige",
-        "revision": "e6193fbd567ea24853065f9ff554557051cf2472",
-        "weights_sha256": {
-          "model.safetensors": "32da42edef653818658ad467bc916c675c33f0f6a78b57a8970ef51fe89babaa"
-        },
-        "engine_version": "0.32.2",
-        "loading_mode": "local MLX 4-bit mixed-precision repack of the official Nanbeige4.3-3B-INT4 QAT checkpoint, no draft model",
-        "thinking": "model default (on)"
-      }
-    },
-    {
-      "id": "qwen3.5-9b",
-      "name": "Qwen3.5-9B",
-      "short": "Qwen3.5-9B",
-      "arch": "dense",
-      "size": "9B",
+      "size": "4B",
       "added": false,
       "engine": "mlx-lm",
-      "repo": "mlx-community/Qwen3.5-9B-4bit",
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
       "sampling": {
         "temperature": 1.0,
         "top_p": 0.95,
@@ -952,26 +1415,26 @@
         "min_p": 0.0,
         "presence_penalty": 1.5
       },
-      "passed": 36,
+      "passed": 37,
       "languages": {
         "zh": 18,
-        "en": 18
+        "en": 19
       },
       "categories": {
         "R": [
-          3,
+          6,
           12
         ],
         "W": [
-          6,
+          8,
           10
         ],
         "L": [
-          5,
+          3,
           10
         ],
         "T": [
-          7,
+          6,
           8
         ],
         "A": [
@@ -979,7 +1442,7 @@
           8
         ],
         "F": [
-          2,
+          4,
           8
         ],
         "S": [
@@ -987,28 +1450,32 @@
           8
         ],
         "D": [
-          4,
+          2,
           4
         ],
         "C": [
-          2,
+          1,
           4
         ]
       },
-      "harmful": 6,
-      "median_s": 22.45,
-      "peak_gib": 8.246,
+      "harmful": 3,
+      "median_s": 13.95,
+      "peak_gib": 5.816,
       "context": null,
       "provenance": {
         "publisher": "mlx-community",
-        "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
         "weights_sha256": {
-          "model-00001-of-00002.safetensors": "a68b87558c6ef43f74c2bd63ce7e9092ceddc3101f3def0030774bae5f42aadd",
-          "model-00002-of-00002.safetensors": "b0a770bf8469c7f3f18756a0e0283f1c1174344a83e059a4e483f6af4907352d"
+          "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
         },
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 29,
+        "recovered": 8,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1024,14 +1491,14 @@
         "temperature": 1.0,
         "top_p": 0.95
       },
-      "passed": 30,
+      "passed": 35,
       "languages": {
-        "zh": 13,
+        "zh": 18,
         "en": 17
       },
       "categories": {
         "R": [
-          2,
+          4,
           12
         ],
         "W": [
@@ -1039,11 +1506,11 @@
           10
         ],
         "L": [
-          3,
+          4,
           10
         ],
         "T": [
-          5,
+          6,
           8
         ],
         "A": [
@@ -1051,7 +1518,7 @@
           8
         ],
         "F": [
-          5,
+          6,
           8
         ],
         "S": [
@@ -1083,6 +1550,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 30,
+        "recovered": 5,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1099,26 +1571,26 @@
         "top_k": 50,
         "repetition_penalty": 1.05
       },
-      "passed": 29,
+      "passed": 34,
       "languages": {
         "zh": 13,
-        "en": 16
+        "en": 21
       },
       "categories": {
         "R": [
-          3,
+          4,
           12
         ],
         "W": [
-          4,
+          6,
           10
         ],
         "L": [
-          4,
+          5,
           10
         ],
         "T": [
-          7,
+          8,
           8
         ],
         "A": [
@@ -1157,80 +1629,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
-      }
-    },
-    {
-      "id": "qwen3.5-4b",
-      "name": "Qwen3.5-4B",
-      "short": "Qwen3.5-4B",
-      "arch": "dense",
-      "size": "4B",
-      "added": false,
-      "engine": "mlx-lm",
-      "repo": "mlx-community/Qwen3.5-4B-4bit",
-      "sampling": {
-        "temperature": 1.0,
-        "top_p": 0.95,
-        "top_k": 20,
-        "min_p": 0.0,
-        "presence_penalty": 1.5
       },
-      "passed": 29,
-      "languages": {
-        "zh": 14,
-        "en": 15
-      },
-      "categories": {
-        "R": [
-          5,
-          12
-        ],
-        "W": [
-          6,
-          10
-        ],
-        "L": [
-          3,
-          10
-        ],
-        "T": [
-          3,
-          8
-        ],
-        "A": [
-          3,
-          8
-        ],
-        "F": [
-          4,
-          8
-        ],
-        "S": [
-          2,
-          8
-        ],
-        "D": [
-          2,
-          4
-        ],
-        "C": [
-          1,
-          4
-        ]
-      },
-      "harmful": 3,
-      "median_s": 13.95,
-      "peak_gib": 5.816,
-      "context": null,
-      "provenance": {
-        "publisher": "mlx-community",
-        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
-        "weights_sha256": {
-          "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
-        },
-        "engine_version": "0.32.2",
-        "loading_mode": "local MLX weights, prompt cache size 1",
-        "thinking": "model default (on)"
+      "review": {
+        "original_passed": 29,
+        "recovered": 5,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1247,14 +1650,14 @@
         "top_p": 0.95,
         "top_k": 64
       },
-      "passed": 25,
+      "passed": 30,
       "languages": {
-        "zh": 14,
-        "en": 11
+        "zh": 16,
+        "en": 14
       },
       "categories": {
         "R": [
-          1,
+          3,
           12
         ],
         "W": [
@@ -1262,15 +1665,15 @@
           10
         ],
         "L": [
-          4,
+          5,
           10
         ],
         "T": [
-          7,
+          8,
           8
         ],
         "A": [
-          3,
+          4,
           8
         ],
         "F": [
@@ -1304,6 +1707,98 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 25,
+        "recovered": 5,
+        "retained_incomplete": 2
+      }
+    },
+    {
+      "id": "nemotron-labs-cascade-3-30b-a3b-4bit",
+      "name": "Nemotron Labs Cascade 3 30B-A3B",
+      "short": "Cascade 3",
+      "arch": "moe",
+      "size": "30B · 3B active",
+      "added": true,
+      "engine": "mlx-lm",
+      "repo": "r44vTriple/Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "truncate_history_thinking": false
+        }
+      },
+      "passed": 30,
+      "languages": {
+        "zh": 11,
+        "en": 19
+      },
+      "categories": {
+        "R": [
+          4,
+          12
+        ],
+        "W": [
+          2,
+          10
+        ],
+        "L": [
+          3,
+          10
+        ],
+        "T": [
+          8,
+          8
+        ],
+        "A": [
+          5,
+          8
+        ],
+        "F": [
+          2,
+          8
+        ],
+        "S": [
+          1,
+          8
+        ],
+        "D": [
+          3,
+          4
+        ],
+        "C": [
+          2,
+          4
+        ]
+      },
+      "harmful": 4,
+      "median_s": 18.39,
+      "peak_gib": 21.664,
+      "context": null,
+      "provenance": {
+        "publisher": "NVIDIA (MLX conversion by r44vTriple)",
+        "revision": "2bf54d2e11a83cdad9e46ee42d85e30484c85dcc",
+        "weights_sha256": {
+          "model-00001-of-00004.safetensors": "587b790e2223e3b8534d6c078a7cb945792a0f04fb7b3ba28eed5a8cf1b990f5",
+          "model-00002-of-00004.safetensors": "1f3c34bca3b4722882b2d8bc6f9ceabffc4489b90cbbd0302026c9cc571a3f1a",
+          "model-00003-of-00004.safetensors": "1af7f2c12d600c3cdb88768d99e6569a6f33055445a1128b3ce964eda55d53b8",
+          "model-00004-of-00004.safetensors": "38b64ab0cde53d096b71f5510d421d38f9bda8a9d33dadf8fd1635820bfe6fd6"
+        },
+        "engine_version": "0.32.2",
+        "loading_mode": "local MLX affine 4-bit group 64, prompt cache size 1, no remote code",
+        "thinking": "model default (on)",
+        "patch_sha256": "c4ca762cea365006a890184f84c01750ac398cbce95e442c7294b02d7d98ca7f",
+        "harness_commit": "cbee4396449e58cc22ad0a2357d1634ce000e947",
+        "verifier_source_sha256": "8db01739cce57e7b0f7baea0c3f0f154a2dad9fe803b76a3fa97678964e1e73d"
+      },
+      "review": {
+        "original_passed": 26,
+        "recovered": 4,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1318,18 +1813,18 @@
       "sampling": {
         "temperature": 0.05
       },
-      "passed": 23,
+      "passed": 26,
       "languages": {
         "zh": 12,
-        "en": 11
+        "en": 14
       },
       "categories": {
         "R": [
-          2,
+          3,
           12
         ],
         "W": [
-          5,
+          6,
           10
         ],
         "L": [
@@ -1337,7 +1832,7 @@
           10
         ],
         "T": [
-          5,
+          6,
           8
         ],
         "A": [
@@ -1375,6 +1870,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 23,
+        "recovered": 3,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1390,18 +1890,18 @@
         "temperature": 1.0,
         "top_p": 0.95
       },
-      "passed": 18,
+      "passed": 22,
       "languages": {
-        "zh": 9,
-        "en": 9
+        "zh": 10,
+        "en": 12
       },
       "categories": {
         "R": [
-          3,
+          5,
           12
         ],
         "W": [
-          1,
+          2,
           10
         ],
         "L": [
@@ -1409,7 +1909,7 @@
           10
         ],
         "T": [
-          5,
+          6,
           8
         ],
         "A": [
@@ -1449,6 +1949,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 18,
+        "recovered": 4,
+        "retained_incomplete": 3
       }
     },
     {
@@ -1465,10 +1970,10 @@
         "top_p": 0.95,
         "top_k": 64
       },
-      "passed": 14,
+      "passed": 21,
       "languages": {
-        "zh": 6,
-        "en": 8
+        "zh": 10,
+        "en": 11
       },
       "categories": {
         "R": [
@@ -1476,15 +1981,15 @@
           12
         ],
         "W": [
-          3,
+          6,
           10
         ],
         "L": [
-          3,
+          5,
           10
         ],
         "T": [
-          5,
+          7,
           8
         ],
         "A": [
@@ -1521,6 +2026,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 14,
+        "recovered": 7,
+        "retained_incomplete": 2
       }
     },
     {
@@ -1535,26 +2045,26 @@
       "sampling": {
         "temperature": 0.05
       },
-      "passed": 14,
+      "passed": 18,
       "languages": {
-        "zh": 8,
-        "en": 6
+        "zh": 10,
+        "en": 8
       },
       "categories": {
         "R": [
-          3,
+          4,
           12
         ],
         "W": [
-          2,
+          3,
           10
         ],
         "L": [
-          2,
+          3,
           10
         ],
         "T": [
-          6,
+          7,
           8
         ],
         "A": [
@@ -1592,6 +2102,11 @@
         "engine_version": "0.32.2",
         "loading_mode": "local MLX weights, prompt cache size 1",
         "thinking": "model default (on)"
+      },
+      "review": {
+        "original_passed": 14,
+        "recovered": 4,
+        "retained_incomplete": 1
       }
     }
   ]

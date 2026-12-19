@@ -29,7 +29,7 @@ export const posts: Post[] = [
         date: "2026-12-02",
         readingTime: "5 min read",
         summary:
-            "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
+            "MacLocalBench v0.2 · 23 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
         tags: ["Local LLMs", "Evaluation", "Mac"],
         staticPage: true,
     },

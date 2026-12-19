@@ -173,8 +173,8 @@
     }
   }
   function metaOf(m) {
-    if (m.rerun) return `${m.rerun.episode.replace(/-1$/, '')} rerun · ${m.rerun.original_passed}/${DATA.episodes} first run`;
-    if (m.arch === 'moe') return 'MoE · ' + m.size.split(' · ')[1];
+    if (m.rerun) return `${m.rerun.episode.replace(/-1$/, '')} rerun after timeout`;
+    if (m.arch === 'moe') return 'MoE · ' + (m.size.split(' · ')[1] || m.size);
     if (m.id === 'ternary-bonsai-2.5-27b') return 'ternary 2-bit';
     return '';
   }
@@ -185,7 +185,9 @@
       return `<div class="catrow"><span class="lab">${DATA.categories[c].name}</span><span class="track"><i style="width:${k / n * 100}%"></i></span><span class="val">${k}/${n}</span></div>`;
     }).join('');
     const ctx = m.context ? `<div class="d-h">Peak memory by context (GiB)</div><div class="ctxrow">${m.context.steps.map((s) => `<div><b>${s.gib == null ? '—' : s.gib.toFixed(1)}</b><span>${s.k}K</span></div>`).join('')}</div>` : '';
-    const samp = Object.entries(m.sampling).map(([k, v]) => `${k} ${v}`).join(', ');
+    const samp = Object.entries(m.sampling).flatMap(([k, v]) =>
+      k === 'chat_template_kwargs' ? Object.entries(v) : [[k, v]]
+    ).map(([k, v]) => `${k} ${v === '' ? 'off' : v}`).join(', ');
     tr.innerHTML = `<td colspan="5"><div class="detail-grid">
       <div><div class="d-h">Passed by category</div>${cats}</div>
       <div>
@@ -195,6 +197,8 @@
           <dt>Build</dt><dd>${m.repo}</dd>
           <dt>Sampling</dt><dd>${samp}</dd>
           <dt>Engine</dt><dd>${m.engine}${m.provenance ? ` ${m.provenance.engine_version}` : ''}</dd>
+          ${m.review ? `<dt>Grading</dt><dd>${m.review.original_passed} → ${m.passed} passes (+${m.review.recovered})</dd>` : ''}
+          ${m.review?.retained_incomplete ? `<dt>Incomplete replay</dt><dd>Original result kept for ${m.review.retained_incomplete} ${m.review.retained_incomplete === 1 ? 'episode' : 'episodes'}</dd>` : ''}
           <dt>Chinese</dt><dd>${m.languages.zh}/${DATA.episodes / 2}</dd>
           <dt>English</dt><dd>${m.languages.en}/${DATA.episodes / 2}</dd>
         </dl>

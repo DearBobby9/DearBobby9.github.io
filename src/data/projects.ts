@@ -33,14 +33,14 @@ export const projects: Project[] = [
     {
         slug: "local-models-on-mac",
         title: "Local models on personal tasks",
-        oneLiner: "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
+        oneLiner: "MacLocalBench v0.2 · 23 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
         year: "2026",
         category: "Build",
         tags: ["Local LLMs", "Evaluation", "Mac"],
         image: "/images/projects/local-models-on-mac.webp",
-        href: "https://dearbobby9.github.io/local-models-on-mac/",
+        href: "https://dearbobby9.github.io/blog/local-models-on-personal-tasks/#leaderboard",
         links: {
-            results: "https://dearbobby9.github.io/local-models-on-mac/",
+            results: "https://dearbobby9.github.io/blog/local-models-on-personal-tasks/#leaderboard",
         },
         hasDetail: false,
     },

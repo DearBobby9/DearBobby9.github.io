@@ -26,7 +26,7 @@ const projectSummaries: Record<string, string> = {
     refbib:
         "A tool for extracting references from PDFs and resolving them into BibTeX using academic databases.",
     "local-models-on-mac":
-        "Early results: 13 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
+        "MacLocalBench v0.2 · 23 local models, 36 everyday tasks in Chinese and English, on an Apple M5 Pro Mac.",
 };
 
 const projectImageDescriptions: Record<string, string> = {
